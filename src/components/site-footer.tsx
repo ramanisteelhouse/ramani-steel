@@ -1,0 +1,140 @@
+import Link from "next/link";
+import { SITE, TRADEMARK_DISCLAIMER, yearsInBusiness } from "@/lib/site";
+import { getTopCategories, getIndustries } from "@/lib/data";
+
+/**
+ * Site footer.
+ *
+ * Doubles as a crawlable internal-link hub: every top-level category and industry is
+ * one hop from any page. Fields the business has not supplied (GST, social profiles)
+ * are omitted rather than shown as a placeholder.
+ */
+export async function SiteFooter() {
+  const [categories, industries] = await Promise.all([
+    getTopCategories(),
+    getIndustries(),
+  ]);
+
+  const year = new Date().getFullYear();
+  const { address } = SITE;
+
+  return (
+    <footer className="mt-auto bg-steel-800 text-steel-200">
+      <div className="container-page py-14">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="text-lg font-bold text-white">{SITE.name}</p>
+            <p className="mt-2 text-sm leading-relaxed text-steel-300">
+              Importer and stockholder of nickel alloys, stainless steel, titanium,
+              duplex and super duplex since {SITE.foundedYear}.
+            </p>
+
+            <address className="mt-5 not-italic text-sm leading-relaxed text-steel-300">
+              {address.line}
+              <br />
+              {address.city} {address.postalCode}
+              <br />
+              {address.state}, {address.country}
+            </address>
+
+            <div className="mt-4 flex flex-col gap-1.5 text-sm">
+              {SITE.phones.map((phone) => (
+                <a
+                  key={phone}
+                  href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                  data-analytics="phone_click"
+                  className="text-steel-200 hover:text-white"
+                >
+                  {phone}
+                </a>
+              ))}
+              <a
+                href={`mailto:${SITE.email}`}
+                data-analytics="email_click"
+                className="text-steel-200 hover:text-white"
+              >
+                {SITE.email}
+              </a>
+            </div>
+          </div>
+
+          <FooterColumn title="Products">
+            {categories.map((c) => (
+              <FooterLink key={c.slug} href={`/products/${c.slug}`}>
+                {c.name}
+              </FooterLink>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn title="Industries">
+            {industries.map((i) => (
+              <FooterLink key={i.slug} href={`/industries/${i.slug}`}>
+                {i.name}
+              </FooterLink>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn title="Company">
+            <FooterLink href="/about">About us</FooterLink>
+            <FooterLink href="/quality">Quality &amp; certifications</FooterLink>
+            <FooterLink href="/infrastructure">Capability</FooterLink>
+            <FooterLink href="/resources">Resources</FooterLink>
+            <FooterLink href="/contact">Contact</FooterLink>
+            <FooterLink href="/request-quote">Request a quote</FooterLink>
+          </FooterColumn>
+        </div>
+
+        <div className="mt-12 border-t border-steel-700 pt-8">
+          <p className="text-xs leading-relaxed text-steel-400">
+            {TRADEMARK_DISCLAIMER}
+          </p>
+
+          <div className="mt-6 flex flex-col gap-3 text-xs text-steel-400 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {year} {SITE.name}. {yearsInBusiness()} years in metals.
+              {SITE.gstNumber && <> GST {SITE.gstNumber}.</>}
+            </p>
+            <div className="flex gap-4">
+              <Link href="/privacy" className="hover:text-white">Privacy</Link>
+              <Link href="/terms" className="hover:text-white">Terms</Link>
+              <Link href="/cookies" className="hover:text-white">Cookies</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterColumn({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
+        {title}
+      </h2>
+      <ul className="mt-4 flex flex-col gap-2">{children}</ul>
+    </div>
+  );
+}
+
+function FooterLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <li>
+      <Link href={href} className="text-sm text-steel-300 hover:text-white">
+        {children}
+      </Link>
+    </li>
+  );
+}

@@ -1,0 +1,152 @@
+import type { Metadata } from "next";
+
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { JsonLd } from "@/components/json-ld";
+import { QuoteForm } from "@/components/quote-form";
+import { Section, SectionHeading } from "@/components/ui";
+import {
+  absoluteUrl, breadcrumbSchema, buildMetadata, jsonLdGraph,
+} from "@/lib/seo";
+import { SITE } from "@/lib/site";
+
+const TRAIL = [
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact" },
+];
+
+export const metadata: Metadata = buildMetadata({
+  title: "Contact Us — Mumbai",
+  description:
+    "Ramani Steel House, 65/73 C.P. Tank Road, Mumbai 400004. Call +91 22 2242 1388 or send us your material requirement.",
+  path: "/contact",
+});
+
+/**
+ * LocalBusiness for the Mumbai office.
+ *
+ * `openingHours` is deliberately absent — trading hours have not been supplied, and
+ * publishing wrong hours sends buyers to a closed office.
+ */
+function localBusinessSchema() {
+  const { address } = SITE;
+  return {
+    "@type": "LocalBusiness",
+    "@id": `${SITE.url}#localbusiness`,
+    name: SITE.name,
+    url: absoluteUrl("/contact"),
+    telephone: SITE.phones[0],
+    email: SITE.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: address.line,
+      addressLocality: address.city,
+      addressRegion: address.state,
+      postalCode: address.postalCode,
+      addressCountry: address.countryCode,
+    },
+  };
+}
+
+export default function ContactPage() {
+  const { address } = SITE;
+
+  return (
+    <>
+      <JsonLd
+        json={jsonLdGraph(breadcrumbSchema(TRAIL), localBusinessSchema())}
+      />
+      <Breadcrumbs trail={TRAIL} />
+
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+          <div>
+            <SectionHeading
+              as="h1"
+              eyebrow="Contact"
+              title="Talk to our sales team"
+              description="Call, email, or send the form and we will come back to you."
+            />
+
+            <div className="mt-10 space-y-8">
+              <div>
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-600">
+                  Office
+                </h2>
+                <address className="mt-3 not-italic leading-relaxed text-steel-800">
+                  {SITE.name}
+                  <br />
+                  {address.line}
+                  <br />
+                  {address.city} {address.postalCode}
+                  <br />
+                  {address.state}, {address.country}
+                </address>
+              </div>
+
+              <div>
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-600">
+                  Phone
+                </h2>
+                <div className="mt-3 flex flex-col gap-1.5">
+                  {SITE.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                      data-analytics="phone_click"
+                      className="text-lg font-semibold text-brand-700 hover:underline"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-600">
+                  Email
+                </h2>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  data-analytics="email_click"
+                  className="mt-3 inline-block text-lg font-semibold text-brand-700 hover:underline"
+                >
+                  {SITE.email}
+                </a>
+              </div>
+
+              {SITE.whatsapp && (
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-600">
+                    WhatsApp
+                  </h2>
+                  <a
+                    href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}`}
+                    data-analytics="whatsapp_click"
+                    rel="noopener"
+                    className="mt-3 inline-block text-lg font-semibold text-brand-700 hover:underline"
+                  >
+                    Message us on WhatsApp
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-line bg-surface-subtle p-6 md:p-8">
+            <h2 className="text-xl font-bold text-steel-900">Send a message</h2>
+            <p className="mt-2 text-sm text-muted">
+              For pricing, use{" "}
+              <a href="/request-quote" className="font-semibold text-brand-700 hover:underline">
+                request a quote
+              </a>{" "}
+              instead — it asks for the details we need to quote quickly.
+            </p>
+            <div className="mt-6">
+              <QuoteForm kind="contact" compact />
+            </div>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

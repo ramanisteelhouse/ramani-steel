@@ -1,0 +1,203 @@
+import "server-only";
+import { cache } from "react";
+import { getPublicClient, isSupabaseConfigured } from "@/lib/supabase";
+import {
+  CATEGORIES, PRODUCTS, INDUSTRIES,
+  type Category, type Product, type Industry,
+} from "./catalogue";
+
+/**
+ * Read layer for published catalogue content.
+ *
+ * Every accessor reads Supabase when it is configured and falls back to the seeded
+ * catalogue otherwise, so the site builds before the database exists. The fallback
+ * branches are temporary — see `catalogue.ts`.
+ *
+ * Wrapped in React `cache` so a page that needs the same category in its metadata
+ * and its body queries once per request.
+ */
+
+export type { Category, Product, Industry };
+
+const byOrder = <T extends { sortOrder: number; name: string }>(a: T, b: T) =>
+  a.sortOrder - b.sortOrder || a.name.localeCompare(b.name);
+
+/**
+ * Normalise an embedded relation.
+ *
+ * PostgREST returns an embedded to-one relation as a bare object in some query
+ * shapes and a single-element array in others, and the generated types reflect that
+ * ambiguity. Collapsing both here keeps the call sites readable.
+ */
+function one<T>(value: T | T[] | null | undefined): T | null {
+  if (Array.isArray(value)) return value[0] ?? null;
+  return value ?? null;
+}
+
+// --- Categories ------------------------------------------------------------
+
+export const getCategories = cache(async (): Promise<Category[]> => {
+  const db = isSupabaseConfigured() ? getPublicClient() : null;
+  if (!db) return [...CATEGORIES].sort(byOrder);
+
+  const { data, error } = await db
+    .from("product_categories")
+    .select("name, slug, summary, sort_order, parent:parent_id(slug)")
+    .eq("status", "published");
+
+  if (error || !data) return [...CATEGORIES].sort(byOrder);
+
+  return data
+    .map((r) => ({
+      name: r.name as string,
+      slug: r.slug as string,
+      summary: (r.summary as string) ?? "",
+      parentSlug: one<{ slug: string }>(r.parent)?.slug ?? null,
+      sortOrder: (r.sort_order as number) ?? 0,
+    }))
+    .sort(byOrder);
+});
+
+/** Top-level categories only — what the /products index and the nav render. */
+export const getTopCategories = cache(async (): Promise<Category[]> => {
+  const all = await getCategories();
+  return all.filter((c) => c.parentSlug === null);
+});
+
+export const getCategory = cache(
+  async (slug: string): Promise<Category | null> => {
+    const all = await getCategories();
+    return all.find((c) => c.slug === slug) ?? null;
+  },
+);
+
+export const getSubcategories = cache(
+  async (parentSlug: string): Promise<Category[]> => {
+    const all = await getCategories();
+    return all.filter((c) => c.parentSlug === parentSlug);
+  },
+);
+
+// --- Products --------------------------------------------------------------
+
+export const getProducts = cache(async (): Promise<Product[]> => {
+  const db = isSupabaseConfigured() ? getPublicClient() : null;
+  if (!db) return [...PRODUCTS].sort(byOrder);
+
+  const { data, error } = await db
+    .from("products")
+    .select(
+      "name, slug, grade_designation, uns_number, trademark_owner, sort_order, category:category_id(slug)",
+    )
+    .eq("status", "published");
+
+  if (error || !data) return [...PRODUCTS].sort(byOrder);
+
+  return data
+    .map((r) => ({
+      name: r.name as string,
+      slug: r.slug as string,
+      grade: (r.grade_designation as string) ?? null,
+      uns: (r.uns_number as string) ?? null,
+      trademarkOwner: (r.trademark_owner as string) ?? null,
+      categorySlug: one<{ slug: string }>(r.category)?.slug ?? "",
+      sortOrder: (r.sort_order as number) ?? 0,
+    }))
+    .sort(byOrder);
+});
+
+/**
+ * Products in a category, including those in its sub-categories.
+ *
+ * Without the descendant roll-up, /products/nickel-alloys would render empty because
+ * every nickel alloy actually hangs off Inconel, Incoloy, Monel, Hastelloy or Nimonic.
+ */
+export const getProductsByCategory = cache(
+  async (slug: string): Promise<Product[]> => {
+    const [products, subcategories] = await Promise.all([
+      getProducts(),
+      getSubcategories(slug),
+    ]);
+    const slugs = new Set([slug, ...subcategories.map((c) => c.slug)]);
+    return products.filter((p) => slugs.has(p.categorySlug));
+  },
+);
+
+export const getProduct = cache(
+  async (slug: string): Promise<Product | null> => {
+    const all = await getProducts();
+    return all.find((p) => p.slug === slug) ?? null;
+  },
+);
+
+export const getFeaturedProducts = cache(
+  async (limit = 8): Promise<Product[]> => {
+    const all = await getProducts();
+    // One representative grade per top-level family, so the homepage shows breadth
+    // rather than eight variants of the same alloy.
+    const seen = new Set<string>();
+    const picks: Product[] = [];
+    for (const p of all) {
+      const family = p.categorySlug;
+      if (seen.has(family)) continue;
+      seen.add(family);
+      picks.push(p);
+      if (picks.length >= limit) break;
+    }
+    return picks;
+  },
+);
+
+// --- Industries ------------------------------------------------------------
+
+export const getIndustries = cache(async (): Promise<Industry[]> => {
+  const db = isSupabaseConfigured() ? getPublicClient() : null;
+  if (!db) return [...INDUSTRIES].sort(byOrder);
+
+  const { data, error } = await db
+    .from("industries")
+    .select("name, slug, summary, sort_order")
+    .eq("status", "published");
+
+  if (error || !data) return [...INDUSTRIES].sort(byOrder);
+
+  return data
+    .map((r) => ({
+      name: r.name as string,
+      slug: r.slug as string,
+      summary: (r.summary as string) ?? "",
+      sortOrder: (r.sort_order as number) ?? 0,
+    }))
+    .sort(byOrder);
+});
+
+export const getIndustry = cache(
+  async (slug: string): Promise<Industry | null> => {
+    const all = await getIndustries();
+    return all.find((i) => i.slug === slug) ?? null;
+  },
+);
+
+// --- Helpers ---------------------------------------------------------------
+
+/** The canonical URL path for a product, which always nests under its category. */
+export function productPath(product: Product): string {
+  return `/products/${product.categorySlug}/${product.slug}`;
+}
+
+/**
+ * Trademark owners referenced by the currently published catalogue.
+ *
+ * Drives the footer disclaimer, so it lists only marks actually in use rather than
+ * a hardcoded block that could go stale.
+ */
+export const getTrademarkOwners = cache(async (): Promise<string[]> => {
+  const products = await getProducts();
+  return [
+    ...new Set(
+      products
+        .map((p) => p.trademarkOwner)
+        .filter((o): o is string => Boolean(o)),
+    ),
+  ].sort();
+});

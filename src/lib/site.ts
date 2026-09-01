@@ -1,0 +1,126 @@
+/**
+ * Verified company facts.
+ *
+ * Every value here traces to BUSINESS_REQUIREMENTS.md §1 — the brochure and company
+ * documents. Nothing in this file may be invented. Values the business has not yet
+ * supplied are `null` and the UI must handle that by omitting the element, never by
+ * substituting a plausible-looking placeholder.
+ *
+ * At runtime `site_settings` overrides the contact block, so the sales team can change
+ * a phone number without a deploy. This file is the build-time default and the
+ * single source of truth for facts that are not editable content.
+ */
+
+export const SITE = {
+  name: "Ramani Steel House",
+  shortName: "RSH",
+  legalForm: "Partnership firm",
+  foundedYear: 1974,
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ramanisteel.com",
+
+  /** Brochure positioning line, verbatim. */
+  tagline:
+    "India's leading importer and stockholder of Nickel & Nickel-based Alloys, Stainless Steel, Titanium & Titanium Alloys, Duplex, Super Duplex and High-Performance Stainless Steel materials.",
+
+  address: {
+    line: "65/73, C.P. Tank Road",
+    city: "Mumbai",
+    state: "Maharashtra",
+    postalCode: "400004",
+    country: "India",
+    countryCode: "IN",
+  },
+
+  phones: ["+91 22 2242 1388", "+91 22 6636 2224"],
+  email: "info@ramanisteel.com",
+
+  /** [CONTENT REQUIRED] — WhatsApp CTA stays hidden until this is supplied. */
+  whatsapp: null as string | null,
+
+  /** [CONTENT REQUIRED] — footer statutory block stays hidden until supplied. */
+  gstNumber: null as string | null,
+
+  /** [CONTENT REQUIRED] — Organization `sameAs` stays empty until supplied. */
+  socialLinks: [] as string[],
+} as const;
+
+/** Years in business, computed so it never goes stale in copy. */
+export function yearsInBusiness(now: Date = new Date()): number {
+  return now.getFullYear() - SITE.foundedYear;
+}
+
+/**
+ * The Nippon Steel partnership.
+ *
+ * Scope is deliberately narrow and must stay that way: hot-rolled plates only.
+ * See BUSINESS_REQUIREMENTS.md §3.2 — it must never be attached to busbars,
+ * metal powder, or the catalogue generally.
+ */
+export const NIPPON_PARTNERSHIP = {
+  partners: [
+    "Nippon Steel Stainless Corporation (NSSC)",
+    "Nippon Steel Trading Corporation (NST)",
+  ],
+  country: "Japan",
+  scope: "Stainless Steel and Nickel Alloy Series Hot Rolled Plates",
+  activities: ["stockholding", "distribution", "sales"],
+} as const;
+
+/** Sourcing network, from the brochure. */
+export const SOURCING_COUNTRIES = [
+  "Japan", "Germany", "South Korea", "China", "Taiwan", "Thailand",
+  "Netherlands", "Belgium", "France", "United Kingdom", "Finland", "Italy",
+] as const;
+
+/** Product forms, from the brochure. */
+export const PRODUCT_FORMS = [
+  "Sheets", "Plates", "Coil", "Round Bars", "Flat Bars",
+  "Pipes", "Tubes", "Wires", "Precision Strip Coils",
+] as const;
+
+/** Processing capability, from the brochure. */
+export const PROCESSING = [
+  "Stamping", "Punching", "Laser Cutting", "Waterjet Cutting",
+  "Slitting", "Shearing", "Band Saw Cutting",
+] as const;
+
+/** Core values, verbatim. */
+export const CORE_VALUES = [
+  "Integrity", "Collaboration", "Innovation", "Trust", "Constant Evolution",
+  "Quality", "Sustainability", "Diversity", "Research Oriented",
+] as const;
+
+export const VISION =
+  "To support industries develop world class technology with high quality, functional metals and metal products at most competitive prices with on-time delivery.";
+
+export const MISSION =
+  "To continually stay updated with the trends in the industry and to deliver practical, applicable, competent finest class products according to customer demands.";
+
+/**
+ * Production and tool-room equipment, from RSH - Busbar Division.pdf.
+ *
+ * Real machines with real makes and years. This is the strongest capability proof
+ * the company has, and it beats any generic "state of the art facility" claim.
+ *
+ * NOTE: the source PDF's list continued past the extraction cutoff. Re-verify and
+ * complete before treating this as the full inventory.
+ */
+export const EQUIPMENT = [
+  { machine: "20 Ton Power Press", make: "V Parmar (India)", year: 2023, capacity: "57,600 pcs/day" },
+  { machine: "30 Ton Power Press", make: "Wakefield Rhodes", year: 2008, capacity: "52,800 pcs/day" },
+  { machine: "40 Ton Power Press", make: "Hordern Mason & Edwards Ltd", year: 2010, capacity: "67,200 pcs/day" },
+  { machine: "40 Ton Power Press", make: "Godrej", year: 2002, capacity: "52,800 pcs/day" },
+  { machine: "20 Ton Power Press", make: "Remiremont (France)", year: 2006, capacity: "86,400 pcs/day" },
+  { machine: "Hand Press", make: "SK", year: 2008, capacity: "5,000 pcs/day" },
+  { machine: "Surface Grinding Machine", make: "John Shipman", year: 2002, capacity: 'Bed 6" x 18"' },
+  { machine: "Drilling Machine", make: "SK", year: 2018, capacity: null },
+] as const;
+
+/**
+ * Third-party trademarks appearing in the catalogue.
+ *
+ * Standing rule since 2026-07-27: mark on first use and carry a disclaimer.
+ * See BUSINESS_REQUIREMENTS.md §3.6.
+ */
+export const TRADEMARK_DISCLAIMER =
+  "INCONEL®, INCOLOY®, MONEL® and NIMONIC® are registered trademarks of Special Metals Corporation. HASTELLOY® is a registered trademark of Haynes International, Inc. AL-6XN® is a registered trademark of ATI Properties, Inc. 254 SMO® and 253 MA® are registered trademarks of Outokumpu. Ramani Steel House is an independent stockholder and is not affiliated with, endorsed by, or sponsored by these trademark owners. Grade names are used solely to identify the material specification supplied.";

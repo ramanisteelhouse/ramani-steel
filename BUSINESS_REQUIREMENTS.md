@@ -1,0 +1,152 @@
+# Business Requirements — Ramani Steel House (ramanisteel.com)
+
+Status: **Discovery complete, awaiting sign-off.** Last updated 2026-08-31.
+
+Everything under "Verified" is sourced from company-owned material and is safe to publish.
+Everything under "Required" is marked `[CONTENT REQUIRED]` and must **not** be invented.
+
+---
+
+## 1. Verified facts (safe to publish)
+
+### Company
+
+| Field | Value | Source |
+|---|---|---|
+| Legal name | Ramani Steel House | Brochure, letterhead |
+| Constitution | Partnership firm, 100% family-owned | `Brochure Text.docx`, `Layout and Information.docx` |
+| Established | 1974 (52 years as of 2026) | Brochure, 52-years badge |
+| Address | 65/73, C.P. Tank Road, Mumbai 400 004, Maharashtra, India | Brochure back cover |
+| Landline | +91 (22) 2242 1388 / +91 (22) 6636 2224 | Brochure back cover |
+| Primary email | info@ramanisteel.com | `Ramani Steel House - Brochure.pdf` |
+| Website | www.ramanisteel.com | Brochure |
+
+### Positioning statement (verbatim, brochure)
+
+> India's leading importer and stockholder of Nickel & Nickel-based Alloys, Stainless Steel,
+> Titanium & Titanium Alloys, Duplex, Super Duplex and High-Performance Stainless Steel materials.
+
+### Strategic partnership (major trust asset)
+
+**Nippon Steel Stainless Corporation (NSSC)** and **Nippon Steel Trading Corporation (NST)**, Japan
+have collaborated with Ramani Steel House for **stockholding, distribution and sales** of
+**Stainless Steel and Nickel Alloy Series Hot Rolled Plates**.
+
+> **Scope limit** — carried over from the group's marketing correction log. This partnership covers
+> **hot-rolled plates only**. Do not attach it to the busbar line, the metal-powder line, or the
+> catalogue in general.
+
+### People (public contacts)
+
+| Name | Mobile | Email |
+|---|---|---|
+| Jitendra Chandan | +91 9820052617 | ramanisteel@gmail.com |
+| Mukesh Chandan | +91 9820612525 | ramanistainless@gmail.com |
+| Akshay Chandan | +91 8169182418 `[CONFIRM]` | ajcramani@gmail.com |
+| Mayank Chandan | +91 8097653930 | mayank@ramanisteel.com |
+
+> Akshay Chandan's mobile differs between sources: 8169182418 in the 2024 brochure versus
+> 9619103503 in the earlier text document. **Confirm before publishing.**
+
+### Product range (exact — do not extend without a source)
+
+| Category | Grades |
+|---|---|
+| Pure Nickel | 200, 201, N6, 270 |
+| Inconel | 600, 601, 602CA, 617, 625, 626, 718, 725, X750, 751 |
+| Incoloy | 330, 800, 800H, 800HT, 825, 909, 925 |
+| Monel | K400, K405, K500 |
+| Hastelloy | C276, C22, C4, C2000, X, B3, G |
+| Nimonic | 75, 80A, 90 |
+| Titanium | Grade 1, 2, 3, 4, 5 (Ti6Al4V), 6, 7, 9, 12, 23 (Ti6Al4V ELI) |
+| Stainless Steel | 303, 304, 304H, 304L, 310, 316, 316L, 317L, 309S, 310S, 321H, 347H |
+| Duplex / Super Duplex | 31803; 32750, 32760; 17-4PH (SUS 630), 15-5PH, XM19, 904L (UNS 08904), SMO 254 |
+| 6Mo Stainless | 904L, SMO 254, SMO 654, AL6XN, Alloy 926 |
+| Special Stainless | Alloy 330, 20, 28, 31, 59, 253MA |
+| Busbars | Nickel, Copper, Aluminum, Ni-Plated Copper, Ni-Plated Steel, Ni-Cu Sandwich |
+| Pipe Fittings `[SCOPE CONFIRM]` | Butt Weld Fittings, Ferrule Fittings, Flanges, Forged Fittings |
+
+> Pipe Fittings appear only in the internal `website/Pages list.xlsx` plan, **not** in the printed
+> brochure. Confirm the line is actually stocked before building those pages.
+
+**Forms:** Sheets, Plates, Coil, Bars, Round Bars, Flat Bars, Pipes, Tubes, Wires, Precision Strip Coils
+
+**Processing:** Stamping, Punching, Laser Cutting, Waterjet Cutting, Slitting, Shearing, Band Saw Cutting
+
+**Industries served:** Aerospace, Oil & Gas, Pharmaceutical, Automobile, Construction, EV Battery, Electrical, Chemical
+
+### Manufacturing capability (verified)
+
+From `RSH - Busbar Division.pdf`. Publishable as concrete proof of capability — real machines, makes and years.
+
+| # | Machine | Make | Year | Capacity |
+|---|---|---|---|---|
+| 1 | 20 Ton Power Press | V Parmar (India) | 2023 | 57,600 pcs/day |
+| 2 | 30 Ton Power Press | Wakefield Rhodes | 2008 | 52,800 pcs/day |
+| 3 | 40 Ton Power Press | Hordern Mason & Edwards Ltd | 2010 | 67,200 pcs/day |
+| 4 | 40 Ton Power Press | Godrej | 2002 | 52,800 pcs/day |
+| 5 | 20 Ton Power Press | Remiremont (France) | 2006 | 86,400 pcs/day |
+| 6 | Hand Press | SK | 2008 | 5,000 pcs/day |
+| 7 | Surface Grinding Machine | John Shipman | 2002 | Bed 6" x 18" |
+| 8 | Drilling Machine | SK | 2018 | — |
+
+> The facilities list in the source PDF continued past the extraction cutoff. **Re-verify the
+> complete machine list** before publishing an infrastructure page.
+
+### Global sourcing network
+
+Japan, Germany, South Korea, China, Taiwan, Thailand, Netherlands, Belgium, France, UK, Finland, Italy.
+
+A second source additionally lists UAE, USA, Canada, New Zealand and Australia — `[CONFIRM]` which list is current.
+
+### Vision / Mission / Values (verbatim)
+
+- **Vision:** To support industries develop world class technology with high quality, functional metals and metal products at most competitive prices with on-time delivery.
+- **Mission:** To continually stay updated with the trends in the industry and to deliver practical, applicable, competent finest class products according to customer demands.
+- **Core values:** Integrity · Collaboration · Innovation · Trust · Constant Evolution · Quality · Sustainability · Diversity · Research Oriented
+
+### Available real imagery (no stock photography needed)
+
+`Z:\Marketing & Intro\Marketing\ramani-steel-house\assets\` holds warehouse coils, the NSSC signing
+ceremony, laser cutting, slitting, stamping, busbar close-ups, titanium bars and sheets, Hastelloy
+bar and coil, nine metal-powder products, the logo (horizontal / white / black) and the 52-years badge.
+
+---
+
+## 2. `[CONTENT REQUIRED]` — blocking or near-blocking
+
+These are ordinary B2B trust signals a buyer looks for. **None may be invented.**
+
+| # | Item | Why it matters | Blocking? |
+|---|---|---|---|
+| 1 | **Certifications** (ISO 9001? others) plus scans | Biggest single E-E-A-T lever for industrial buyers. The live site links a Certificates page that now returns 404. | Yes — for a Quality page |
+| 2 | **GST number / CIN / IEC code** | Indian B2B credibility, and Organization schema | Yes — for the footer |
+| 3 | **MOQ per product family** | Buyers filter on this immediately | Yes — for product pages |
+| 4 | **Typical lead times** (ex-stock versus indent) | Top-three B2B buying question | Yes |
+| 5 | Warehouse location(s), area, stock tonnage held | The "stockholder" claim needs substance | High |
+| 6 | Payment terms and accepted currencies | Export enquiries | Medium |
+| 7 | Shipping and Incoterms handled | Export enquiries | Medium |
+| 8 | Test certificate policy (EN 10204 3.1 / 3.2?) | Decisive for aerospace and oil & gas buyers | High |
+| 9 | Named case studies or testimonials (with permission) | Conversion | Medium |
+| 10 | Social profiles (LinkedIn and others) | `sameAs` in Organization schema | Low |
+| 11 | Canonical email: info@ or ramanioffice@ | Form routing | Yes |
+| 12 | WhatsApp business number | Primary mobile CTA | Yes |
+| 13 | Whether Pipe Fittings is a live product line | Page scope | Yes |
+| 14 | Confirmation of Akshay Chandan's mobile | Risk of publishing a wrong number | Yes |
+| 15 | Sales-notification recipients for new enquiries | Lead routing | Yes |
+
+---
+
+## 3. Explicitly forbidden claims
+
+Carried from the group's existing marketing correction log, plus this discovery pass:
+
+1. Do **not** claim "52 years" for the metal powder line — it is a recent addition.
+2. Do **not** attribute powder or busbars to the NSSC/Japan partnership (hot-rolled plates only).
+3. Do **not** state prices, stock quantities or delivery dates — none are verified.
+4. Do **not** publish certifications until scans are supplied.
+5. Do **not** invent tolerances, chemistry or mechanical properties. Cite ASTM/UNS designations only.
+6. Mark `HASTELLOY®`, `INCONEL®`, `INCOLOY®`, `MONEL®` and `NIMONIC®` as third-party trademarks,
+   with a disclaimer that Ramani Steel House is not affiliated with the trademark owners. This has
+   been a standing rule in the group's marketing workflow since 2026-07-27.
+7. No fabricated reviews, ratings, star schema, or customer logos without written permission.
