@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { ButtonLink, Section, SectionHeading } from "@/components/ui";
+import { QuickEnquiry } from "@/components/quick-enquiry";
+import { Section, SectionHeading } from "@/components/ui";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
-import { SITE, SOURCING_COUNTRIES, yearsInBusiness } from "@/lib/site";
+import {
+  CERTIFICATIONS, SOURCING_COUNTRIES,
+  type Certification,
+} from "@/lib/site";
 
 const TRAIL = [
   { name: "Home", path: "/" },
@@ -12,26 +16,22 @@ const TRAIL = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: "Quality & Material Traceability",
+  title: "Quality, Certifications & Traceability",
   description:
-    "How Ramani Steel House sources and verifies material: mill-sourced supply, test certificates with every order, and a global network built over five decades.",
+    "Ramani Steel House is certified to AS9120:2018 for aerospace stockist distributors, ISO 9001:2015 and ISO 14001. Download the certificates and see our material documentation policy.",
   path: "/quality",
 });
 
-/**
- * Quality page.
- *
- * NOTE: there is deliberately no certifications list here.
- *
- * The company's ISO or other accreditations have not been supplied — the legacy
- * site's /certificates.html now returns 404 — and inventing or implying a
- * certification would be both false and, for an industrial buyer, materially
- * misleading. See BUSINESS_REQUIREMENTS.md §2 item 1.
- *
- * Once real certificates exist they go into the `certifications` table and render
- * here as a list with issuing body, number and validity, plus downloadable scans.
- * The section below is written so it reads as complete without them.
- */
+/** Formats an ISO date for display, or returns null so the row is omitted. */
+function formatDate(iso: string | null): string | null {
+  if (!iso) return null;
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
 export default function QualityPage() {
   return (
     <>
@@ -42,12 +42,20 @@ export default function QualityPage() {
         <SectionHeading
           as="h1"
           eyebrow="Quality"
-          title="How we source and verify material"
-          description={`We consider it our responsibility to source and provide the highest quality materials at competitive prices. Over ${yearsInBusiness()} years we have built a supply network that lets us meet the quality and lead time requirements our customers work to.`}
+          title="Certified, and happy to prove it"
+          description={`Our management systems are independently assessed, including to AS9120:2018 — the aerospace standard written specifically for stockist distributors. Every certificate below is downloadable in full.`}
         />
       </Section>
 
-      <Section tone="subtle">
+      <Section tone="subtle" className="pt-0">
+        <div className="grid gap-6 lg:grid-cols-3">
+          {CERTIFICATIONS.map((cert) => (
+            <CertificateCard key={cert.name} cert={cert} />
+          ))}
+        </div>
+      </Section>
+
+      <Section>
         <div className="grid gap-8 md:grid-cols-3">
           <QualityPoint
             title="Mill-sourced supply"
@@ -64,10 +72,10 @@ export default function QualityPage() {
         </div>
       </Section>
 
-      <Section>
+      <Section tone="subtle">
         <div className="max-w-3xl">
           <h2 className="text-2xl font-bold text-steel-900">
-            Documentation we can provide
+            Documentation for your inspection plan
           </h2>
           <p className="mt-3 leading-relaxed text-muted">
             Requirements vary considerably between industries. Aerospace and oil
@@ -81,27 +89,80 @@ export default function QualityPage() {
             against it before you place an order.
           </p>
         </div>
-      </Section>
 
-      <Section tone="dark">
-        <SectionHeading
-          tone="dark"
-          title="Ask about documentation for your order"
-          description={`Tell us the grade, the standard and the certification you need. Our sales team will confirm what ${SITE.name} can supply.`}
-        />
-        <div className="mt-8">
-          <ButtonLink href="/contact" variant="onDark">
-            Talk to sales
-          </ButtonLink>
+        <div className="mt-10 max-w-3xl">
+          <QuickEnquiry productName="Quality documentation" />
         </div>
       </Section>
     </>
   );
 }
 
+function CertificateCard({ cert }: { cert: Certification }) {
+  const issued = formatDate(cert.issuedOn);
+  const expires = formatDate(cert.expiresOn);
+
+  return (
+    <div className="flex flex-col rounded-lg border border-line bg-surface p-6">
+      <h2 className="text-xl font-bold text-steel-900">{cert.name}</h2>
+      <p className="mt-1 text-sm text-muted">{cert.standard}</p>
+
+      <p className="mt-4 text-sm leading-relaxed text-steel-700">
+        {cert.relevance}
+      </p>
+
+      <dl className="mt-5 space-y-2 border-t border-line pt-5 text-sm">
+        {/* Rows are omitted, not blanked, when a value is genuinely unknown. */}
+        {cert.certificateNumber && (
+          <Row label="Certificate no." value={cert.certificateNumber} />
+        )}
+        {cert.issuedBy && <Row label="Issued by" value={cert.issuedBy} />}
+        {issued && <Row label="Issued" value={issued} />}
+        {expires && <Row label="Valid until" value={expires} />}
+      </dl>
+
+      {!cert.certificateNumber && (
+        <p className="mt-4 text-xs leading-relaxed text-muted">
+          Certificate number and validity are shown on the document itself.
+        </p>
+      )}
+
+      <div className="mt-auto pt-6">
+        <a
+          href={cert.documentPath}
+          target="_blank"
+          rel="noopener"
+          data-analytics="certificate_download"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-steel-300 px-4 text-sm font-semibold text-steel-800 transition-colors hover:border-brand-500 hover:text-brand-700"
+        >
+          <svg
+            width="16" height="16" viewBox="0 0 16 16" fill="none"
+            stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"
+            strokeLinejoin="round" aria-hidden="true"
+          >
+            <path d="M8 1v9" />
+            <path d="M4.5 6.5L8 10l3.5-3.5" />
+            <path d="M2 12v2h12v-2" />
+          </svg>
+          View certificate (PDF)
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between gap-4">
+      <dt className="text-muted">{label}</dt>
+      <dd className="text-right font-medium text-steel-900">{value}</dd>
+    </div>
+  );
+}
+
 function QualityPoint({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-6">
+    <div>
       <h2 className="text-lg font-semibold text-steel-900">{title}</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">{body}</p>
     </div>

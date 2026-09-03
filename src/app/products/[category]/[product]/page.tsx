@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { QuoteForm } from "@/components/quote-form";
+import { QuickEnquiry } from "@/components/quick-enquiry";
 import {
   ButtonLink, Designation, Notice, Section, SectionHeading, SpecTable,
 } from "@/components/ui";
@@ -168,21 +168,47 @@ export default async function ProductPage({ params }: Params) {
             </div>
           </div>
 
-          <div id="enquire" className="rounded-lg border border-line bg-surface-subtle p-6 md:p-8">
-            <h2 className="text-xl font-bold text-steel-900">
-              Enquire about {product.name}
-            </h2>
-            <p className="mt-2 text-sm text-muted">
-              Send the form, size and quantity you need. Our sales team will confirm
-              availability and price.
-            </p>
-            <div className="mt-6">
-              <QuoteForm
-                compact
-                kind="product_enquiry"
-                productName={product.name}
-                productSlug={product.slug}
-              />
+          {/*
+            Two routes to an enquiry, in order of effort.
+
+            The two-field CTA comes first because most buyers want a price and a
+            callback, not a form. The detailed form stays one click away for the
+            buyer who already knows the grade, size and tolerance they need.
+          */}
+          <div id="enquire" className="lg:sticky lg:top-24">
+            <QuickEnquiry
+              productName={product.name}
+              productSlug={product.slug}
+            />
+
+            <div className="mt-4 rounded-lg border border-line p-5">
+              <h2 className="text-base font-semibold text-steel-900">
+                Know your exact specification?
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                Send the grade, form, dimensions and quantity and we will quote
+                against it directly.
+              </p>
+              <Link
+                href="/request-quote"
+                className="mt-3 inline-block text-sm font-semibold text-brand-700 hover:underline"
+              >
+                Send a detailed enquiry →
+              </Link>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-2 rounded-lg bg-surface-subtle p-5 text-sm">
+              <p className="font-semibold text-steel-900">Or call us directly</p>
+              {SITE.phones.map((phone) => (
+                <a
+                  key={phone}
+                  href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                  data-analytics="phone_click"
+                  className="font-semibold text-brand-700 hover:underline"
+                >
+                  {phone}
+                </a>
+              ))}
             </div>
           </div>
         </div>

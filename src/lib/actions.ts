@@ -115,18 +115,36 @@ export async function submitInquiry(
     utm_content: str(formData.get("utm_content")),
   };
 
+  /**
+   * The quick CTA sends no message, so build one from the product context. A lead
+   * that reaches the sales team with an empty subject line is a lead they have to
+   * guess at, and the details are already here.
+   */
+  const message =
+    data.message ||
+    [
+      data.productName
+        ? `Enquiry about ${data.productName}.`
+        : "General enquiry from the website.",
+      data.quantity ? `Quantity: ${data.quantity}.` : null,
+      data.specification ? `Specification: ${data.specification}.` : null,
+      "Sent via the quick enquiry form — no message was entered.",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
   const record = {
     kind: data.kind,
     full_name: data.fullName,
     company: data.company || null,
-    email: data.email,
+    email: data.email || null,
     phone: data.phone,
     country: data.country || null,
     product_name_text: data.productName || null,
     quantity: data.quantity || null,
     specification: data.specification || null,
     application_text: data.application || null,
-    message: data.message,
+    message,
     source_path: sourcePath ?? null,
     referrer: referer ?? null,
     ...utm,
@@ -162,18 +180,18 @@ export async function submitInquiry(
         kind: data.kind,
         fullName: data.fullName,
         company: data.company || undefined,
-        email: data.email,
+        email: data.email || "",
         phone: data.phone,
         country: data.country || undefined,
         productName: data.productName || undefined,
         quantity: data.quantity || undefined,
         specification: data.specification || undefined,
         application: data.application || undefined,
-        message: data.message,
+        message,
         sourcePath,
         referrer: referer,
         utm,
-        flaggedFreeEmail: isFreeEmailDomain(data.email),
+        flaggedFreeEmail: data.email ? isFreeEmailDomain(data.email) : false,
       });
     } catch (mailError) {
       console.error("[inquiry] Notification email failed", mailError);

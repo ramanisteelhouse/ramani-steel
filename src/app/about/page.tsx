@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 
+import Image from "next/image";
+
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import {
-  CORE_VALUES, MISSION, NIPPON_PARTNERSHIP, SITE, SOURCING_COUNTRIES,
+  CERTIFICATIONS, CORE_VALUES, LOCATIONS, MISSION, NIPPON_PARTNERSHIP, SITE,
+  SOURCING_COUNTRIES,
   VISION, yearsInBusiness,
 } from "@/lib/site";
 
@@ -73,6 +76,87 @@ export default function AboutPage() {
             nickel alloy series. Our other product lines are sourced through our
             wider global mill network.
           </p>
+        </div>
+
+        {/* The visit itself. A photograph of the delegation and the commemorative
+            plate is a stronger signal than the sentence above it. */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <figure className="overflow-hidden rounded-lg border border-line bg-surface">
+            <Image
+              src="/images/about/nssc-visit-2.webp"
+              alt="Nippon Steel Stainless Corporation delegation presenting a commemorative plate to the Ramani Steel House partners marking 50 years"
+              width={1200}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="h-auto w-full object-cover"
+            />
+            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+              The NSSC delegation presenting a commemorative plate to mark{" "}
+              {SITE.name}&rsquo;s 50 years in metals, at our Mumbai office.
+            </figcaption>
+          </figure>
+
+          <figure className="overflow-hidden rounded-lg border border-line bg-surface">
+            <Image
+              src="/images/about/nssc-visit-1.webp"
+              alt="Representatives of Nippon Steel Stainless Corporation with the Ramani Steel House team at the Mumbai office"
+              width={1200}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="h-auto w-full object-cover"
+            />
+            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+              The NSSC team with ours during their visit to C.P. Tank Road.
+            </figcaption>
+          </figure>
+        </div>
+      </Section>
+
+      {/* Certifications summary — the detail lives on /quality */}
+      <Section>
+        <SectionHeading
+          eyebrow="Accreditation"
+          title="Independently certified"
+          description="Our quality management system is third-party assessed, including to the aerospace standard written specifically for stockist distributors."
+        />
+        <ul className="mt-8 flex flex-wrap gap-3">
+          {CERTIFICATIONS.map((cert) => (
+            <li
+              key={cert.name}
+              className="rounded-md border border-line bg-surface-subtle px-4 py-2.5 text-sm font-semibold text-steel-800"
+            >
+              {cert.name}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8">
+          <ButtonLink href="/quality" variant="secondary">
+            View certificates
+          </ButtonLink>
+        </div>
+      </Section>
+
+      {/* Locations — both appear on the ISO 9001 certified scope */}
+      <Section tone="subtle">
+        <SectionHeading eyebrow="Locations" title="Where we operate" />
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {LOCATIONS.map((location) => (
+            <div
+              key={location.label}
+              className="rounded-lg border border-line bg-surface p-6"
+            >
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-700">
+                {location.label}
+              </h3>
+              <address className="mt-3 not-italic leading-relaxed text-muted">
+                {location.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+            </div>
+          ))}
         </div>
       </Section>
 

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { QuoteForm } from "@/components/quote-form";
+import { QuickEnquiry } from "@/components/quick-enquiry";
 import {
   ButtonLink, Card, Designation, Section, SectionHeading,
 } from "@/components/ui";
@@ -180,8 +180,8 @@ export default async function CategoryPage({ params }: Params) {
             title={`Enquire about ${category.name}`}
             description="Tell us the grade, form, size and quantity. We will confirm availability and price."
           />
-          <div className="rounded-lg bg-surface p-6 md:p-8">
-            <QuoteForm compact productName={category.name} />
+          <div>
+            <QuickEnquiry tone="dark" productName={category.name} />
           </div>
         </div>
       </Section>

@@ -33,6 +33,8 @@ export const INQUIRY_KINDS = [
   "contact",
   "download",
   "product_enquiry",
+  /** The two-field "Get best price" CTA. */
+  "quick_enquiry",
 ] as const;
 
 export const inquirySchema = z.object({
@@ -46,11 +48,22 @@ export const inquirySchema = z.object({
 
   company: z.string().trim().max(160).optional().or(z.literal("")),
 
+  /**
+   * Optional.
+   *
+   * Name and phone are the only required fields. Indian B2B buyers overwhelmingly
+   * expect a callback or a WhatsApp message, and every extra required field on an
+   * enquiry form costs conversions — which is precisely why the IndiaMART-style
+   * CTA this mirrors asks for a mobile number and nothing else. A validated email
+   * is still accepted and preferred where the buyer offers one.
+   */
   email: z
     .string()
     .trim()
     .toLowerCase()
-    .email("Please enter a valid email address."),
+    .email("Please enter a valid email address.")
+    .optional()
+    .or(z.literal("")),
 
   // Permissive on purpose: international buyers write numbers many different ways,
   // and a strict pattern rejects real leads. Length and charset only.
@@ -70,11 +83,17 @@ export const inquirySchema = z.object({
   specification: z.string().trim().max(400).optional().or(z.literal("")),
   application: z.string().trim().max(200).optional().or(z.literal("")),
 
+  /**
+   * Optional, because the quick CTA carries the product name instead. The server
+   * action synthesises a message from the product context when this is empty, so
+   * the sales team never receives a lead with no subject.
+   */
   message: z
     .string()
     .trim()
-    .min(5, "Please tell us what you need.")
-    .max(4000, "Please keep the message under 4000 characters."),
+    .max(4000, "Please keep the message under 4000 characters.")
+    .optional()
+    .or(z.literal("")),
 
   // Honeypot. Real users never see this field, so any value means a bot.
   website: z.string().max(0).optional().or(z.literal("")),

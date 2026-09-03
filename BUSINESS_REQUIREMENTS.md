@@ -119,11 +119,11 @@ These are ordinary B2B trust signals a buyer looks for. **None may be invented.*
 
 | # | Item | Why it matters | Blocking? |
 |---|---|---|---|
-| 1 | **Certifications** (ISO 9001? others) plus scans | Biggest single E-E-A-T lever for industrial buyers. The live site links a Certificates page that now returns 404. | Yes — for a Quality page |
+| ~~1~~ | ~~**Certifications**~~ | **RESOLVED 2026-09-03** — see §4 below | ✅ |
 | 2 | **GST number / CIN / IEC code** | Indian B2B credibility, and Organization schema | Yes — for the footer |
 | 3 | **MOQ per product family** | Buyers filter on this immediately | Yes — for product pages |
 | 4 | **Typical lead times** (ex-stock versus indent) | Top-three B2B buying question | Yes |
-| 5 | Warehouse location(s), area, stock tonnage held | The "stockholder" claim needs substance | High |
+| ~~5~~ | ~~Warehouse location~~ | **RESOLVED** — the Vasai East works appears on the ISO 9001 certified scope; both addresses now published | ✅ |
 | 6 | Payment terms and accepted currencies | Export enquiries | Medium |
 | 7 | Shipping and Incoterms handled | Export enquiries | Medium |
 | 8 | Test certificate policy (EN 10204 3.1 / 3.2?) | Decisive for aerospace and oil & gas buyers | High |
@@ -150,3 +150,48 @@ Carried from the group's existing marketing correction log, plus this discovery 
    with a disclaimer that Ramani Steel House is not affiliated with the trademark owners. This has
    been a standing rule in the group's marketing workflow since 2026-07-27.
 7. No fabricated reviews, ratings, star schema, or customer logos without written permission.
+
+---
+
+## 4. Certifications — verified 2026-09-03
+
+Transcribed from the certificate PDFs on the company share. The PDFs are published
+at `/documents/*.pdf` so buyers download the original rather than trust a claim.
+
+| Certification | Number | Issued by | Issued | Valid until |
+|---|---|---|---|---|
+| **AS9120:2018** — aerospace, stockist distributors | UQ-2024102430 | UK Certifications | 24 Oct 2024 | 23 Oct 2027 |
+| **ISO 9001:2015** — quality management | 23MEQOO63 | `[CONFIRM]` | 26 Oct 2023 | **25 Oct 2026** |
+| **ISO 14001** — environmental | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` |
+
+### Three things need action
+
+1. ⚠️ **The ISO 9001 certificate expires 25 October 2026** — roughly seven weeks from
+   today. Recertification should already be in hand. The website will keep showing
+   "Valid until 25 October 2026" until the new certificate replaces it, and an
+   expired certificate on a public Quality page is worse than none.
+2. **ISO 14001 could not be read.** Both 14001 PDFs are image-only scans with no text
+   layer, and this machine has no OCR. Certificate number, issuer and validity are
+   therefore unknown and are **not** displayed — the card links the PDF and says the
+   details are on the document. Supply them and they will render.
+3. **The ISO 9001 certificate number reads `23MEQOO63`.** The characters after `23MEQ`
+   are ambiguous between the letter O and the digit 0 in the source. **Confirm before
+   this is quoted to a customer.** The issuing body is also not in the PDF's text
+   layer.
+
+### Also recovered from the certificates
+
+- **Second address — the works:** Gala No. 22, Dewan and Shah Industrial Estate No. 4,
+  Navghar, Vasai East 401 202, Maharashtra. It sits inside the ISO 9001 certified
+  scope alongside the CP Tank Road office, and both are now published.
+- **Fuller head-office address:** Ground Floor, 65/73, **Habib Building**, C.P. Tank Road.
+- **Wider certified scope than the brochure states** — the certificates also list
+  **tantalum, cobalt alloys, aluminium and alloys, and copper and alloys**, none of
+  which appear in the brochure product range. Confirm whether these are actively
+  stocked; if so the catalogue is missing several families.
+
+### Not yet published
+
+`AIF ISO CERT` duplicates the ISO 9001 certificate (IAF-accredited copy) and is not
+published separately. `ZED PLEDGE - RAMANI.pdf` is a pledge rather than a
+certification and has been left out pending a decision on whether to show it.

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { QuoteForm } from "@/components/quote-form";
+import { QuickEnquiry } from "@/components/quick-enquiry";
 import { ButtonLink, Card, Section, SectionHeading } from "@/components/ui";
 import { getIndustries, getIndustry, getTopCategories } from "@/lib/data";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
@@ -113,8 +113,8 @@ export default async function IndustryPage({ params }: Params) {
             title={`${industry.name} enquiry`}
             description="Tell us the grade, form and quantity, or describe the service conditions and we will suggest options."
           />
-          <div className="rounded-lg bg-surface p-6 md:p-8">
-            <QuoteForm compact productName={`${industry.name} requirement`} />
+          <div>
+            <QuickEnquiry tone="dark" productName={`${industry.name} materials`} />
           </div>
         </div>
       </Section>

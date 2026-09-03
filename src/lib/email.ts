@@ -130,6 +130,8 @@ export async function sendSalesNotification(
       lead.company ? ` (${lead.company})` : ""
     }`,
     text: body,
-    replyTo: lead.email,
+    // Only set a reply-to when the buyer actually gave an email; the quick CTA
+    // asks for a phone number only.
+    ...(lead.email ? { replyTo: lead.email } : {}),
   });
 }

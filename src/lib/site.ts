@@ -117,6 +117,97 @@ export const EQUIPMENT = [
 ] as const;
 
 /**
+ * Certifications.
+ *
+ * Every field below was read out of the actual certificate PDFs on the company
+ * share — numbers, dates and scopes are transcribed, not summarised. The PDFs
+ * themselves are served from /documents so a buyer's QA department can download
+ * the original rather than trust a claim on a web page.
+ *
+ * `certificateNumber: null` means the field genuinely could not be read. Both
+ * ISO 14001 PDFs are image-only scans with no text layer, and this machine has no
+ * OCR, so those fields are unknown rather than guessed.
+ */
+export type Certification = {
+  name: string;
+  standard: string;
+  certificateNumber: string | null;
+  issuedBy: string | null;
+  issuedOn: string | null;
+  expiresOn: string | null;
+  scope: string;
+  documentPath: string;
+  /** Why a buyer should care. Kept factual, not promotional. */
+  relevance: string;
+};
+
+export const CERTIFICATIONS: Certification[] = [
+  {
+    name: "AS9120:2018",
+    standard: "Quality Management Systems — Aerospace Requirements for Stockist Distributors",
+    certificateNumber: "UQ-2024102430",
+    issuedBy: "UK Certifications",
+    issuedOn: "2024-10-24",
+    expiresOn: "2027-10-23",
+    scope:
+      "Importer, stockholder, exporter and distributor of ferrous and non-ferrous metals including stainless steel, nickel and nickel alloys, titanium and alloys, cobalt alloys, tantalum and alloys, aluminium and alloys, copper and alloys, and alloy steels, in sheets, plates, round bars, profiles, pipes, tubes, fittings, strips, shims, coils, foils and wires.",
+    documentPath: "/documents/as9120-2018.pdf",
+    relevance:
+      "The aerospace standard written specifically for stockist distributors. It covers traceability, counterfeit-part prevention and records retention — the controls an aerospace buyer audits before approving a supplier.",
+  },
+  {
+    name: "ISO 9001:2015",
+    standard: "Quality Management Systems",
+    certificateNumber: "23MEQOO63",
+    issuedBy: null, // not present in the PDF's text layer
+    issuedOn: "2023-10-26",
+    expiresOn: "2026-10-25",
+    scope:
+      "Importer and exporter, distributor, stockholder and supplier of stainless steel, titanium and alloys, duplex, super duplex, nickel alloys, nickel strips, tantalum, cobalt alloys and various super alloys. Manufacturers of busbars and sheet metal components.",
+    documentPath: "/documents/iso-9001-2015.pdf",
+    relevance:
+      "The general quality management standard, covering how orders, inspection and non-conformances are controlled.",
+  },
+  {
+    name: "ISO 14001",
+    standard: "Environmental Management Systems",
+    certificateNumber: null,
+    issuedBy: null,
+    issuedOn: null,
+    expiresOn: null,
+    scope: "Environmental management system covering the company's operations.",
+    documentPath: "/documents/iso-14001.pdf",
+    relevance:
+      "Environmental management, increasingly requested in supplier qualification questionnaires.",
+  },
+];
+
+/**
+ * Registered addresses.
+ *
+ * The Vasai East works appears on the ISO 9001 certificate alongside the CP Tank
+ * Road office; both are part of the certified scope.
+ */
+export const LOCATIONS = [
+  {
+    label: "Head office",
+    lines: [
+      "Ground Floor, 65/73, Habib Building",
+      "C.P. Tank Road",
+      "Mumbai 400 004, Maharashtra, India",
+    ],
+  },
+  {
+    label: "Works",
+    lines: [
+      "Gala No. 22, Dewan and Shah Industrial Estate No. 4",
+      "Navghar, Vasai East",
+      "Palghar 401 202, Maharashtra, India",
+    ],
+  },
+] as const;
+
+/**
  * Third-party trademarks appearing in the catalogue.
  *
  * Standing rule since 2026-07-27: mark on first use and carry a disclaimer.

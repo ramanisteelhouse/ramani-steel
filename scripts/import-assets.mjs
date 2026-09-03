@@ -13,7 +13,7 @@
  * this site. SOURCES below is hand-picked for that reason — do not glob the tree.
  */
 
-import { readdir, mkdir, access } from "node:fs/promises";
+import { readdir, mkdir, access, copyFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 
@@ -50,6 +50,35 @@ const FEATURE = {
   // Real NSSC Japan mill marking — genuine proof for the partnership section.
   "nssc-plate": "Super Duplex/Super Duplex Plates NSSC Japan Marking.jpg",
 };
+
+/**
+ * Company photographs for the About page, from a different root than the
+ * product-wise tree.
+ */
+const COMPANY_PHOTOS = {
+  "nssc-visit-1": "Z:/Photos - Stock, Infra/Client Visit/NSSC Visit - RSH.jpeg",
+  "nssc-visit-2": "Z:/Photos - Stock, Infra/Client Visit/NSSC visit - RSH.jpg",
+};
+
+/**
+ * Certificates, copied verbatim as PDFs for download.
+ *
+ * Not converted or re-rendered: a buyer's QA department wants the original
+ * document, and an image of a certificate is worth much less than the file.
+ *
+ * ISO 14001 is included but its number and validity could NOT be read — both
+ * 14001 PDFs are image-only scans with no text layer, and this machine has no
+ * pdftoppm/OCR to read them. Those fields stay unknown in src/lib/site.ts rather
+ * than being guessed. See BUSINESS_REQUIREMENTS.md.
+ */
+const CERTIFICATES = {
+  "iso-9001-2015": "ISO Registration Certificate with IAF -9001-2015  RSH.pdf",
+  "as9120-2018": "UQ - 2024102430 - AS9120-2018- RAMANI STEEL HOUSE   UKCERT.pdf",
+  "iso-14001": "ISO CERTIFICATE 14001 - RSH new.pdf",
+};
+
+const CERT_DIR =
+  "Z:/Company docs - Legal etc/Ramani/Ceritificates - GST etc/Quality Certificates";
 
 const IMAGE_RE = /\.(jpe?g|png|webp)$/i;
 const MAX_PER_CATEGORY = 3;
@@ -120,6 +149,30 @@ async function main() {
       console.log(`  feature/${name}`);
     } else {
       console.warn(`  ! feature/${name}: missing`);
+    }
+  }
+
+  // Company photographs (About page)
+  await mkdir(`${OUT}/about`, { recursive: true });
+  for (const [name, src] of Object.entries(COMPANY_PHOTOS)) {
+    if (await exists(src)) {
+      await emit(src, `${OUT}/about/${name}`);
+      count++;
+      console.log(`  about/${name}`);
+    } else {
+      console.warn(`  ! about/${name}: missing`);
+    }
+  }
+
+  // Certificates, copied byte-for-byte. QA departments want the original file.
+  await mkdir("public/documents", { recursive: true });
+  for (const [name, file] of Object.entries(CERTIFICATES)) {
+    const src = join(CERT_DIR, file);
+    if (await exists(src)) {
+      await copyFile(src, `public/documents/${name}.pdf`);
+      console.log(`  documents/${name}.pdf`);
+    } else {
+      console.warn(`  ! documents/${name}: missing`);
     }
   }
 
