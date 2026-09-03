@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { cx } from "@/components/ui";
@@ -45,17 +46,16 @@ export function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="container-page">
         <div className="flex h-16 items-center justify-between gap-4 md:h-20">
-          <Link
-            href="/"
-            className="flex flex-col leading-tight"
-            aria-label="Ramani Steel House, home"
-          >
-            <span className="text-lg font-bold tracking-tight text-steel-900 md:text-xl">
-              RAMANI STEEL HOUSE
-            </span>
-            <span className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-brand-600">
-              Stockholders since 1974
-            </span>
+          <Link href="/" aria-label="Ramani Steel House, home" className="shrink-0">
+            {/* priority: the logo is above the fold on every page. */}
+            <Image
+              src="/images/brand/logo-horizontal.png"
+              alt="Ramani Steel House"
+              width={640}
+              height={118}
+              priority
+              className="h-9 w-auto md:h-11"
+            />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">

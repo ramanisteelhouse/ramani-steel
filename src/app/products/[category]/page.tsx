@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -12,6 +13,7 @@ import {
   getCategories, getCategory, getProductsByCategory, getSubcategories,
   productPath,
 } from "@/lib/data";
+import { categoryImages } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { PRODUCT_FORMS } from "@/lib/site";
 
@@ -52,6 +54,9 @@ export default async function CategoryPage({ params }: Params) {
     ? allCategories.find((c) => c.slug === category.parentSlug)
     : null;
 
+  const gallery = categoryImages(category.slug);
+  const hero = gallery[0] ?? null;
+
   const trail = [
     { name: "Home", path: "/" },
     { name: "Products", path: "/products" },
@@ -65,17 +70,57 @@ export default async function CategoryPage({ params }: Params) {
       <Breadcrumbs trail={trail} />
 
       <Section>
-        <SectionHeading
-          as="h1"
-          eyebrow={parent ? parent.name : "Product range"}
-          title={category.name}
-          description={category.summary}
-        />
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/request-quote">Request a quote</ButtonLink>
-          <ButtonLink href="/contact" variant="secondary">Talk to sales</ButtonLink>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
+            <SectionHeading
+              as="h1"
+              eyebrow={parent ? parent.name : "Product range"}
+              title={category.name}
+              description={category.summary}
+            />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/request-quote">Request a quote</ButtonLink>
+              <ButtonLink href="/contact" variant="secondary">Talk to sales</ButtonLink>
+            </div>
+          </div>
+
+          {/* Our own stock, not stock photography. Omitted where we have none. */}
+          {hero && (
+            <div className="relative aspect-4/3 overflow-hidden rounded-lg border border-line">
+              <Image
+                src={hero.src}
+                alt={hero.alt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          )}
         </div>
       </Section>
+
+      {gallery.length > 1 && (
+        <Section tone="subtle" className="pt-0">
+          <h2 className="sr-only">{category.name} stock photographs</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {gallery.slice(1).map((image) => (
+              <figure
+                key={image.src}
+                className="relative aspect-4/3 overflow-hidden rounded-lg border border-line"
+              >
+                <Image
+                  src={image.thumb}
+                  alt={image.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </figure>
+            ))}
+          </div>
+        </Section>
+      )}
 
       {subcategories.length > 0 && (
         <Section tone="subtle" className="pt-0">

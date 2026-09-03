@@ -14,19 +14,23 @@
 */
 
 @theme {
-  /* Brand — royal blue from the 52-years badge. Primary actions, links. */
-  --color-brand-50: #eef4fc;
-  --color-brand-100: #d6e4f7;
-  --color-brand-200: #adc8ef;
-  --color-brand-300: #7ba5e3;
-  --color-brand-400: #4a7fd2;
-  --color-brand-500: #2b62bd;
-  --color-brand-600: #1b4c9c;
-  --color-brand-700: #163d7d;
-  --color-brand-800: #133463;
-  --color-brand-900: #112b50;
+  /*
+    Three colours only, per the brand: white, black, and the logo's steel gradient.
+    The royal blue that used to live here came from the 52-years badge, not the
+    logo, and having two competing blues is what made the palette feel generic.
+    Brand and steel are now the same ramp — the logo colour is the accent.
+  */
+  --color-brand-50: #f2f5f6;
+  --color-brand-100: #e0e7e9;
+  --color-brand-200: #c2d0d5;
+  --color-brand-300: #9bb0b8;
+  --color-brand-400: #7b959e;
+  --color-brand-500: #587680;
+  --color-brand-600: #3e5c66;  /* logo gradient, light end */
+  --color-brand-700: #34505a;
+  --color-brand-800: #2b4650;  /* logo gradient, dark end */
+  --color-brand-900: #1e343c;
 
-  /* Steel — the logo gradient. Dark sections, headings, footer. */
   --color-steel-50: #f4f6f7;
   --color-steel-100: #e3e8ea;
   --color-steel-200: #c7d1d6;
@@ -34,9 +38,12 @@
   --color-steel-400: #708894;
   --color-steel-500: #536e7b;
   --color-steel-600: #3e5c66;
-  --color-steel-700: #344c55;
-  --color-steel-800: #2b3a42;
-  --color-steel-900: #1e2a30;
+  --color-steel-700: #34505a;
+  --color-steel-800: #22333a;
+  --color-steel-900: #16242a;
+
+  /* True black, for the premium full-bleed sections. */
+  --color-carbon: #0b1013;
 
   /* Accent — badge gold. Heritage and certification cues only, used sparingly. */
   --color-accent-400: #d8bd83;
@@ -44,11 +51,11 @@
   --color-accent-600: #a8873f;
 
   /* Neutrals */
-  --color-ink: #16191c;
+  --color-ink: #0f1417;
   --color-muted: #5b6670;
-  --color-line: #e2e6e9;
+  --color-line: #e4e8ea;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f7f9fa;
+  --color-surface-subtle: #f6f8f9;
 
   /* Semantic */
   --color-success: #1a7f4b;
@@ -147,5 +154,66 @@
   .table-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  /* The logo's own gradient, for hero rules and accents. */
+  .brand-gradient {
+    background-image: linear-gradient(
+      120deg,
+      var(--color-brand-400) 0%,
+      var(--color-brand-600) 45%,
+      var(--color-brand-800) 100%
+    );
+  }
+
+  .brand-gradient-text {
+    background-image: linear-gradient(
+      120deg,
+      var(--color-brand-300) 0%,
+      var(--color-brand-500) 55%,
+      var(--color-brand-700) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Editorial display sizing, fluid so it never needs a breakpoint stack. */
+  .text-display {
+    font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.028em;
+    font-weight: 700;
+  }
+
+  .text-display-sm {
+    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  /* Hairline separators. Depth here comes from lines, not shadows. */
+  .hairline-t { border-top: 1px solid color-mix(in srgb, var(--color-line) 100%, transparent); }
+  .hairline-b { border-bottom: 1px solid color-mix(in srgb, var(--color-line) 100%, transparent); }
+
+  /*
+    Scroll reveal, CSS only.
+    animation-timeline is progressive: browsers without it simply show the content,
+    which is the correct fallback and needs no JavaScript or hydration.
+  */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-fade-up linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 22%;
+      }
+    }
+  }
+
+  @keyframes reveal-fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
   }
 }
