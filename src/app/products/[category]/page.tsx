@@ -14,6 +14,7 @@ import {
   productPath,
 } from "@/lib/data";
 import { categoryImages } from "@/lib/images";
+import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { PRODUCT_FORMS } from "@/lib/site";
 
@@ -117,6 +118,76 @@ export default async function CategoryPage({ params }: Params) {
                   className="object-cover"
                 />
               </figure>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/*
+        Cell-format fitment table, busbars only.
+
+        This is the deliberate point of difference from nickelbusbar.com, which
+        indexes the same products by material (pure / plated / custom). Indexing by
+        cell format answers the question a pack designer actually arrives with, so
+        the two sites rank for different queries instead of competing. See
+        ARCHITECTURE.md §0 and the note in src/lib/specs.ts.
+      */}
+      {category.slug === "busbars" && (
+        <Section tone="subtle" className="pt-0">
+          <h2 className="text-2xl font-bold text-steel-900">
+            Find the strip for your cell
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            Nickel strip is punched to a centre distance, and that is what has to
+            match your pack layout. Sizes below are formats we have produced.
+            Tooling outside this range can be made — send the drawing.
+          </p>
+
+          <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
+            <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
+              <caption className="sr-only">
+                Nickel strip fitment by lithium-ion cell format
+              </caption>
+              <thead>
+                <tr className="border-b border-line bg-surface-subtle">
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Cell format</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Centre distance (mm)</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Width (mm)</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Thickness (mm)</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Parallel</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Form</th>
+                </tr>
+              </thead>
+              <tbody>
+                {BATTERY_STRIP_FITMENT.map((fit, i) => (
+                  <tr key={fit.format} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
+                    <th scope="row" className="border-b border-line px-4 py-3">
+                      <span className="designation font-semibold text-steel-900">{fit.format}</span>
+                      <span className="mt-0.5 block text-xs font-normal text-muted">
+                        {fit.variants} size{fit.variants === 1 ? "" : "s"} produced
+                      </span>
+                    </th>
+                    <td className="designation border-b border-line px-4 py-3 text-ink">{fit.cellDiameterMm}</td>
+                    <td className="designation border-b border-line px-4 py-3 text-ink">{fit.widthMm}</td>
+                    <td className="designation border-b border-line px-4 py-3 text-ink">{fit.thicknessMm}</td>
+                    <td className="border-b border-line px-4 py-3 text-muted">{fit.configurations.join(", ")}</td>
+                    <td className="border-b border-line px-4 py-3 text-muted">{fit.forms.join(", ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {BATTERY_STRIP_FITMENT.map((fit) => (
+              <div key={fit.format} className="rounded-md border border-line bg-surface p-4">
+                <h3 className="designation font-semibold text-steel-900">
+                  {fit.format} patterns
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {fit.patterns.join(" · ")}
+                </p>
+              </div>
             ))}
           </div>
         </Section>

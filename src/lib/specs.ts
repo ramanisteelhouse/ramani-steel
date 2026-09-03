@@ -164,6 +164,152 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
   },
 };
 
+/**
+ * Busbars and battery strip.
+ *
+ * Standards are those recorded against these products in the company's own
+ * busbar product database (ASTM B162 for pure nickel strip and sheet, B187 for
+ * copper bar). Sizes come from `NICKEL CUSTOM SIZE AND DATA.xlsx`.
+ */
+Object.assign(GRADE_SPECS, {
+  "nickel-busbar": {
+    character:
+      "Pure nickel interconnect for lithium-ion cells, punched to the centre distance of the pack layout. Nickel is used rather than copper at the cell tab because it spot welds cleanly to the can and resists the corrosion that would otherwise form at the joint.",
+    standards: ["ASTM B162"],
+    sizes: [
+      { form: "Strip", thicknessMm: "0.15 – 0.20", widthMm: "25.5 – 187.5", lengthMm: "Cut to pack length" },
+      { form: "Coil", thicknessMm: "0.15 – 0.20", widthMm: "27.3 – 76.5", lengthMm: "Continuous" },
+    ],
+    applications: [
+      { sector: "EV battery packs", detail: "Cell-to-cell interconnection in 18650, 21700, 26650, 32650 and 32700 formats, in 2P, 3P and 4P configurations." },
+      { sector: "Energy storage", detail: "Stationary storage modules where joint resistance over thousands of cycles decides pack life." },
+      { sector: "Solar storage", detail: "Battery banks assembled from cylindrical cells." },
+      { sector: "Power tools & e-mobility", detail: "Compact packs where the strip pattern has to carry current in a tight footprint." },
+    ],
+    faqs: [
+      {
+        question: "Which nickel strip thickness should I use?",
+        answer:
+          "We produce at 0.15 mm and 0.20 mm. Thicker strip carries more current and runs cooler, but needs more spot-welding energy and is less forgiving of electrode wear. The right choice depends on the current each parallel group has to carry, so send us the pack configuration and the continuous discharge you are designing for.",
+      },
+      {
+        question: "What is the difference between a fuse and a no-fuse strip pattern?",
+        answer:
+          "A fuse pattern has a deliberately narrowed section at each cell tab, so that a single failed cell burns its own link open instead of drawing current from the rest of the parallel group. A no-fuse pattern carries more current but offers no such protection. Zig-zag and honeycomb variants of both are produced.",
+      },
+      {
+        question: "Can you punch nickel strip to our own cell spacing?",
+        answer:
+          "Yes. The strips are punched to a centre distance, and we hold tooling across a range from 18.5 mm to 34.5 mm. Send the cell format, the centre distance and the parallel count and we will confirm whether it runs on existing tooling or needs a new die.",
+      },
+    ],
+  } satisfies GradeSpec,
+
+  "copper-busbar": {
+    character:
+      "High-conductivity copper bar for pack-level current paths, where the conductor carries the combined output of many parallel groups rather than the current of a single cell.",
+    standards: ["ASTM B187"],
+    sizes: [],
+    applications: [
+      { sector: "EV battery packs", detail: "Module-to-module and pack-level current paths, and connections to the main contactor." },
+      { sector: "Energy storage", detail: "Distribution busbars inside stationary storage cabinets." },
+      { sector: "Electrical distribution", detail: "Switchgear, panel boards and earthing connections." },
+    ],
+    faqs: [
+      {
+        question: "When should a pack use a copper busbar instead of nickel strip?",
+        answer:
+          "They do different jobs. Nickel strip connects cell to cell, because it spot welds to the cell can and resists corrosion at the joint. Copper busbar carries the pack-level current, where copper's much higher conductivity matters and nothing is being welded to a cell can. Most packs use both.",
+      },
+    ],
+  } satisfies GradeSpec,
+});
+
+/**
+ * Battery strip fitment, by cell format.
+ *
+ * SOURCE: `NICKEL CUSTOM SIZE AND DATA.xlsx` on the company share — 41 rows of
+ * real produced sizes, aggregated by cell format.
+ *
+ * WHY THIS SHAPE, AND WHY IT DIFFERS FROM nickelbusbar.com
+ *
+ * nickelbusbar.com organises the same products by material type — pure nickel,
+ * nickel-plated, custom. That answers "which material do I need?".
+ *
+ * This table organises by CELL FORMAT instead, because that is the question a
+ * pack designer actually arrives with: "I am building on 21700 cells in 3P, what
+ * strip fits?" Same products, a different index, a different search intent, and
+ * therefore not a duplicate of the sister site — the two rank for different
+ * queries rather than competing for one. See ARCHITECTURE.md §0.
+ *
+ * `cellDiameterMm` is the centre distance the strip is punched to, which is what
+ * has to match the pack layout — not the cell's own diameter.
+ */
+export type CellFitment = {
+  format: string;
+  /** Centre-distance range the strips are punched to. */
+  cellDiameterMm: string;
+  widthMm: string;
+  thicknessMm: string;
+  configurations: string[];
+  patterns: string[];
+  forms: string[];
+  variants: number;
+};
+
+export const BATTERY_STRIP_FITMENT: CellFitment[] = [
+  {
+    format: "18650",
+    cellDiameterMm: "18.5 – 20.2",
+    widthMm: "25.5 – 64",
+    thicknessMm: "0.15, 0.20",
+    configurations: ["2P", "3P", "4P"],
+    patterns: ["H-type", "H-type plated", "Zig-zag honeycomb fuse", "Zig-zag double fuse", "Zig-zag no-fuse", "S-type honeycomb fuse", "Slant H-type 3P"],
+    forms: ["Strip", "Coil"],
+    variants: 15,
+  },
+  {
+    format: "21700",
+    cellDiameterMm: "21.7 – 23.0",
+    widthMm: "31 – 76.5",
+    thicknessMm: "0.15, 0.20",
+    configurations: ["2P", "3P", "4P"],
+    patterns: ["H-type", "H-type boxed", "H-type double fuse", "H-type fuse custom"],
+    forms: ["Strip", "Coil"],
+    variants: 10,
+  },
+  {
+    format: "26650",
+    cellDiameterMm: "27.5",
+    widthMm: "38",
+    thicknessMm: "0.20",
+    configurations: ["2P"],
+    patterns: ["H-type boxed 18 × 18 mm"],
+    forms: ["Coil"],
+    variants: 1,
+  },
+  {
+    format: "32650",
+    cellDiameterMm: "32.5 – 34.5",
+    widthMm: "45 – 187.5",
+    thicknessMm: "0.15, 0.20",
+    configurations: ["2P", "4P"],
+    patterns: ["H-type", "H-type boxed", "H-type plated"],
+    forms: ["Strip"],
+    variants: 7,
+  },
+  {
+    format: "32700",
+    cellDiameterMm: "33.2 – 33.3",
+    widthMm: "40 – 72.8",
+    thicknessMm: "0.15, 0.20",
+    configurations: ["2P"],
+    patterns: ["Zig-zag honeycomb", "Slant H-type offset honeycomb"],
+    forms: ["Strip"],
+    variants: 3,
+  },
+];
+
 export function gradeSpec(slug: string): GradeSpec | null {
   return GRADE_SPECS[slug] ?? null;
 }
