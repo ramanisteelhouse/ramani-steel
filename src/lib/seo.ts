@@ -10,6 +10,17 @@ import { SITE } from "@/lib/site";
  */
 
 const TITLE_SUFFIX = ` | ${SITE.name}`;
+
+/**
+ * Budget for the page title BEFORE the brand suffix is appended.
+ *
+ * Deliberately not "60 minus the suffix". Reserving room for the brand left only
+ * ~39 characters and truncated real titles mid-phrase — "Titanium Grade 5
+ * (Ti-6Al-4V) Sheet…" lost the "Supplier in India" that the title existed to
+ * carry. Google truncates from the end, so the brand is the right thing to lose:
+ * it is the least informative part and the reader already knows whose result it
+ * is from the URL.
+ */
 const MAX_TITLE = 60;
 const MAX_DESCRIPTION = 160;
 
@@ -51,8 +62,7 @@ export function buildMetadata({
   modifiedTime,
 }: BuildMetadataInput): Metadata {
   const url = absoluteUrl(path);
-  // Reserve room for the suffix so the full string stays inside the SERP cutoff.
-  const pageTitle = clamp(title, MAX_TITLE - TITLE_SUFFIX.length);
+  const pageTitle = clamp(title, MAX_TITLE);
   const fullTitle = `${pageTitle}${TITLE_SUFFIX}`;
   const desc = clamp(description, MAX_DESCRIPTION);
   const images = ogImage ? [{ url: absoluteUrl(ogImage) }] : undefined;

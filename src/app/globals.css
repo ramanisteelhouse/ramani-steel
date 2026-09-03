@@ -150,10 +150,23 @@
     .container-page { padding-inline: 2rem; }
   }
 
-  /* Wide technical tables scroll inside themselves; the page never scrolls sideways */
+  /*
+    Wide technical tables scroll inside themselves; the page never scrolls sideways.
+
+    `min-width: 0` is what actually makes that true. A grid or flex item defaults to
+    `min-width: auto`, meaning it refuses to shrink below its content's min-content
+    width — so a table with `min-w-[34rem]` inside a grid column widens the column,
+    then the page, and the whole document scrolls horizontally instead of the table.
+  */
   .table-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    min-width: 0;
+  }
+
+  /* Opt-in for any grid/flex child that contains scrollable wide content. */
+  .min-w-0-safe {
+    min-width: 0;
   }
 
   /* The logo's own gradient, for hero rules and accents. */
