@@ -34,20 +34,69 @@ function one<T>(value: T | T[] | null | undefined): T | null {
   return value ?? null;
 }
 
+let warnedAboutFallback = false;
+
+/**
+ * Whether to read the build-time catalogue instead of the database.
+ *
+ * The seeded catalogue exists so the site builds before Supabase is provisioned.
+ * That is a development convenience and nothing more — shipping it to production
+ * would serve a snapshot frozen at build time while the admin's edits went
+ * nowhere, silently and with no error anywhere to notice.
+ *
+ * So in production it is not a fallback at all: a missing configuration fails the
+ * build. Better to not deploy than to deploy a site quietly disconnected from its
+ * own database.
+ */
+function useFallback(): boolean {
+  if (isSupabaseConfigured()) return false;
+
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "Supabase is not configured. NEXT_PUBLIC_SUPABASE_URL and " +
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY are required for a production build — " +
+        "the build-time catalogue fallback is development-only and must never " +
+        "be served to buyers.",
+    );
+  }
+
+  if (!warnedAboutFallback) {
+    warnedAboutFallback = true;
+    console.warn(
+      "[data] Supabase not configured; reading the build-time catalogue. " +
+        "Set NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local to read live data.",
+    );
+  }
+  return true;
+}
+
+/**
+ * Fail loudly when a query errors against a configured database.
+ *
+ * Previously every accessor swallowed the error and returned the seeded
+ * catalogue, which meant a broken query, a missing table or a wrong RLS policy
+ * all looked like a working site serving slightly stale content. That is exactly
+ * the failure worth being noisy about.
+ */
+function assertQueryOk(table: string, error: { message: string } | null): void {
+  if (!error) return;
+  throw new Error(`[data] Query on "${table}" failed: ${error.message}`);
+}
+
 // --- Categories ------------------------------------------------------------
 
 export const getCategories = cache(async (): Promise<Category[]> => {
-  const db = isSupabaseConfigured() ? getPublicClient() : null;
-  if (!db) return [...CATEGORIES].sort(byOrder);
+  if (useFallback()) return [...CATEGORIES].sort(byOrder);
+  const db = getPublicClient()!;
 
   const { data, error } = await db
     .from("product_categories")
     .select("name, slug, summary, sort_order, parent:parent_id(slug)")
     .eq("status", "published");
 
-  if (error || !data) return [...CATEGORIES].sort(byOrder);
+  assertQueryOk("product_categories", error);
 
-  return data
+  return (data ?? [])
     .map((r) => ({
       name: r.name as string,
       slug: r.slug as string,
@@ -81,8 +130,8 @@ export const getSubcategories = cache(
 // --- Products --------------------------------------------------------------
 
 export const getProducts = cache(async (): Promise<Product[]> => {
-  const db = isSupabaseConfigured() ? getPublicClient() : null;
-  if (!db) return [...PRODUCTS].sort(byOrder);
+  if (useFallback()) return [...PRODUCTS].sort(byOrder);
+  const db = getPublicClient()!;
 
   const { data, error } = await db
     .from("products")
@@ -91,9 +140,9 @@ export const getProducts = cache(async (): Promise<Product[]> => {
     )
     .eq("status", "published");
 
-  if (error || !data) return [...PRODUCTS].sort(byOrder);
+  assertQueryOk("products", error);
 
-  return data
+  return (data ?? [])
     .map((r) => ({
       name: r.name as string,
       slug: r.slug as string,
@@ -151,17 +200,17 @@ export const getFeaturedProducts = cache(
 // --- Industries ------------------------------------------------------------
 
 export const getIndustries = cache(async (): Promise<Industry[]> => {
-  const db = isSupabaseConfigured() ? getPublicClient() : null;
-  if (!db) return [...INDUSTRIES].sort(byOrder);
+  if (useFallback()) return [...INDUSTRIES].sort(byOrder);
+  const db = getPublicClient()!;
 
   const { data, error } = await db
     .from("industries")
     .select("name, slug, summary, sort_order")
     .eq("status", "published");
 
-  if (error || !data) return [...INDUSTRIES].sort(byOrder);
+  assertQueryOk("industries", error);
 
-  return data
+  return (data ?? [])
     .map((r) => ({
       name: r.name as string,
       slug: r.slug as string,
