@@ -7,13 +7,15 @@
 -- It is migrations 0001 + 0002 + 0003 concatenated in order. It creates
 -- the schema, enables RLS on every table, and seeds the catalogue.
 --
--- This has NOT been executed against a live Postgres yet. If a statement
--- fails, the whole thing rolls back (it runs in one transaction), so a
--- failure leaves the database untouched and is safe to retry.
+-- FOR A FRESH DATABASE ONLY. Project xjxrxzzgdsvzvikzdjov has already had this
+-- applied (2026-09-03); re-running it there will fail on existing objects.
+-- To bring an already-seeded database up to date, run the numbered migrations
+-- in supabase/migrations/ that are newer than the last one applied.
+--
+-- Runs in one transaction, so a failure rolls back and is safe to retry.
 -- =====================================================================
 
 begin;
-
 
 
 -- ============ 0001_initial_schema.sql ============
@@ -743,9 +745,9 @@ insert into site_settings (
   'Mumbai', 'Maharashtra', '400004', 'India',
   '+912222421388', '+912266362224', 'info@ramanisteel.com',
   null,   -- [CONTENT REQUIRED] WhatsApp business number
-  null,   -- [CONTENT REQUIRED] GST number
+  '27AAAFR8488B1Z1',  -- verified against the Form GST REG-06 certificate
   null,   -- [CONTENT REQUIRED] CIN (partnership firm may not have one)
-  null,   -- [CONTENT REQUIRED] IEC code
+  '0393066606',  -- DGFT Importer-Exporter Code certificate, issued 1993
   '{}'::jsonb  -- [CONTENT REQUIRED] social profiles for Organization sameAs
 );
 
@@ -768,8 +770,10 @@ insert into product_categories (name, slug, summary, sort_order, status) values
    'Super-austenitic 6-molybdenum stainless steel for seawater, desalination and high-chloride duty where 316L is not sufficient.', 60, 'published'),
   ('Special Stainless Steel', 'special-stainless',
    'Heat-resistant and specialised corrosion-resistant stainless grades for furnace, kiln and aggressive chemical environments.', 70, 'published'),
-  ('Busbars', 'busbars',
-   'Nickel, copper, aluminium, nickel-plated and clad busbars manufactured for lithium-ion battery packs in EV, solar and energy storage systems.', 80, 'published');
+  ('Busbars & Nickel Strip', 'busbars',
+   'Nickel strip punched to your cell layout, plus copper, aluminium, nickel-plated and clad busbars for lithium-ion packs in EV, solar and energy storage.', 80, 'published'),
+  ('Metal Powder for AM', 'metal-powder',
+   'Gas-atomised, spherical metal powder for additive manufacturing — nine alloys across iron, nickel, titanium, cobalt and aluminium, stocked in five particle size cuts.', 90, 'published');
 
 -- Sub-categories under Nickel Alloys
 insert into product_categories (parent_id, name, slug, summary, sort_order, status)
@@ -911,13 +915,38 @@ from (values
   ('special-stainless', 'Alloy 59',    'alloy-59',    '59',    'N06059', null, 50),
   ('special-stainless', 'Alloy 253MA', 'alloy-253ma', '253MA', 'S30815', 'Outokumpu', 60),
 
+  -- Nickel strip, indexed by CELL FORMAT rather than material type. The sister
+  -- site nickelbusbar.com lists the same physical products as pure/plated/custom;
+  -- splitting them by the cell they fit produces pages answering a different
+  -- question instead of near-duplicates competing with that site.
+  ('busbars', 'Nickel Strip for 18650 Cells', 'nickel-strip-18650',           null, 'N02200', null, 10),
+  ('busbars', 'Nickel Strip for 21700 Cells', 'nickel-strip-21700',           null, 'N02200', null, 20),
+  ('busbars', 'Nickel Strip for 26650 Cells', 'nickel-strip-26650',           null, 'N02200', null, 30),
+  ('busbars', 'Nickel Strip for 32650 Cells', 'nickel-strip-32650',           null, 'N02200', null, 40),
+  ('busbars', 'Nickel Strip for 32700 Cells', 'nickel-strip-32700',           null, 'N02200', null, 50),
+  ('busbars', 'Plain Nickel Strip',           'plain-nickel-strip',           null, 'N02200', null, 60),
+
   -- Busbars
-  ('busbars', 'Nickel Busbar',                'nickel-busbar',                null, null, null, 10),
-  ('busbars', 'Copper Busbar',                'copper-busbar',                null, null, null, 20),
-  ('busbars', 'Aluminium Busbar',             'aluminium-busbar',             null, null, null, 30),
-  ('busbars', 'Nickel Plated Copper Busbar',  'nickel-plated-copper-busbar',  null, null, null, 40),
-  ('busbars', 'Nickel Plated Steel Busbar',   'nickel-plated-steel-busbar',   null, null, null, 50),
-  ('busbars', 'Nickel-Copper Sandwich Busbar','nickel-copper-sandwich-busbar',null, null, null, 60)
+  ('busbars', 'Nickel Busbar',                'nickel-busbar',                null, null, null, 70),
+  ('busbars', 'Copper Busbar',                'copper-busbar',                null, null, null, 80),
+  ('busbars', 'Aluminium Busbar',             'aluminium-busbar',             null, null, null, 90),
+  ('busbars', 'Nickel Plated Copper Busbar',  'nickel-plated-copper-busbar',  null, null, null, 100),
+  ('busbars', 'Nickel Plated Steel Busbar',   'nickel-plated-steel-busbar',   null, null, null, 110),
+  ('busbars', 'Nickel-Copper Sandwich Busbar','nickel-copper-sandwich-busbar',null, null, null, 120),
+
+  -- Metal powder for additive manufacturing.
+  -- A RECENT line: do not attach the "52 years" heritage claim or the Nippon
+  -- Steel partnership to it. UNS numbers are the wrought equivalents; powder is
+  -- specified by its own ASTM F-series standard, held in src/lib/specs.ts.
+  ('metal-powder', 'SS 316L Metal Powder',       'powder-ss316l',      '316L',         'S31603', null, 10),
+  ('metal-powder', 'H13 Tool Steel Powder',      'powder-h13',         'H13',          'T20813', null, 20),
+  ('metal-powder', 'MS1 Maraging Steel Powder',  'powder-ms1',         'MS1',          null,     null, 30),
+  ('metal-powder', 'Inconel 718 Metal Powder',   'powder-inconel-718', '718',          'N07718', 'Special Metals Corporation', 40),
+  ('metal-powder', 'Inconel 625 Metal Powder',   'powder-inconel-625', '625',          'N06625', 'Special Metals Corporation', 50),
+  ('metal-powder', 'Ti-6Al-4V Metal Powder',     'powder-ti64',        'Grade 5 / 23', 'R56400', null, 60),
+  ('metal-powder', 'CP Titanium Grade 2 Powder', 'powder-cpti-gr2',    'Grade 2',      'R50400', null, 70),
+  ('metal-powder', 'CoCrMo Metal Powder',        'powder-cocrmo',      'CoCrMo',       'R31538', null, 80),
+  ('metal-powder', 'AlSi10Mg Metal Powder',      'powder-alsi10mg',    'AlSi10Mg',     null,     null, 90)
 ) as v(cat_slug, name, slug, grade, uns, tm, sort_order)
 join product_categories c on c.slug = v.cat_slug;
 

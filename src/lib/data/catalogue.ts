@@ -53,8 +53,10 @@ export const CATEGORIES: Category[] = [
     summary: "Super-austenitic 6-molybdenum stainless steel for seawater, desalination and high-chloride duty where 316L is not sufficient." },
   { slug: "special-stainless", name: "Special Stainless Steel", parentSlug: null, sortOrder: 70,
     summary: "Heat-resistant and specialised corrosion-resistant stainless grades for furnace, kiln and aggressive chemical environments." },
-  { slug: "busbars", name: "Busbars", parentSlug: null, sortOrder: 80,
-    summary: "Nickel, copper, aluminium, nickel-plated and clad busbars manufactured for lithium-ion battery packs in EV, solar and energy storage systems." },
+  { slug: "busbars", name: "Busbars & Nickel Strip", parentSlug: null, sortOrder: 80,
+    summary: "Nickel strip punched to your cell layout, plus copper, aluminium, nickel-plated and clad busbars for lithium-ion packs in EV, solar and energy storage." },
+  { slug: "metal-powder", name: "Metal Powder for AM", parentSlug: null, sortOrder: 90,
+    summary: "Gas-atomised, spherical metal powder for additive manufacturing — nine alloys across iron, nickel, titanium, cobalt and aluminium, stocked in five particle size cuts." },
 
   { slug: "inconel", name: "Inconel", parentSlug: "nickel-alloys", sortOrder: 10,
     summary: "Nickel-chromium alloys for high-temperature strength and oxidation resistance." },
@@ -159,12 +161,38 @@ const ROWS: [string, string, string, string | null, string | null, string | null
   ["special-stainless", "Alloy 59", "alloy-59", "59", "N06059", null, 50],
   ["special-stainless", "Alloy 253MA", "alloy-253ma", "253MA", "S30815", OUTOKUMPU, 60],
 
-  ["busbars", "Nickel Busbar", "nickel-busbar", null, null, null, 10],
-  ["busbars", "Copper Busbar", "copper-busbar", null, null, null, 20],
-  ["busbars", "Aluminium Busbar", "aluminium-busbar", null, null, null, 30],
-  ["busbars", "Nickel Plated Copper Busbar", "nickel-plated-copper-busbar", null, null, null, 40],
-  ["busbars", "Nickel Plated Steel Busbar", "nickel-plated-steel-busbar", null, null, null, 50],
-  ["busbars", "Nickel-Copper Sandwich Busbar", "nickel-copper-sandwich-busbar", null, null, null, 60],
+  // Nickel strip, indexed by CELL FORMAT rather than by material type.
+  //
+  // The sister site nickelbusbar.com lists the same physical products under
+  // "pure / plated / custom". Splitting them by the cell they fit gives a
+  // genuinely different set of pages answering a different question, instead of
+  // six near-duplicates competing with that site. See src/lib/specs.ts.
+  ["busbars", "Nickel Strip for 18650 Cells", "nickel-strip-18650", null, "N02200", null, 10],
+  ["busbars", "Nickel Strip for 21700 Cells", "nickel-strip-21700", null, "N02200", null, 20],
+  ["busbars", "Nickel Strip for 26650 Cells", "nickel-strip-26650", null, "N02200", null, 30],
+  ["busbars", "Nickel Strip for 32650 Cells", "nickel-strip-32650", null, "N02200", null, 40],
+  ["busbars", "Nickel Strip for 32700 Cells", "nickel-strip-32700", null, "N02200", null, 50],
+  ["busbars", "Plain Nickel Strip", "plain-nickel-strip", null, "N02200", null, 60],
+
+  ["busbars", "Nickel Busbar", "nickel-busbar", null, null, null, 70],
+  ["busbars", "Copper Busbar", "copper-busbar", null, null, null, 80],
+  ["busbars", "Aluminium Busbar", "aluminium-busbar", null, null, null, 90],
+  ["busbars", "Nickel Plated Copper Busbar", "nickel-plated-copper-busbar", null, null, null, 100],
+  ["busbars", "Nickel Plated Steel Busbar", "nickel-plated-steel-busbar", null, null, null, 110],
+  ["busbars", "Nickel-Copper Sandwich Busbar", "nickel-copper-sandwich-busbar", null, null, null, 120],
+
+  // Metal powder for additive manufacturing. UNS numbers apply to the wrought
+  // equivalents; powder is specified by its own ASTM F-series standard, which
+  // lives in specs.ts rather than being forced into the UNS column.
+  ["metal-powder", "SS 316L Metal Powder", "powder-ss316l", "316L", "S31603", null, 10],
+  ["metal-powder", "H13 Tool Steel Powder", "powder-h13", "H13", "T20813", null, 20],
+  ["metal-powder", "MS1 Maraging Steel Powder", "powder-ms1", "MS1", null, null, 30],
+  ["metal-powder", "Inconel 718 Metal Powder", "powder-inconel-718", "718", "N07718", "Special Metals Corporation", 40],
+  ["metal-powder", "Inconel 625 Metal Powder", "powder-inconel-625", "625", "N06625", "Special Metals Corporation", 50],
+  ["metal-powder", "Ti-6Al-4V Metal Powder", "powder-ti64", "Grade 5 / 23", "R56400", null, 60],
+  ["metal-powder", "CP Titanium Grade 2 Powder", "powder-cpti-gr2", "Grade 2", "R50400", null, 70],
+  ["metal-powder", "CoCrMo Metal Powder", "powder-cocrmo", "CoCrMo", "R31538", null, 80],
+  ["metal-powder", "AlSi10Mg Metal Powder", "powder-alsi10mg", "AlSi10Mg", null, null, 90],
 ];
 
 export const PRODUCTS: Product[] = ROWS.map(

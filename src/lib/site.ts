@@ -37,8 +37,22 @@ export const SITE = {
   /** [CONTENT REQUIRED] — WhatsApp CTA stays hidden until this is supplied. */
   whatsapp: null as string | null,
 
-  /** [CONTENT REQUIRED] — footer statutory block stays hidden until supplied. */
-  gstNumber: null as string | null,
+  /**
+   * Statutory registrations.
+   *
+   * Read from the government certificates on the company share, not from a
+   * third-party listing:
+   *  - GST from the Form GST REG-06 Registration Certificate (registered
+   *    01/07/2017). The number also matches the company's IndiaMART storefront.
+   *  - IEC from the DGFT Importer-Exporter Code certificate, issued 01/04/1993 —
+   *    which is itself evidence of more than three decades of import activity.
+   *
+   * No CIN: a partnership firm is not registered under the Companies Act and
+   * does not have one. That gap is closed, not outstanding.
+   */
+  gstNumber: "27AAAFR8488B1Z1" as string | null,
+  panNumber: "AAAFR8488B" as string | null,
+  iecCode: "0393066606" as string | null,
 
   /** [CONTENT REQUIRED] — Organization `sameAs` stays empty until supplied. */
   socialLinks: [] as string[],

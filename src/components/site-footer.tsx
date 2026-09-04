@@ -89,10 +89,34 @@ export async function SiteFooter() {
             {TRADEMARK_DISCLAIMER}
           </p>
 
+          {/* Statutory registrations. Indian B2B buyers look for these, and each
+              is verified against its government certificate. */}
+          {(SITE.gstNumber || SITE.iecCode) && (
+            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xs text-steel-400">
+              {SITE.gstNumber && (
+                <div className="flex gap-2">
+                  <dt>GSTIN</dt>
+                  <dd className="designation text-steel-200">{SITE.gstNumber}</dd>
+                </div>
+              )}
+              {SITE.iecCode && (
+                <div className="flex gap-2">
+                  <dt>IEC</dt>
+                  <dd className="designation text-steel-200">{SITE.iecCode}</dd>
+                </div>
+              )}
+              {SITE.panNumber && (
+                <div className="flex gap-2">
+                  <dt>PAN</dt>
+                  <dd className="designation text-steel-200">{SITE.panNumber}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+
           <div className="mt-6 flex flex-col gap-3 text-xs text-steel-400 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {year} {SITE.name}. {yearsInBusiness()} years in metals.
-              {SITE.gstNumber && <> GST {SITE.gstNumber}.</>}
             </p>
             <div className="flex gap-4">
               <Link href="/privacy" className="hover:text-white">Privacy</Link>

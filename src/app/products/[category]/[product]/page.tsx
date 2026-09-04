@@ -58,10 +58,23 @@ function describe(
  * because that is how buyers type. We lead with the grade, add the primary
  * stocked form when we know it, and keep "India" for the transactional query.
  */
-function titleFor(name: string, forms: string[]): string {
-  const primary = forms[0];
-  return primary
-    ? `${name} ${primary} Supplier in India`
+function titleFor(name: string, slug: string, forms: string[]): string {
+  const spec = gradeSpec(slug);
+
+  // `seoForm: null` means the grade opts out — its size rows do not hold a
+  // product form. Otherwise take the explicit value, else the first size row.
+  const candidate =
+    spec && "seoForm" in spec ? spec.seoForm : forms[0] ?? null;
+
+  // Never repeat a word the name already carries: "Plain Nickel Strip" must not
+  // become "Plain Nickel Strip Strip Supplier in India".
+  const useForm =
+    candidate && !name.toLowerCase().includes(candidate.toLowerCase())
+      ? candidate
+      : null;
+
+  return useForm
+    ? `${name} ${useForm} Supplier in India`
     : `${name} Supplier & Stockholder in India`;
 }
 
@@ -82,7 +95,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const forms = stockedForms(product.slug);
 
   return buildMetadata({
-    title: titleFor(product.name, forms),
+    title: titleFor(product.name, product.slug, forms),
     description: describe(product.name, product.uns, categoryName, forms),
     path: productPath(product),
   });
