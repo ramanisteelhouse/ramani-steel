@@ -16,6 +16,8 @@ import {
 import { categoryImages } from "@/lib/images";
 import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
+import { fitTitle, supplierTitles } from "@/lib/seo-title";
+import { TITANIUM_STANDARDS } from "@/lib/titanium-standards";
 import { PRODUCT_FORMS } from "@/lib/site";
 
 type Params = { params: Promise<{ category: string }> };
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!category) return {};
 
   return buildMetadata({
-    title: `${category.name} Supplier & Stockholder India`,
+    title: fitTitle(supplierTitles(category.name)),
     description: category.summary,
     path: `/products/${category.slug}`,
   });
@@ -64,6 +66,9 @@ export default async function CategoryPage({ params }: Params) {
     ...(parent ? [{ name: parent.name, path: `/products/${parent.slug}` }] : []),
     { name: category.name, path: `/products/${category.slug}` },
   ];
+
+  // Grades that have published ASTM data, in catalogue order.
+  const comparedGrades = products.filter((p) => TITANIUM_STANDARDS[p.slug]);
 
   return (
     <>
@@ -119,6 +124,69 @@ export default async function CategoryPage({ params }: Params) {
                 />
               </figure>
             ))}
+          </div>
+        </Section>
+      )}
+
+      {/*
+        Grade comparison hub, titanium only.
+
+        None of the reference sites reviewed has this: each spreads grade data
+        across separate pages. One table comparing every grade by UNS, Werkstoff
+        number, type and minimum strength answers "which grade?" in one place and
+        links each row to its full page — the strongest internal link on the
+        category. Values are ASTM B265 / B348 minimums, labelled as such.
+      */}
+      {comparedGrades.length > 0 && (
+        <Section tone="subtle" className="pt-0">
+          <h2 className="text-2xl font-bold text-steel-900">
+            Titanium grades compared
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            Minimum properties in the annealed condition, per ASTM B265 and B348.
+            Choose a grade for its full specification, chemistry and weight chart.
+          </p>
+
+          <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
+            <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
+              <caption className="sr-only">
+                Titanium grades compared by designation, type and minimum mechanical properties
+              </caption>
+              <thead>
+                <tr className="border-b border-line bg-surface-subtle">
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Grade</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">UNS</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Werkstoff Nr.</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Type</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Tensile min (MPa)</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Yield min (MPa)</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Density (g/cm³)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparedGrades.map((product, i) => {
+                  const std = TITANIUM_STANDARDS[product.slug];
+                  return (
+                    <tr key={product.slug} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
+                      <th scope="row" className="border-b border-line px-4 py-3">
+                        <Link
+                          href={productPath(product)}
+                          className="font-semibold text-brand-700 hover:underline"
+                        >
+                          {product.name}
+                        </Link>
+                      </th>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.uns}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.werkstoff}</td>
+                      <td className="border-b border-line px-4 py-3 text-muted">{std.type}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.tensileMpa}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.yieldMpa}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.densityGcm3}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </Section>
       )}

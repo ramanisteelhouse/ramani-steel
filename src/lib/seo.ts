@@ -174,9 +174,16 @@ export function productSchema(input: {
   uns?: string | null;
   standards?: string[] | null;
   image?: string | null;
+  /** Further designations, e.g. the DIN Werkstoff number. */
+  extraIdentifiers?: { name: string; value: string }[] | null;
 }): JsonLd {
   const identifiers = [
     ...(input.uns ? [{ "@type": "PropertyValue", name: "UNS", value: input.uns }] : []),
+    ...(input.extraIdentifiers ?? []).map((i) => ({
+      "@type": "PropertyValue",
+      name: i.name,
+      value: i.value,
+    })),
     ...(input.standards ?? []).map((s) => ({
       "@type": "PropertyValue",
       name: "Standard",

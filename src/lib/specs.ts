@@ -173,6 +173,73 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       { sector: "Cryogenic", detail: "Components holding ductility at very low service temperatures." },
     ],
   },
+
+  // Grades 3, 7, 9 and 12 have no rows in the company product file, so they carry
+  // no size table. Their pages still get the ASTM specification tables from
+  // src/lib/titanium-standards.ts, which describe the grade, not the stock.
+
+  "titanium-grade-3": {
+    character:
+      "The intermediate commercially pure grade, between Grade 2 and Grade 4 in both oxygen content and strength. Chosen where a CP grade is wanted for its corrosion behaviour but Grade 2 is not strong enough for the design pressure.",
+    standards: ["ASTM B265", "ASTM B348"],
+    sizes: [],
+    applications: [
+      { sector: "Chemical processing", detail: "Pressure vessels and heat exchangers that need more strength than Grade 2 without moving to an alloy." },
+      { sector: "Marine", detail: "Seawater-exposed components where CP titanium's chloride resistance is the reason for the choice." },
+      { sector: "Aerospace", detail: "Non-structural airframe and ducting components." },
+    ],
+  },
+
+  "titanium-grade-7": {
+    alsoKnownAs: "Ti-0.15Pd",
+    character:
+      "Commercially pure titanium with a small palladium addition. The palladium changes the grade's behaviour in reducing acids, where unalloyed titanium can lose its protective oxide, and markedly improves resistance to crevice corrosion at elevated temperature. Mechanically it matches Grade 2.",
+    standards: ["ASTM B265", "ASTM B348"],
+    sizes: [],
+    applications: [
+      { sector: "Chemical processing", detail: "Equipment handling hot, dilute reducing acids such as hydrochloric and sulphuric, where Grade 2 would corrode." },
+      { sector: "Chlor-alkali", detail: "Components in wet chlorine and brine service." },
+      { sector: "Heat exchangers", detail: "Tube sheets and plates in hot chloride brines prone to crevice attack." },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between Titanium Grade 7 and Grade 2?",
+        answer:
+          "Grade 7 is Grade 2 with 0.12–0.25% palladium added. Strength, ductility and fabrication are effectively the same. The difference is corrosion: palladium lets the protective oxide survive in reducing acids and resists crevice corrosion in hot chlorides, conditions where Grade 2 can fail. Grade 7 costs more, so it is specified only where that environment exists.",
+      },
+      {
+        question: "Is there a lower-cost alternative to Titanium Grade 7?",
+        answer:
+          "Grade 12, alloyed with molybdenum and nickel instead of palladium, gives much of the same crevice-corrosion improvement in hot brines at lower cost. It does not match Grade 7 in strongly reducing acids. The right choice depends on the exact medium, temperature and concentration, so send us the service conditions.",
+      },
+    ],
+  },
+
+  "titanium-grade-9": {
+    alsoKnownAs: "Ti-3Al-2.5V",
+    character:
+      "A lean alpha-beta alloy with roughly half the alloy content of Grade 5. It is considerably stronger than the commercially pure grades while remaining cold-formable, which makes it the usual titanium alloy for seamless tubing.",
+    standards: ["ASTM B265", "ASTM B348"],
+    sizes: [],
+    applications: [
+      { sector: "Aerospace", detail: "Hydraulic and fuel-line tubing, where cold formability and strength-to-weight both matter." },
+      { sector: "Sports equipment", detail: "Bicycle frames and golf shafts drawn from tube." },
+      { sector: "Medical", detail: "Instruments and components that need more strength than CP grades." },
+    ],
+  },
+
+  "titanium-grade-12": {
+    alsoKnownAs: "Ti-0.3Mo-0.8Ni",
+    character:
+      "A near-alpha grade alloyed with small amounts of molybdenum and nickel. It is stronger than Grade 2 and resists crevice corrosion in hot brines far better, which makes it a common lower-cost alternative to palladium-bearing Grade 7.",
+    standards: ["ASTM B265", "ASTM B348"],
+    sizes: [],
+    applications: [
+      { sector: "Heat exchangers", detail: "Plates and tubing in hot brine and chloride service prone to crevice attack." },
+      { sector: "Chemical processing", detail: "Vessels and piping at temperatures where Grade 2 would suffer crevice corrosion." },
+      { sector: "Marine & offshore", detail: "Hot seawater and brine systems." },
+    ],
+  },
 };
 
 /**

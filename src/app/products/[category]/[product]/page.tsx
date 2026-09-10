@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -15,7 +16,11 @@ import {
 import {
   breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph, productSchema,
 } from "@/lib/seo";
+import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { gradeSpec } from "@/lib/specs";
+import {
+  RESIDUALS_NOTE, SHEET_FORMAT_MM, barWeights, plateWeights, titaniumStandard,
+} from "@/lib/titanium-standards";
 import { PRODUCT_FORMS, PROCESSING, SITE } from "@/lib/site";
 
 type Params = { params: Promise<{ category: string; product: string }> };
@@ -39,8 +44,8 @@ export async function generateStaticParams() {
 function describe(
   name: string,
   uns: string | null,
-  categoryName: string,
   forms: string[],
+  standards: string[],
 ): string {
   const unsPart = uns ? ` (UNS ${uns})` : "";
   // Two forms only. Listing all five produced "in sheet, plate, sheet (2b
@@ -48,34 +53,8 @@ function describe(
   // the description past the SERP cutoff.
   const formPart =
     forms.length > 0 ? ` in ${forms.slice(0, 2).join(" and ").toLowerCase()}` : "";
-  return `${name}${unsPart}${formPart} from ${SITE.name}, importer and stockholder in Mumbai since ${SITE.foundedYear}. Request current sizes, stock and pricing.`;
-}
-
-/**
- * Title formula.
- *
- * Every competitor that ranks converges on [grade] + [form] + role + India,
- * because that is how buyers type. We lead with the grade, add the primary
- * stocked form when we know it, and keep "India" for the transactional query.
- */
-function titleFor(name: string, slug: string, forms: string[]): string {
-  const spec = gradeSpec(slug);
-
-  // `seoForm: null` means the grade opts out — its size rows do not hold a
-  // product form. Otherwise take the explicit value, else the first size row.
-  const candidate =
-    spec && "seoForm" in spec ? spec.seoForm : forms[0] ?? null;
-
-  // Never repeat a word the name already carries: "Plain Nickel Strip" must not
-  // become "Plain Nickel Strip Strip Supplier in India".
-  const useForm =
-    candidate && !name.toLowerCase().includes(candidate.toLowerCase())
-      ? candidate
-      : null;
-
-  return useForm
-    ? `${name} ${useForm} Supplier in India`
-    : `${name} Supplier & Stockholder in India`;
+  const standardPart = standards.length > 0 ? ` to ${standards[0]}` : "";
+  return `${name}${unsPart}${formPart}${standardPart} from ${SITE.name}, importer and stockholder in Mumbai since ${SITE.foundedYear}. Request current sizes, stock and pricing.`;
 }
 
 /** The distinct product forms we have size data for, in listed order. */
@@ -85,21 +64,62 @@ function stockedForms(slug: string): string[] {
   return [...new Set(spec.sizes.map((s) => s.form))];
 }
 
+/**
+ * The form word used in the title and H1, or null.
+ *
+ * `seoForm: null` opts a grade out, because its size rows hold something other
+ * than a product form (powder rows hold the AM process). A form the name already
+ * carries is never repeated: "Plain Nickel Strip Strip" is the bug this prevents.
+ */
+function headlineForms(name: string, slug: string, forms: string[]): string[] {
+  const spec = gradeSpec(slug);
+  if (spec && "seoForm" in spec) {
+    return spec.seoForm ? [spec.seoForm] : [];
+  }
+  return [
+    ...new Set(
+      forms
+        // "Cold rolled" and "Hot rolled" are processing routes, not forms a buyer
+        // searches for; "Sheet (2B finish)" is a finish of a form already listed.
+        .filter((f) => !/rolled/i.test(f))
+        .map((f) => f.replace(/\s*\(.*\)$/, "")),
+    ),
+  ]
+    .filter((f) => !name.toLowerCase().includes(f.toLowerCase()))
+    .slice(0, 2);
+}
+
+/**
+ * Title: [grade] + [form] + Supplier & Stockist + Mumbai, India.
+ *
+ * Every ranking reference page reviewed converges on grade + form + role +
+ * location. The richest variant that fits the budget wins; see seo-title.ts.
+ */
+function titleFor(name: string, slug: string, forms: string[]): string {
+  const [primary] = headlineForms(name, slug, forms);
+  return fitTitle([
+    ...(primary ? supplierTitles(`${name} ${primary}`) : []),
+    ...supplierTitles(name),
+  ]);
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { product: productSlug } = await params;
   const product = await getProduct(productSlug);
   if (!product) return {};
 
-  const category = await getCategory(product.categorySlug);
-  const categoryName = category?.name ?? "alloys";
   const forms = stockedForms(product.slug);
+  const spec = gradeSpec(product.slug);
 
   return buildMetadata({
     title: titleFor(product.name, product.slug, forms),
-    description: describe(product.name, product.uns, categoryName, forms),
+    description: describe(product.name, product.uns, forms, spec?.standards ?? []),
     path: productPath(product),
   });
 }
+
+/** MPa → ksi, rounded, as ASTM tables quote both. */
+const ksi = (mpa: number) => Math.round(mpa / 6.894757);
 
 export default async function ProductPage({ params }: Params) {
   const { category: categorySlug, product: productSlug } = await params;
@@ -134,8 +154,10 @@ export default async function ProductPage({ params }: Params) {
   ];
 
   const spec = gradeSpec(product.slug);
+  const std = titaniumStandard(product.slug);
   const forms = stockedForms(product.slug);
-  const description = describe(product.name, product.uns, categoryName, forms);
+  const h1Forms = headlineForms(product.name, product.slug, forms);
+  const description = describe(product.name, product.uns, forms, spec?.standards ?? []);
 
   const related = siblings
     .filter((p) => p.slug !== product.slug)
@@ -169,8 +191,27 @@ export default async function ProductPage({ params }: Params) {
       value: forms.length > 0 ? forms.join(" · ") : PRODUCT_FORMS.join(" · "),
     },
     { label: "Processing", value: PROCESSING.join(" · ") },
+    { label: "Traceability", value: "Mill test certificate with every order · AS9120:2018 certified" },
     { label: "Availability", value: "Confirmed on enquiry" },
   ];
+
+  /**
+   * On-page contents.
+   *
+   * Only rendered on pages rich enough to need one. Beyond helping a buyer jump
+   * straight to the chemistry table, named in-page anchors are what Google uses
+   * to show "jump to" links under a result.
+   */
+  const toc = [
+    { id: "supply", label: "Supply information", show: true },
+    { id: "sizes", label: "Sizes", show: Boolean(spec?.sizes.length) },
+    { id: "equivalents", label: "Equivalent grades", show: Boolean(std) },
+    { id: "composition", label: "Chemical composition", show: Boolean(std) },
+    { id: "mechanical", label: "Mechanical properties", show: Boolean(std) },
+    { id: "weight", label: "Weight chart", show: Boolean(std) },
+    { id: "applications", label: "Applications", show: Boolean(spec?.applications.length) },
+    { id: "faqs", label: "FAQs", show: Boolean(spec?.faqs?.length) },
+  ].filter((t) => t.show);
 
   return (
     <>
@@ -184,6 +225,7 @@ export default async function ProductPage({ params }: Params) {
             category: categoryName,
             uns: product.uns,
             standards: spec?.standards ?? null,
+            extraIdentifiers: std ? [{ name: "Werkstoff Nr.", value: std.werkstoff }] : null,
           }),
           // Only emitted where real FAQs are rendered on the page. Never
           // fabricated to win the rich result.
@@ -197,8 +239,8 @@ export default async function ProductPage({ params }: Params) {
           <div className="min-w-0">
             <SectionHeading
               as="h1"
-              eyebrow={categoryName}
-              title={product.name}
+              eyebrow={`Supplier & stockist · ${categoryName}`}
+              title={h1Forms.length > 0 ? `${product.name} ${h1Forms.join(" & ")}` : product.name}
               description={description}
             />
 
@@ -220,83 +262,156 @@ export default async function ProductPage({ params }: Params) {
               </p>
             )}
 
-            <div className="mt-8">
-              <h2 className="text-xl font-bold text-steel-900">
-                Supply information
-              </h2>
-              <div className="mt-4">
-                <SpecTable rows={specs} />
-              </div>
+            {toc.length >= 4 && (
+              <nav
+                aria-label="On this page"
+                className="mt-8 rounded-lg border border-line bg-surface-subtle p-5"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  On this page
+                </p>
+                <ol className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+                  {toc.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="font-medium text-brand-700 hover:underline"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
 
-              {/*
-                Chemistry, mechanical properties and tolerances stay unpublished:
-                they belong to the mill certificate for the specific heat, not to a
-                grade page. Sizes below ARE published, because they come from the
-                company's own product file — see src/lib/specs.ts.
-              */}
+            <PageSection id="supply" title={`${product.name} supply information`}>
+              <SpecTable rows={specs} />
               <p className="mt-4 text-sm text-muted">
-                Chemical composition, mechanical properties and dimensional
-                tolerances are supplied against the applicable standard with each
-                order. Ask us for the datasheet and test certificate for the exact
-                form and size you need.
+                {std
+                  ? "The specification tables below give the limits and minimums set by the standard. The chemistry and properties of the actual heat supplied are reported on its mill test certificate."
+                  : "Chemical composition, mechanical properties and dimensional tolerances are supplied against the applicable standard with each order. Ask us for the datasheet and test certificate for the exact form and size you need."}
               </p>
-            </div>
+            </PageSection>
 
-            {/* Size ranges — the question buyers actually search for */}
+            {/* Size ranges — from the company's own product file, see specs.ts */}
             {spec && spec.sizes.length > 0 && (
-              <div className="mt-10">
-                <h2 className="text-xl font-bold text-steel-900">
-                  {product.name} sizes
-                </h2>
-                <p className="mt-2 text-sm text-muted">
+              <PageSection id="sizes" title={`${product.name} sizes`}>
+                <p className="-mt-2 mb-4 text-sm text-muted">
                   Size ranges recorded in our own product listings. Availability
                   changes constantly — send your requirement and we will confirm
                   what is in stock against it.
                 </p>
+                <DataTable
+                  caption={`${product.name} size ranges by product form, in millimetres`}
+                  minWidth="34rem"
+                  head={["Form", "Thickness (mm)", "Width (mm)", "Length (mm)"]}
+                  rows={spec.sizes.map((s) => [
+                    s.form,
+                    s.thicknessMm ?? "—",
+                    s.widthMm ?? "—",
+                    s.lengthMm ?? "—",
+                  ])}
+                  numeric
+                />
+              </PageSection>
+            )}
 
-                <div className="table-scroll mt-4 rounded-lg border border-line">
-                  <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
-                    <caption className="sr-only">
-                      {product.name} size ranges by product form, in millimetres
-                    </caption>
-                    <thead>
-                      <tr className="border-b border-line bg-surface-subtle">
-                        <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Form</th>
-                        <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Thickness (mm)</th>
-                        <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Width (mm)</th>
-                        <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Length (mm)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {spec.sizes.map((size, i) => (
-                        <tr key={size.form} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
-                          <th scope="row" className="border-b border-line px-4 py-3 font-medium text-steel-900">
-                            {size.form}
-                          </th>
-                          <td className="designation border-b border-line px-4 py-3 text-ink">
-                            {size.thicknessMm ?? "—"}
-                          </td>
-                          <td className="designation border-b border-line px-4 py-3 text-ink">
-                            {size.widthMm ?? "—"}
-                          </td>
-                          <td className="designation border-b border-line px-4 py-3 text-ink">
-                            {size.lengthMm ?? "—"}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+            {/*
+              Specification tables, titanium grades only.
+
+              These are the published limits of ASTM B265 / B348 — the numbers a
+              buyer checks a mill certificate against — and are labelled as such.
+              They describe the standard, never a heat we have supplied.
+            */}
+            {std && (
+              <>
+                <PageSection id="equivalents" title={`${product.name} equivalent grades`}>
+                  <SpecTable
+                    rows={[
+                      { label: "ASTM grade", value: product.grade ?? product.name },
+                      { label: "UNS", value: <Designation>{std.uns}</Designation> },
+                      { label: "Werkstoff Nr. (DIN)", value: <Designation>{std.werkstoff}</Designation> },
+                      { label: "Alloy type", value: std.type },
+                      { label: "Density", value: `${std.densityGcm3} g/cm³` },
+                    ]}
+                  />
+                </PageSection>
+
+                <PageSection id="composition" title={`${product.name} chemical composition`}>
+                  <DataTable
+                    caption={`${product.name} chemical composition limits, weight percent, per ASTM B265 and B348`}
+                    head={["Element", "Limit (wt %)"]}
+                    rows={[
+                      ...std.chemistry.map((c) => [c.element, c.limit]),
+                      ["Titanium (Ti)", "Balance"],
+                    ]}
+                    numeric
+                  />
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
+                    ASTM B265 / B348 limits. Maximum unless a range is shown.{" "}
+                    {RESIDUALS_NOTE} Actual heat chemistry is reported on the mill
+                    test certificate.
+                  </p>
+                </PageSection>
+
+                <PageSection id="mechanical" title={`${product.name} mechanical properties`}>
+                  <DataTable
+                    caption={`${product.name} minimum mechanical properties, annealed condition`}
+                    head={["Property", "Minimum (annealed)"]}
+                    rows={[
+                      ["Tensile strength", `${std.tensileMpa} MPa (${ksi(std.tensileMpa)} ksi)`],
+                      ["Yield strength (0.2% offset)", `${std.yieldMpa} MPa (${ksi(std.yieldMpa)} ksi)`],
+                      ["Elongation in 4D / 50 mm", `${std.elongationPct} %`],
+                    ]}
+                    numeric
+                  />
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
+                    Minimum values required by ASTM B265 / B348 in the annealed
+                    condition. Tested values for the heat supplied appear on the mill
+                    test certificate.
+                  </p>
+                </PageSection>
+
+                <PageSection id="weight" title={`${product.name} weight chart`}>
+                  <p className="-mt-2 mb-4 text-sm text-muted">
+                    Theoretical weight from the nominal density of {std.densityGcm3}{" "}
+                    g/cm³. Useful for freight and costing estimates; it is not a stock
+                    list, and actual weight varies within dimensional tolerance.
+                  </p>
+                  <div className="grid gap-6 xl:grid-cols-2">
+                    <DataTable
+                      caption={`${product.name} sheet and plate theoretical weight`}
+                      head={[
+                        "Thickness (mm)",
+                        "kg / m²",
+                        `kg / ${SHEET_FORMAT_MM.width} × ${SHEET_FORMAT_MM.length} sheet`,
+                      ]}
+                      rows={plateWeights(std.densityGcm3).map((w) => [
+                        String(w.thicknessMm),
+                        w.kgPerM2.toFixed(2),
+                        w.kgPerSheet.toFixed(1),
+                      ])}
+                      numeric
+                    />
+                    <DataTable
+                      caption={`${product.name} round bar theoretical weight`}
+                      head={["Bar diameter (mm)", "kg / metre"]}
+                      rows={barWeights(std.densityGcm3).map((w) => [
+                        String(w.diameterMm),
+                        String(w.kgPerM),
+                      ])}
+                      numeric
+                    />
+                  </div>
+                </PageSection>
+              </>
             )}
 
             {/* Applications — "where is this grade used" is a real query */}
             {spec && spec.applications.length > 0 && (
-              <div className="mt-10">
-                <h2 className="text-xl font-bold text-steel-900">
-                  {product.name} applications
-                </h2>
-                <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+              <PageSection id="applications" title={`${product.name} applications`}>
+                <dl className="grid gap-4 sm:grid-cols-2">
                   {spec.applications.map((app) => (
                     <div
                       key={app.sector}
@@ -309,16 +424,13 @@ export default async function ProductPage({ params }: Params) {
                     </div>
                   ))}
                 </dl>
-              </div>
+              </PageSection>
             )}
 
             {/* FAQs — real buyer questions, and the source of the FAQPage schema */}
             {spec?.faqs && spec.faqs.length > 0 && (
-              <div className="mt-10">
-                <h2 className="text-xl font-bold text-steel-900">
-                  {product.name} — frequently asked
-                </h2>
-                <dl className="mt-4">
+              <PageSection id="faqs" title={`${product.name} — frequently asked`}>
+                <dl>
                   {spec.faqs.map((faq) => (
                     <div key={faq.question} className="border-b border-line py-5 first:border-t">
                       <dt className="font-semibold text-steel-900">{faq.question}</dt>
@@ -326,7 +438,7 @@ export default async function ProductPage({ params }: Params) {
                     </div>
                   ))}
                 </dl>
-              </div>
+              </PageSection>
             )}
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -412,5 +524,88 @@ export default async function ProductPage({ params }: Params) {
         </Section>
       )}
     </>
+  );
+}
+
+/**
+ * A titled, anchor-addressable block. `scroll-mt` keeps the heading clear of the
+ * sticky header when reached from the table of contents.
+ */
+function PageSection({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="mt-10">
+      <h2 id={id} className="scroll-mt-28 text-xl font-bold text-steel-900">
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+/** Striped data table that scrolls inside itself on narrow screens. */
+function DataTable({
+  caption,
+  head,
+  rows,
+  minWidth,
+  numeric = false,
+}: {
+  caption: string;
+  head: string[];
+  rows: string[][];
+  minWidth?: string;
+  /** Monospace the value cells so digits align in columns. */
+  numeric?: boolean;
+}) {
+  return (
+    <div className="table-scroll rounded-lg border border-line">
+      <table
+        className="w-full border-collapse text-left text-sm"
+        style={minWidth ? { minWidth } : undefined}
+      >
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr className="border-b border-line bg-surface-subtle">
+            {head.map((h) => (
+              <th key={h} scope="col" className="px-4 py-3 font-semibold text-steel-800">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={row[0]} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
+              {row.map((cell, j) =>
+                j === 0 ? (
+                  <th
+                    key={j}
+                    scope="row"
+                    className="border-b border-line px-4 py-3 font-medium text-steel-900"
+                  >
+                    {cell}
+                  </th>
+                ) : (
+                  <td
+                    key={j}
+                    className={`border-b border-line px-4 py-3 text-ink ${numeric ? "designation" : ""}`}
+                  >
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
