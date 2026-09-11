@@ -15,7 +15,7 @@ Everything under "Required" is marked `[CONTENT REQUIRED]` and must **not** be i
 |---|---|---|
 | Legal name | Ramani Steel House | Brochure, letterhead |
 | Constitution | Partnership firm, 100% family-owned | `Brochure Text.docx`, `Layout and Information.docx` |
-| Established | 1974 (52 years as of 2026) | Brochure, 52-years badge |
+| Established | 1974 — the company states **53 years** as of 2026, counting 1974 as year one (52 completed years). The site computes this, so it advances each January. | Brochure; confirmed by the partners 2026-09-11 |
 | Address | 65/73, C.P. Tank Road, Mumbai 400 004, Maharashtra, India | Brochure back cover |
 | Landline | +91 (22) 2242 1388 / +91 (22) 6636 2224 | Brochure back cover |
 | Primary email | info@ramanisteel.com | `Ramani Steel House - Brochure.pdf` |
@@ -141,7 +141,7 @@ These are ordinary B2B trust signals a buyer looks for. **None may be invented.*
 
 Carried from the group's existing marketing correction log, plus this discovery pass:
 
-1. Do **not** claim "52 years" for the metal powder line — it is a recent addition.
+1. Do **not** attach the years-in-business heritage claim to the metal powder line — it is a recent addition.
 2. Do **not** attribute powder or busbars to the NSSC/Japan partnership (hot-rolled plates only).
 3. Do **not** state prices, stock quantities or delivery dates — none are verified.
 4. Do **not** publish certifications until scans are supplied.

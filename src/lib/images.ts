@@ -122,3 +122,117 @@ export function productImage(
   if (!set || set.length === 0) return null;
   return set[index % set.length];
 }
+
+// ---------------------------------------------------------------------------
+// Grade, family, stock and illustrative photographs
+//
+// Every product and category page shows a photograph, but a photograph must never
+// claim to be something it is not. So each result carries a `scope`, and pages
+// caption by it:
+//
+//   grade         a photo of this exact grade — its mill stamp or grade mark is
+//                 visible in the frame
+//   family        our stock of the same material family, captioned as
+//                 representative rather than as this grade
+//   stock         general warehouse stock, where the family has no photograph yet
+//   illustrative  a styled marketing image, not a photograph of stock
+// ---------------------------------------------------------------------------
+
+export type PhotoScope = "grade" | "family" | "stock" | "illustrative";
+
+const grade = (slug: string, n: number, alt: string): ProductImage => ({
+  src: `/images/grades/${slug}-${n}.webp`,
+  thumb: `/images/grades/${slug}-${n}-sm.webp`,
+  alt,
+});
+
+const GRADE_IMAGES: Record<string, ProductImage[]> = {
+  "inconel-718": [grade("inconel-718", 1, "Inconel 718 sheet, 1.8 mm, with mill marking for UNS N07718 visible across the surface")],
+  "inconel-600": [grade("inconel-600", 1, "Alloy 600 sheet stamped UNS N06600, 3 mm thick")],
+  "inconel-601": [grade("inconel-601", 1, "Inconel 601 sheet with its grade marked by hand for identification in stock")],
+  "inconel-625": [grade("inconel-625", 1, "Inconel 625 sheet, 0.5 mm, with its grade marked by hand for identification in stock")],
+  "hastelloy-c276": [
+    grade("hastelloy-c276", 1, "Hastelloy C276 round bars with colour-coded ends on the stock rack"),
+    grade("hastelloy-c276", 2, "Hastelloy C276 coil packed for despatch"),
+  ],
+  "hastelloy-c22": [
+    grade("hastelloy-c22", 1, "Hastelloy C22 round bars in stock"),
+    grade("hastelloy-c22", 2, "Hastelloy C22 coil packed for despatch"),
+  ],
+  "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder")],
+  "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder")],
+  "powder-h13": [grade("powder-h13", 1, "H13 tool steel metal powder")],
+  "powder-inconel-625": [grade("powder-inconel-625", 1, "Inconel 625 nickel alloy metal powder")],
+  "powder-inconel-718": [grade("powder-inconel-718", 1, "Inconel 718 nickel alloy metal powder")],
+  "powder-ms1": [grade("powder-ms1", 1, "MS1 maraging steel metal powder")],
+};
+
+/** Sub-families with no photographs of their own borrow their parent's. */
+const FAMILY_FALLBACK: Record<string, string> = {
+  incoloy: "nickel-alloys",
+  monel: "nickel-alloys",
+  nimonic: "nickel-alloys",
+};
+
+export const STOCK_IMAGE: ProductImage = {
+  src: "/images/stock/warehouse.webp",
+  thumb: "/images/stock/warehouse-sm.webp",
+  alt: "Racks of bar, sheet and coil stock in the Ramani Steel House warehouse",
+};
+
+export type PhotoSet = { images: ProductImage[]; scope: PhotoScope };
+
+const isPowder = (slug: string) => slug.startsWith("powder-");
+
+/**
+ * Photographs for a product page, most specific first.
+ *
+ * Powder without its own image gets none: a warehouse of bar stock on a powder
+ * page would misrepresent the product more than an empty space does.
+ */
+export function productPhotos(slug: string, categorySlug: string): PhotoSet | null {
+  const own = GRADE_IMAGES[slug];
+  if (own?.length) {
+    return { images: own, scope: isPowder(slug) ? "illustrative" : "grade" };
+  }
+  if (categorySlug === "metal-powder") return null;
+
+  const familyKey = CATEGORY_IMAGES[categorySlug]
+    ? categorySlug
+    : FAMILY_FALLBACK[categorySlug];
+  const family = familyKey ? CATEGORY_IMAGES[familyKey] : undefined;
+  if (family?.length) return { images: family.slice(0, 2), scope: "family" };
+
+  return { images: [STOCK_IMAGE], scope: "stock" };
+}
+
+/** Photographs for a category page: its own, its parent's, or general stock. */
+export function categoryPhotos(slug: string): PhotoSet {
+  if (slug === "metal-powder") {
+    const powders = Object.entries(GRADE_IMAGES)
+      .filter(([key]) => isPowder(key))
+      .map(([, imgs]) => imgs[0]);
+    return { images: powders.slice(0, 3), scope: "illustrative" };
+  }
+  const own = CATEGORY_IMAGES[slug];
+  if (own?.length) return { images: own, scope: "family" };
+  const fallback = FAMILY_FALLBACK[slug];
+  if (fallback && CATEGORY_IMAGES[fallback]?.length) {
+    return { images: CATEGORY_IMAGES[fallback], scope: "family" };
+  }
+  return { images: [STOCK_IMAGE], scope: "stock" };
+}
+
+/** Caption text for a photograph, by scope. */
+export function photoCaption(scope: PhotoScope, subject: string): string {
+  switch (scope) {
+    case "grade":
+      return `${subject} from our stock.`;
+    case "family":
+      return "From our stock — representative of this material family, not necessarily this exact grade.";
+    case "stock":
+      return "Bar, sheet and coil in our warehouse. A photograph of this material is not yet available.";
+    case "illustrative":
+      return "Illustrative image.";
+  }
+}

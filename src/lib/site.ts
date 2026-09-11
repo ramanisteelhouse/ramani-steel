@@ -58,9 +58,16 @@ export const SITE = {
   socialLinks: [] as string[],
 } as const;
 
-/** Years in business, computed so it never goes stale in copy. */
+/**
+ * Years in business, computed so it never goes stale in copy.
+ *
+ * Counted inclusively, with 1974 as year one: the company states 53 years in
+ * 2026. Plain subtraction gives 52, which is the number of *completed* years —
+ * so if the wording ever changes to "completed years", drop the `+ 1`. Advances
+ * each January.
+ */
 export function yearsInBusiness(now: Date = new Date()): number {
-  return now.getFullYear() - SITE.foundedYear;
+  return now.getFullYear() - SITE.foundedYear + 1;
 }
 
 /**

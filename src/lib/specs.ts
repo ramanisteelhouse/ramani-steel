@@ -176,7 +176,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
 
   // Grades 3, 7, 9 and 12 have no rows in the company product file, so they carry
   // no size table. Their pages still get the ASTM specification tables from
-  // src/lib/titanium-standards.ts, which describe the grade, not the stock.
+  // src/lib/material-standards.ts, which describe the grade, not the stock.
 
   "titanium-grade-3": {
     character:
@@ -238,6 +238,285 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       { sector: "Heat exchangers", detail: "Plates and tubing in hot brine and chloride service prone to crevice attack." },
       { sector: "Chemical processing", detail: "Vessels and piping at temperatures where Grade 2 would suffer crevice corrosion." },
       { sector: "Marine & offshore", detail: "Hot seawater and brine systems." },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // Nickel alloys
+  //
+  // No rows in the company product file, so no size tables. The ASTM tables for
+  // these grades come from src/lib/material-standards.ts. Selection points in the
+  // FAQs are the ones already researched and fact-checked for the company's own
+  // grade comparison content (Nickel 200 vs 201, Inconel 625 vs Hastelloy C276,
+  // Hastelloy C276 vs C22, Monel myths, Incoloy 825 buying mistakes).
+  // ---------------------------------------------------------------------------
+
+  "nickel-200": {
+    character:
+      "Commercially pure wrought nickel, at least 99% nickel. It resists caustic alkalis exceptionally well and keeps useful electrical and thermal conductivity, which is why it is specified for caustic handling, food processing and electrical components.",
+    standards: ["ASTM B162", "ASTM B160"],
+    sizes: [],
+    applications: [
+      { sector: "Chemical processing", detail: "Caustic soda and caustic potash handling at temperatures below about 315 °C." },
+      { sector: "Food processing", detail: "Equipment where product purity and resistance to alkaline cleaning matter." },
+      { sector: "Electrical & electronics", detail: "Leads, contacts and battery components." },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between Nickel 200 and Nickel 201?",
+        answer:
+          "Carbon. Nickel 200 allows up to 0.15%, Nickel 201 only 0.02%. Above about 315 °C (600 °F), carbon in Nickel 200 comes out of solution as graphite at the grain boundaries and embrittles the metal. Nickel 200 is the choice for ambient and moderate-temperature service; Nickel 201 is specified where the material runs hotter, such as caustic evaporators.",
+      },
+    ],
+  },
+
+  "nickel-201": {
+    character:
+      "The low-carbon version of commercially pure nickel. Holding carbon to 0.02% stops graphite forming at the grain boundaries at elevated temperature, so Nickel 201 keeps its ductility in service above about 315 °C where Nickel 200 would embrittle.",
+    standards: ["ASTM B162", "ASTM B160"],
+    sizes: [],
+    applications: [
+      { sector: "Chlor-alkali", detail: "Caustic evaporators and concentrators running above 315 °C." },
+      { sector: "Chemical processing", detail: "Hot caustic handling equipment where Nickel 200 would graphitise." },
+      { sector: "Battery & electrical", detail: "Interconnects and components where a low-carbon pure nickel is specified." },
+    ],
+    faqs: [
+      {
+        question: "Can Nickel 201 be used where Nickel 200 is specified?",
+        answer:
+          "Chemically, generally yes — it is the same material with less carbon. Mechanically it is slightly softer: its annealed minimum yield strength is lower, as the table on this page shows. Where the design depends on Nickel 200's strength at ambient temperature, check that margin before substituting.",
+      },
+    ],
+  },
+
+  "monel-k500": {
+    character:
+      "A nickel-copper alloy with aluminium and titanium added so that it can be precipitation hardened. It keeps the seawater corrosion resistance of Monel 400 while reaching roughly three times its yield strength once age hardened.",
+    standards: ["ASTM B865"],
+    sizes: [],
+    applications: [
+      { sector: "Marine", detail: "Pump and propeller shafts, impellers and fasteners in seawater." },
+      { sector: "Oil & gas", detail: "Oil-well tools, drill collars and valve components needing strength with corrosion resistance." },
+      { sector: "General engineering", detail: "Springs and highly loaded fasteners." },
+    ],
+    faqs: [
+      {
+        question: "Are Monel 400 and Monel K-500 interchangeable?",
+        answer:
+          "No. Their corrosion behaviour is similar, but K-500 is age hardened to around three times the yield strength of Monel 400. Substituting 400 for K-500 in a loaded shaft or fastener can under-design the part; substituting K-500 for 400 can make forming and machining much harder. Specify the grade and the heat-treated condition.",
+      },
+      {
+        question: "Is Monel K-500 non-magnetic?",
+        answer:
+          "Its magnetic permeability is very low, but it is not guaranteed non-magnetic in every condition — age-hardened K-500 can show slight magnetism. If your application depends on a maximum permeability, state it on the enquiry so it can be confirmed.",
+      },
+      {
+        question: "Does 'non-sparking' mean a Monel component is explosion-proof?",
+        answer:
+          "No. Nickel-copper alloys are used for non-sparking tools, but a non-sparking material does not make equipment explosion-proof. The hazardous-area assessment still governs what can be used.",
+      },
+    ],
+  },
+
+  "inconel-600": {
+    character:
+      "A nickel-chromium-iron alloy that combines resistance to high-temperature oxidation with resistance to chloride stress corrosion cracking and to caustic. It is not age hardenable; strength comes from cold work.",
+    standards: ["ASTM B168", "ASTM B166"],
+    sizes: [],
+    applications: [
+      { sector: "Heat treatment", detail: "Furnace fixtures, retorts and muffles." },
+      { sector: "Chemical processing", detail: "Equipment exposed to caustic and chloride-bearing environments." },
+      { sector: "Electrical heating", detail: "Heating-element and thermocouple sheaths." },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between Inconel 600 and Inconel 601?",
+        answer:
+          "601 carries more chromium and adds aluminium, which forms a more adherent oxide and gives better resistance to oxidation and scaling under cyclic heating. 600 has a higher nickel content and is the more usual choice where caustic or chloride stress corrosion cracking is the concern rather than high-temperature scaling.",
+      },
+    ],
+  },
+
+  "inconel-601": {
+    character:
+      "A nickel-chromium-iron alloy with an aluminium addition. The aluminium helps form a tightly adherent oxide that resists spalling under repeated heating and cooling, which is why it is chosen for high-temperature furnace hardware.",
+    standards: ["ASTM B168", "ASTM B166"],
+    sizes: [],
+    applications: [
+      { sector: "Heat treatment", detail: "Radiant tubes, muffles, baskets and trays." },
+      { sector: "Industrial furnaces", detail: "Burner and combustion components under cyclic heating." },
+      { sector: "Petrochemical", detail: "High-temperature process equipment exposed to oxidising atmospheres." },
+    ],
+  },
+
+  "inconel-625": {
+    character:
+      "A nickel-chromium-molybdenum alloy strengthened by niobium without any age-hardening treatment. It resists pitting, crevice corrosion and seawater exceptionally well and is readily welded, which makes it one of the most widely specified corrosion-resistant nickel alloys.",
+    standards: ["ASTM B443", "ASTM B446"],
+    sizes: [],
+    applications: [
+      { sector: "Marine & offshore", detail: "Seawater-exposed components and corrosion-resistant weld overlay." },
+      { sector: "Oil & gas", detail: "Sour-service components and cladding." },
+      { sector: "Chemical processing", detail: "Heat exchangers and equipment in chloride and mixed-acid service." },
+      { sector: "Aerospace", detail: "Exhaust systems and ducting where corrosion and heat both apply." },
+    ],
+    faqs: [
+      {
+        question: "Should I choose Inconel 625 or Hastelloy C276?",
+        answer:
+          "It depends on what governs the design. 625 is the stronger alloy and holds up well at temperature — its minimum tensile strength is higher, as the tables show. C276 has the broader resistance to reducing acids. Where strength and heat decide, 625 is usually right; where the environment is an aggressive reducing or mixed acid, C276 usually is. Send us the medium, temperature and concentration.",
+      },
+      {
+        question: "Can Inconel 625 be welded?",
+        answer:
+          "Yes, readily. The matching filler metal is ERNiCrMo-3, which is itself widely used to weld and overlay other corrosion-resistant alloys.",
+      },
+    ],
+  },
+
+  "inconel-718": {
+    character:
+      "A precipitation-hardening nickel-chromium alloy strengthened by niobium and molybdenum. It reaches very high strength after ageing and keeps it at elevated temperature, and its slow hardening response lets it be welded without the strain-age cracking that affects other age-hardenable alloys.",
+    standards: ["ASTM B670", "ASTM B637"],
+    sizes: [],
+    applications: [
+      { sector: "Aerospace", detail: "Gas turbine discs, shafts, casings and high-strength fasteners." },
+      { sector: "Oil & gas", detail: "Downhole tools, wellhead and valve components." },
+      { sector: "Power generation", detail: "Turbine components under high stress at temperature." },
+    ],
+    faqs: [
+      {
+        question: "Why does Inconel 718 come in different conditions?",
+        answer:
+          "Its strength is developed by solution treatment followed by ageing. Material is often bought solution treated so it can be machined, then aged after machining. The minimum properties on this page are for the solution treated and precipitation hardened condition; state the condition you need on your enquiry.",
+      },
+    ],
+  },
+
+  "inconel-x750": {
+    character:
+      "An age-hardenable nickel-chromium alloy with titanium and aluminium additions. It combines high strength with good resistance to relaxation at elevated temperature, which is why it is used for springs and bolting that must keep their load when hot.",
+    standards: ["ASTM B637"],
+    sizes: [],
+    applications: [
+      { sector: "Aerospace & power", detail: "Gas turbine components and high-temperature bolting." },
+      { sector: "Springs & fasteners", detail: "Springs and fasteners that must resist relaxation at temperature." },
+      { sector: "Tooling", detail: "Forming and extrusion tooling under heat." },
+    ],
+  },
+
+  "incoloy-800": {
+    character:
+      "An iron-nickel-chromium alloy with a stable austenitic structure at high temperature. It resists oxidation and carburisation, and it is the base grade of a family whose 800H and 800HT variants tighten carbon and grain size for creep service.",
+    standards: ["ASTM B409", "ASTM B408"],
+    sizes: [],
+    applications: [
+      { sector: "Heat exchangers", detail: "Process heat exchangers at elevated temperature." },
+      { sector: "Petrochemical", detail: "Furnace components exposed to oxidising and carburising atmospheres." },
+      { sector: "Heat treatment", detail: "Fixtures and equipment for heat-treating plant." },
+    ],
+  },
+
+  "incoloy-800h": {
+    character:
+      "Incoloy 800 with carbon held to 0.05–0.10% and a controlled coarse grain size. Those two controls give it much better creep and rupture strength than standard 800, which is why it is specified for load-bearing service at high temperature.",
+    standards: ["ASTM B409", "ASTM B408"],
+    sizes: [],
+    applications: [
+      { sector: "Petrochemical", detail: "Reformer pigtails, headers and furnace tubing under creep conditions." },
+      { sector: "Power generation", detail: "Superheater and high-temperature pressure components." },
+      { sector: "Heat treatment", detail: "Load-bearing furnace hardware." },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between Incoloy 800, 800H and 800HT?",
+        answer:
+          "Same base chemistry, different controls. 800 is the general grade. 800H restricts carbon to 0.05–0.10% and requires a coarse grain size for creep strength. 800HT restricts carbon further and adds a combined aluminium plus titanium range, giving the highest creep-rupture strength of the three. For long-term load at high temperature, specify 800H or 800HT rather than 800.",
+      },
+    ],
+  },
+
+  "incoloy-800ht": {
+    character:
+      "The most tightly controlled member of the 800 family: carbon of 0.06–0.10% and a combined aluminium plus titanium content of 0.85–1.20%, on top of the coarse grain size of 800H. It is chosen for the highest creep-rupture strength the family offers.",
+    standards: ["ASTM B409", "ASTM B408"],
+    sizes: [],
+    applications: [
+      { sector: "Petrochemical", detail: "Ethylene and reformer furnace components under sustained high-temperature load." },
+      { sector: "Industrial heating", detail: "Heat-treatment furnace components under creep." },
+    ],
+  },
+
+  "incoloy-825": {
+    character:
+      "A nickel-iron-chromium alloy with molybdenum and copper, stabilised with titanium. The combination resists sulphuric and phosphoric acids, chloride stress corrosion cracking and pitting, and the titanium protects against intergranular attack after welding.",
+    standards: ["ASTM B424", "ASTM B425"],
+    sizes: [],
+    applications: [
+      { sector: "Oil & gas", detail: "Sour gas production tubing and downhole components." },
+      { sector: "Chemical processing", detail: "Sulphuric and phosphoric acid equipment and pickling plant." },
+      { sector: "Pollution control", detail: "Flue gas desulphurisation equipment." },
+    ],
+    faqs: [
+      {
+        question: "Is Incoloy 825 suitable for sour service?",
+        answer:
+          "It is listed as a corrosion-resistant alloy in NACE MR0175 / ISO 15156 for H₂S-containing environments, but only within environmental limits — H₂S partial pressure, temperature, chloride content and pH all decide acceptability. Listing is not blanket approval. Send us the service conditions and the standard you are qualifying to.",
+      },
+      {
+        question: "Which ASTM standard applies to each form of Incoloy 825?",
+        answer:
+          "ASTM B424 covers plate, sheet and strip; B425 rod and bar; B423 seamless pipe and tube; and B704 welded tube. Ordering against the wrong form standard is a common procurement mistake, so name the standard on your enquiry.",
+      },
+    ],
+  },
+
+  "hastelloy-c276": {
+    character:
+      "A nickel-molybdenum-chromium alloy with tungsten, and one of the most versatile corrosion-resistant alloys available. Its very low carbon and silicon limits minimise grain-boundary precipitation during welding, so it can be used in the as-welded condition.",
+    standards: ["ASTM B575", "ASTM B574"],
+    sizes: [],
+    applications: [
+      { sector: "Chemical processing", detail: "Reactors and heat exchangers in reducing and mixed acids." },
+      { sector: "Pollution control", detail: "Flue gas desulphurisation scrubbers." },
+      { sector: "Pulp & paper", detail: "Bleach plant equipment." },
+      { sector: "Pharmaceutical", detail: "Process equipment handling aggressive chemistries." },
+    ],
+    faqs: [
+      {
+        question: "Should I choose Hastelloy C276 or C22?",
+        answer:
+          "C22 carries more chromium, giving better resistance in oxidising media and to localised corrosion in oxidising chlorides. C276 carries more molybdenum, giving better resistance in reducing acids. The choice turns on whether the process is oxidising or reducing — and many are mixed, so send us the full chemistry.",
+      },
+      {
+        question: "Can Hastelloy C276 be used as-welded?",
+        answer:
+          "Yes. Its low carbon and silicon limits keep carbide precipitation in the heat-affected zone low enough for most services without post-weld heat treatment. The matching filler metal is ERNiCrMo-4.",
+      },
+    ],
+  },
+
+  "hastelloy-c22": {
+    character:
+      "A nickel-chromium-molybdenum alloy with tungsten, balanced toward chromium. It handles both oxidising and reducing conditions well and is particularly resistant to pitting and crevice corrosion in oxidising chloride environments.",
+    standards: ["ASTM B575", "ASTM B574"],
+    sizes: [],
+    applications: [
+      { sector: "Chemical processing", detail: "Equipment in mixed oxidising and reducing process streams." },
+      { sector: "Pharmaceutical", detail: "Reactors and vessels exposed to aggressive and variable chemistries." },
+      { sector: "Pollution control", detail: "Scrubbers and waste treatment in oxidising chlorides." },
+    ],
+  },
+
+  "hastelloy-x": {
+    character:
+      "A nickel-chromium-iron-molybdenum alloy designed for strength and oxidation resistance at high temperature, while remaining readily formable and weldable.",
+    standards: ["ASTM B435", "ASTM B572"],
+    sizes: [],
+    applications: [
+      { sector: "Aerospace & power", detail: "Gas turbine combustors, transition ducts and afterburner parts." },
+      { sector: "Industrial furnaces", detail: "Furnace hardware in oxidising atmospheres." },
+      { sector: "Petrochemical", detail: "High-temperature process components." },
     ],
   },
 };
@@ -434,7 +713,7 @@ for (const fit of BATTERY_STRIP_FITMENT) {
  * metal-am.com, ScienceDirect and MDPI in that research), not a claim unique to
  * this company. Standards are public ASTM/DIN designations.
  *
- * ⚠️ The powder line is a RECENT addition. Do not attach "52 years" to it, and do
+ * ⚠️ The powder line is a RECENT addition. Do not attach the years-in-business heritage claim to it, and do
  * not attribute it to the Nippon Steel partnership — that covers hot-rolled plate
  * only. Standing correction, see BUSINESS_REQUIREMENTS.md §3.
  */

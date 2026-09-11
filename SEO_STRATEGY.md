@@ -52,7 +52,7 @@ If a page here cannot say something the satellites do not already say, it should
 
 ```
 /                                   Home
-/about                              52 years, family partnership, NSSC/Nippon partnership
+/about                              53 years, family partnership, NSSC/Nippon partnership
 /quality                            Certifications, test certificate policy   [gated on real certs]
 /infrastructure                     Presses, tool room, processing, warehouse
 /products                           All categories

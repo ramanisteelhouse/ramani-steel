@@ -10,7 +10,17 @@
  * shots: "RSH" (Ramani Steel House), "Aurico"/"AAL" (the sister company) and "Raw"
  * (unbranded). Only RSH-watermarked and Raw images may be used on ramanisteel.com;
  * publishing an Aurico-watermarked photo here would put another company's brand on
- * this site. SOURCES below is hand-picked for that reason — do not glob the tree.
+ * this site. Every source below is hand-picked for that reason — do not glob the
+ * tree. Folders labelled only "Watermark" were checked by eye before being added.
+ *
+ * Deliberately NOT imported, after review:
+ *  - "Nickel Alloy Plates,Sheets - Raw/Aurico 800H-UNS N08811 Plates" — Aurico stock.
+ *  - "Pure-nickel-round-bar-watermark.png" — a studio-style render, not stock.
+ *  - Factory photographs — workers' faces are identifiable, and one shows a
+ *    customer part number on the tooling.
+ *  - assets/powder/ti64_1.png — its label reads "ASTM B348 / AMS 4928", which are
+ *    bar standards, not powder standards. Publishing it would state a wrong spec.
+ *  - assets/powder/cocrmo_1.png and ss316l_1.png — digital renders.
  */
 
 import { readdir, mkdir, access, copyFile } from "node:fs/promises";
@@ -19,6 +29,7 @@ import sharp from "sharp";
 
 const PHOTOS = "Z:/Photos - Stock, Infra/Product-wise Photos";
 const LOGOS = "Z:/Letterhead, Envelope, Visiting Card, Logo/RSH";
+const ASSETS = "Z:/Marketing & Intro/Marketing/ramani-steel-house/assets";
 const OUT = "public/images";
 
 /** category slug -> source folders, in priority order. All RSH-watermarked. */
@@ -58,6 +69,39 @@ const FEATURE = {
 const COMPANY_PHOTOS = {
   "nssc-visit-1": "Z:/Photos - Stock, Infra/Client Visit/NSSC Visit - RSH.jpeg",
   "nssc-visit-2": "Z:/Photos - Stock, Infra/Client Visit/NSSC visit - RSH.jpg",
+};
+
+/**
+ * Photographs of a specific grade, identified by its mill stamp or a handwritten
+ * grade mark visible in the frame. Written to public/images/grades/<slug>-<n>.
+ *
+ * The powder images are styled marketing images rather than photographs of stock;
+ * the site captions them as illustrative. See src/lib/images.ts.
+ */
+const GRADE_PHOTOS = {
+  "inconel-718": [`${PHOTOS}/Inconel/Inconel Sheet & Plate/Inconel - 718 - 1.8mm Sheet & Plate -Watermark/Inconel - 718 - 1.8mm (2).jpg`],
+  "inconel-600": [`${PHOTOS}/Inconel/Inconel Sheet & Plate/Inconel 600 3mm Sheet & Plate/Alloy 600 Sheet UNS N06600 ASTM B168 - 3mm.jpeg`],
+  "inconel-601": [`${PHOTOS}/Inconel/Inconel Sheet & Plate/Inconel Sheet & Plate - RSH Watremark/1.jpg`],
+  "inconel-625": [`${PHOTOS}/Inconel/Inconel Sheet & Plate/Inconel Sheet & Plate - RSH Watremark/2.jpg`],
+  "hastelloy-c276": [
+    `${PHOTOS}/Hastelloy/Hestelloy Round Bars - Watermark/Alloy C276.jpg`,
+    `${ASSETS}/hastelloy/hast_c276_coil.jpg`,
+  ],
+  "hastelloy-c22": [
+    `${PHOTOS}/Hastelloy/Hestelloy Round Bars - Watermark/Hastelloy C22 (2).jpg`,
+    `${ASSETS}/hastelloy/hast_c22_coil.jpg`,
+  ],
+  "powder-alsi10mg": [`${ASSETS}/powder/alsi10mg_1.png`],
+  "powder-cpti-gr2": [`${ASSETS}/powder/cpti_gr2_1.png`],
+  "powder-h13": [`${ASSETS}/powder/h13_1.png`],
+  "powder-inconel-625": [`${ASSETS}/powder/inconel625_1.png`],
+  "powder-inconel-718": [`${ASSETS}/powder/inconel718_1.png`],
+  "powder-ms1": [`${ASSETS}/powder/ms1_1.png`],
+};
+
+/** General stock photography, used where a family has no photograph of its own. */
+const STOCK_PHOTOS = {
+  warehouse: "Z:/Photos - Stock, Infra/RSH & Warehouse/warehouse.jpg",
 };
 
 /**
@@ -164,6 +208,32 @@ async function main() {
     }
   }
 
+  // Grade-specific photographs
+  await mkdir(`${OUT}/grades`, { recursive: true });
+  for (const [slug, files] of Object.entries(GRADE_PHOTOS)) {
+    for (const [i, src] of files.entries()) {
+      if (await exists(src)) {
+        await emit(src, `${OUT}/grades/${slug}-${i + 1}`);
+        count++;
+        console.log(`  grades/${slug}-${i + 1}`);
+      } else {
+        console.warn(`  ! grades/${slug}-${i + 1}: missing ${src}`);
+      }
+    }
+  }
+
+  // General stock photographs
+  await mkdir(`${OUT}/stock`, { recursive: true });
+  for (const [name, src] of Object.entries(STOCK_PHOTOS)) {
+    if (await exists(src)) {
+      await emit(src, `${OUT}/stock/${name}`);
+      count++;
+      console.log(`  stock/${name}`);
+    } else {
+      console.warn(`  ! stock/${name}: missing`);
+    }
+  }
+
   // Certificates, copied byte-for-byte. QA departments want the original file.
   await mkdir("public/documents", { recursive: true });
   for (const [name, file] of Object.entries(CERTIFICATES)) {
@@ -188,7 +258,7 @@ async function main() {
     console.warn("  ! logo not found at", logoSrc);
   }
 
-  console.log(`\nDone. ${count} product image(s) written to ${OUT}/`);
+  console.log(`\nDone. ${count} image(s) written to ${OUT}/`);
 }
 
 main().catch((err) => {

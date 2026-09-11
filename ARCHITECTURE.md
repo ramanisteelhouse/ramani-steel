@@ -34,7 +34,7 @@ That is a business problem, not just an SEO one, and it cannot be resolved by a 
 Position ramanisteel.com as the **parent stockholding and supply authority**, and let the satellites
 keep the grade-level long tail:
 
-- ramanisteel.com wins on **who you buy from**: the 52-year importer and stockholder, the NSSC/Nippon
+- ramanisteel.com wins on **who you buy from**: the 53-year importer and stockholder, the NSSC/Nippon
   partnership, the physical stock and processing capability, the industries served, the enquiry path.
 - Grade pages here answer a **supply** question ("who stocks Inconel 625 plate in India, in what
   forms and sizes, how fast"), not a **metallurgy** question ("what is Inconel 625"). The metallurgy

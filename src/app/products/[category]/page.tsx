@@ -13,11 +13,11 @@ import {
   getCategories, getCategory, getProductsByCategory, getSubcategories,
   productPath,
 } from "@/lib/data";
-import { categoryImages } from "@/lib/images";
+import { categoryPhotos, photoCaption } from "@/lib/images";
+import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
-import { TITANIUM_STANDARDS } from "@/lib/titanium-standards";
 import { PRODUCT_FORMS } from "@/lib/site";
 
 type Params = { params: Promise<{ category: string }> };
@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: fitTitle(supplierTitles(category.name)),
     description: category.summary,
     path: `/products/${category.slug}`,
+    ogImage: categoryPhotos(category.slug).images[0]?.src ?? null,
   });
 }
 
@@ -57,8 +58,8 @@ export default async function CategoryPage({ params }: Params) {
     ? allCategories.find((c) => c.slug === category.parentSlug)
     : null;
 
-  const gallery = categoryImages(category.slug);
-  const hero = gallery[0] ?? null;
+  const photos = categoryPhotos(category.slug);
+  const [hero, ...gallery] = photos.images;
 
   const trail = [
     { name: "Home", path: "/" },
@@ -67,8 +68,9 @@ export default async function CategoryPage({ params }: Params) {
     { name: category.name, path: `/products/${category.slug}` },
   ];
 
-  // Grades that have published ASTM data, in catalogue order.
-  const comparedGrades = products.filter((p) => TITANIUM_STANDARDS[p.slug]);
+  // Grades with published ASTM data, in catalogue order. Sub-family grades roll up,
+  // so the Nickel Alloys page compares Inconel, Incoloy, Monel and Hastelloy.
+  const comparedGrades = products.filter((p) => MATERIAL_STANDARDS[p.slug]);
 
   return (
     <>
@@ -77,7 +79,7 @@ export default async function CategoryPage({ params }: Params) {
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div>
+          <div className="min-w-0">
             <SectionHeading
               as="h1"
               eyebrow={parent ? parent.name : "Product range"}
@@ -90,27 +92,34 @@ export default async function CategoryPage({ params }: Params) {
             </div>
           </div>
 
-          {/* Our own stock, not stock photography. Omitted where we have none. */}
+          {/* Our own stock, captioned by what it actually shows. */}
           {hero && (
-            <div className="relative aspect-4/3 overflow-hidden rounded-lg border border-line">
-              <Image
-                src={hero.src}
-                alt={hero.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+            <figure className="overflow-hidden rounded-lg border border-line bg-surface">
+              <div className="relative aspect-4/3">
+                <Image
+                  src={hero.src}
+                  alt={hero.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              {photos.scope !== "family" && (
+                <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+                  {photoCaption(photos.scope, category.name)}
+                </figcaption>
+              )}
+            </figure>
           )}
         </div>
       </Section>
 
-      {gallery.length > 1 && (
+      {gallery.length > 0 && (
         <Section tone="subtle" className="pt-0">
-          <h2 className="sr-only">{category.name} stock photographs</h2>
+          <h2 className="sr-only">{category.name} photographs</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.slice(1).map((image) => (
+            {gallery.map((image) => (
               <figure
                 key={image.src}
                 className="relative aspect-4/3 overflow-hidden rounded-lg border border-line"
@@ -129,28 +138,30 @@ export default async function CategoryPage({ params }: Params) {
       )}
 
       {/*
-        Grade comparison hub, titanium only.
+        Grade comparison hub.
 
         None of the reference sites reviewed has this: each spreads grade data
         across separate pages. One table comparing every grade by UNS, Werkstoff
         number, type and minimum strength answers "which grade?" in one place and
         links each row to its full page — the strongest internal link on the
-        category. Values are ASTM B265 / B348 minimums, labelled as such.
+        category. The condition column matters: Inconel 718's minimums are for the
+        aged condition and would mislead beside annealed grades without it.
       */}
-      {comparedGrades.length > 0 && (
-        <Section tone="subtle" className="pt-0">
+      {comparedGrades.length >= 2 && (
+        <Section tone="subtle" className={gallery.length > 0 ? "" : "pt-0"}>
           <h2 className="text-2xl font-bold text-steel-900">
-            Titanium grades compared
+            {category.name} grades compared
           </h2>
           <p className="mt-2 max-w-3xl text-muted">
-            Minimum properties in the annealed condition, per ASTM B265 and B348.
-            Choose a grade for its full specification, chemistry and weight chart.
+            Minimum properties from each grade&rsquo;s ASTM standard, in the condition
+            shown. Choose a grade for its full specification, chemistry and weight
+            chart.
           </p>
 
           <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
-            <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
+            <table className="w-full min-w-[58rem] border-collapse text-left text-sm">
               <caption className="sr-only">
-                Titanium grades compared by designation, type and minimum mechanical properties
+                {category.name} grades compared by designation, type and minimum mechanical properties
               </caption>
               <thead>
                 <tr className="border-b border-line bg-surface-subtle">
@@ -160,12 +171,13 @@ export default async function CategoryPage({ params }: Params) {
                   <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Type</th>
                   <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Tensile min (MPa)</th>
                   <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Yield min (MPa)</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Condition</th>
                   <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Density (g/cm³)</th>
                 </tr>
               </thead>
               <tbody>
                 {comparedGrades.map((product, i) => {
-                  const std = TITANIUM_STANDARDS[product.slug];
+                  const std = MATERIAL_STANDARDS[product.slug];
                   return (
                     <tr key={product.slug} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
                       <th scope="row" className="border-b border-line px-4 py-3">
@@ -179,8 +191,9 @@ export default async function CategoryPage({ params }: Params) {
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.uns}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.werkstoff}</td>
                       <td className="border-b border-line px-4 py-3 text-muted">{std.type}</td>
-                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.tensileMpa}</td>
-                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.yieldMpa}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.tensileMpa ?? "—"}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.yieldMpa ?? "—"}</td>
+                      <td className="border-b border-line px-4 py-3 text-muted">{std.mechanical?.condition ?? "Depends on heat treatment"}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.densityGcm3}</td>
                     </tr>
                   );

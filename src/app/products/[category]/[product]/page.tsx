@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
@@ -13,14 +14,13 @@ import {
   getCategories, getCategory, getProduct, getProducts,
   getProductsByCategory, productPath,
 } from "@/lib/data";
+import { photoCaption, productPhotos } from "@/lib/images";
+import { barWeights, ksi, materialStandard, plateWeights } from "@/lib/material-standards";
 import {
   breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph, productSchema,
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { gradeSpec } from "@/lib/specs";
-import {
-  RESIDUALS_NOTE, SHEET_FORMAT_MM, barWeights, plateWeights, titaniumStandard,
-} from "@/lib/titanium-standards";
 import { PRODUCT_FORMS, PROCESSING, SITE } from "@/lib/site";
 
 type Params = { params: Promise<{ category: string; product: string }> };
@@ -65,7 +65,7 @@ function stockedForms(slug: string): string[] {
 }
 
 /**
- * The form word used in the title and H1, or null.
+ * The form words used in the title and H1.
  *
  * `seoForm: null` opts a grade out, because its size rows hold something other
  * than a product form (powder rows hold the AM process). A form the name already
@@ -110,16 +110,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const forms = stockedForms(product.slug);
   const spec = gradeSpec(product.slug);
+  const photos = productPhotos(product.slug, product.categorySlug);
 
   return buildMetadata({
     title: titleFor(product.name, product.slug, forms),
     description: describe(product.name, product.uns, forms, spec?.standards ?? []),
     path: productPath(product),
+    ogImage: photos?.images[0]?.src ?? null,
   });
 }
-
-/** MPa → ksi, rounded, as ASTM tables quote both. */
-const ksi = (mpa: number) => Math.round(mpa / 6.894757);
 
 export default async function ProductPage({ params }: Params) {
   const { category: categorySlug, product: productSlug } = await params;
@@ -154,7 +153,8 @@ export default async function ProductPage({ params }: Params) {
   ];
 
   const spec = gradeSpec(product.slug);
-  const std = titaniumStandard(product.slug);
+  const std = materialStandard(product.slug);
+  const photos = productPhotos(product.slug, product.categorySlug);
   const forms = stockedForms(product.slug);
   const h1Forms = headlineForms(product.name, product.slug, forms);
   const description = describe(product.name, product.uns, forms, spec?.standards ?? []);
@@ -207,7 +207,7 @@ export default async function ProductPage({ params }: Params) {
     { id: "sizes", label: "Sizes", show: Boolean(spec?.sizes.length) },
     { id: "equivalents", label: "Equivalent grades", show: Boolean(std) },
     { id: "composition", label: "Chemical composition", show: Boolean(std) },
-    { id: "mechanical", label: "Mechanical properties", show: Boolean(std) },
+    { id: "mechanical", label: "Mechanical properties", show: Boolean(std?.mechanical) },
     { id: "weight", label: "Weight chart", show: Boolean(std) },
     { id: "applications", label: "Applications", show: Boolean(spec?.applications.length) },
     { id: "faqs", label: "FAQs", show: Boolean(spec?.faqs?.length) },
@@ -225,6 +225,7 @@ export default async function ProductPage({ params }: Params) {
             category: categoryName,
             uns: product.uns,
             standards: spec?.standards ?? null,
+            image: photos?.images[0]?.src ?? null,
             extraIdentifiers: std ? [{ name: "Werkstoff Nr.", value: std.werkstoff }] : null,
           }),
           // Only emitted where real FAQs are rendered on the page. Never
@@ -260,6 +261,33 @@ export default async function ProductPage({ params }: Params) {
               <p className="mt-6 text-lg leading-relaxed text-steel-800">
                 {spec.character}
               </p>
+            )}
+
+            {/*
+              Photograph, captioned by what it actually shows. A family photo on a
+              grade page says it is representative; it never implies it is this
+              grade. See productPhotos in src/lib/images.ts.
+            */}
+            {photos && photos.images.length > 0 && (
+              <figure className="mt-8 overflow-hidden rounded-lg border border-line bg-surface">
+                <div className={`grid gap-px bg-line ${photos.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                  {photos.images.map((image, i) => (
+                    <div key={image.src} className="relative aspect-4/3 bg-surface">
+                      <Image
+                        src={photos.images.length > 1 ? image.thumb : image.src}
+                        alt={image.alt}
+                        fill
+                        priority={i === 0}
+                        sizes={photos.images.length > 1 ? "(max-width: 640px) 100vw, 30vw" : "(max-width: 1024px) 100vw, 55vw"}
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+                  {photoCaption(photos.scope, product.name)}
+                </figcaption>
+              </figure>
             )}
 
             {toc.length >= 4 && (
@@ -318,21 +346,22 @@ export default async function ProductPage({ params }: Params) {
             )}
 
             {/*
-              Specification tables, titanium grades only.
+              Specification tables.
 
-              These are the published limits of ASTM B265 / B348 — the numbers a
-              buyer checks a mill certificate against — and are labelled as such.
-              They describe the standard, never a heat we have supplied.
+              The published limits of the grade's ASTM standard — the numbers a buyer
+              checks a mill certificate against — labelled as such. They describe
+              the standard, never a heat we have supplied. See material-standards.ts.
             */}
             {std && (
               <>
                 <PageSection id="equivalents" title={`${product.name} equivalent grades`}>
                   <SpecTable
                     rows={[
-                      { label: "ASTM grade", value: product.grade ?? product.name },
+                      { label: "Grade", value: product.grade ?? product.name },
                       { label: "UNS", value: <Designation>{std.uns}</Designation> },
                       { label: "Werkstoff Nr. (DIN)", value: <Designation>{std.werkstoff}</Designation> },
                       { label: "Alloy type", value: std.type },
+                      { label: "Specification", value: std.specBasis },
                       { label: "Density", value: `${std.densityGcm3} g/cm³` },
                     ]}
                   />
@@ -340,38 +369,37 @@ export default async function ProductPage({ params }: Params) {
 
                 <PageSection id="composition" title={`${product.name} chemical composition`}>
                   <DataTable
-                    caption={`${product.name} chemical composition limits, weight percent, per ASTM B265 and B348`}
+                    caption={`${product.name} chemical composition limits, weight percent, per ${std.specBasis}`}
                     head={["Element", "Limit (wt %)"]}
-                    rows={[
-                      ...std.chemistry.map((c) => [c.element, c.limit]),
-                      ["Titanium (Ti)", "Balance"],
-                    ]}
+                    rows={std.chemistry.map((c) => [c.element, c.limit])}
                     numeric
                   />
                   <p className="mt-3 text-xs leading-relaxed text-muted">
-                    ASTM B265 / B348 limits. Maximum unless a range is shown.{" "}
-                    {RESIDUALS_NOTE} Actual heat chemistry is reported on the mill
-                    test certificate.
+                    {std.specBasis} limits. Maximum unless a range or a minimum is
+                    shown.{std.chemistryNote ? ` ${std.chemistryNote}` : ""} Actual
+                    heat chemistry is reported on the mill test certificate.
                   </p>
                 </PageSection>
 
-                <PageSection id="mechanical" title={`${product.name} mechanical properties`}>
-                  <DataTable
-                    caption={`${product.name} minimum mechanical properties, annealed condition`}
-                    head={["Property", "Minimum (annealed)"]}
-                    rows={[
-                      ["Tensile strength", `${std.tensileMpa} MPa (${ksi(std.tensileMpa)} ksi)`],
-                      ["Yield strength (0.2% offset)", `${std.yieldMpa} MPa (${ksi(std.yieldMpa)} ksi)`],
-                      ["Elongation in 4D / 50 mm", `${std.elongationPct} %`],
-                    ]}
-                    numeric
-                  />
-                  <p className="mt-3 text-xs leading-relaxed text-muted">
-                    Minimum values required by ASTM B265 / B348 in the annealed
-                    condition. Tested values for the heat supplied appear on the mill
-                    test certificate.
-                  </p>
-                </PageSection>
+                {std.mechanical && (
+                  <PageSection id="mechanical" title={`${product.name} mechanical properties`}>
+                    <DataTable
+                      caption={`${product.name} minimum mechanical properties, ${std.mechanical.condition.toLowerCase()}`}
+                      head={["Property", `Minimum — ${std.mechanical.condition.toLowerCase()}`]}
+                      rows={[
+                        ["Tensile strength", `${std.mechanical.tensileMpa} MPa (${ksi(std.mechanical.tensileMpa)} ksi)`],
+                        ["Yield strength (0.2% offset)", `${std.mechanical.yieldMpa} MPa (${ksi(std.mechanical.yieldMpa)} ksi)`],
+                        ["Elongation", `${std.mechanical.elongationPct} %`],
+                      ]}
+                      numeric
+                    />
+                    <p className="mt-3 text-xs leading-relaxed text-muted">
+                      Minimum values required by {std.specBasis} in the stated
+                      condition. Tested values for the heat supplied appear on the mill
+                      test certificate.
+                    </p>
+                  </PageSection>
+                )}
 
                 <PageSection id="weight" title={`${product.name} weight chart`}>
                   <p className="-mt-2 mb-4 text-sm text-muted">
@@ -385,12 +413,14 @@ export default async function ProductPage({ params }: Params) {
                       head={[
                         "Thickness (mm)",
                         "kg / m²",
-                        `kg / ${SHEET_FORMAT_MM.width} × ${SHEET_FORMAT_MM.length} sheet`,
+                        ...(std.sheetFormatMm
+                          ? [`kg / ${std.sheetFormatMm.width} × ${std.sheetFormatMm.length} sheet`]
+                          : []),
                       ]}
-                      rows={plateWeights(std.densityGcm3).map((w) => [
+                      rows={plateWeights(std.densityGcm3, std.sheetFormatMm).map((w) => [
                         String(w.thicknessMm),
                         w.kgPerM2.toFixed(2),
-                        w.kgPerSheet.toFixed(1),
+                        ...(w.kgPerSheet !== null ? [w.kgPerSheet.toFixed(1)] : []),
                       ])}
                       numeric
                     />
