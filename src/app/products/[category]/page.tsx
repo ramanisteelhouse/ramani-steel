@@ -189,11 +189,11 @@ export default async function CategoryPage({ params }: Params) {
                         </Link>
                       </th>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.uns}</td>
-                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.werkstoff}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.werkstoff ?? "—"}</td>
                       <td className="border-b border-line px-4 py-3 text-muted">{std.type}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.tensileMpa ?? "—"}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.yieldMpa ?? "—"}</td>
-                      <td className="border-b border-line px-4 py-3 text-muted">{std.mechanical?.condition ?? "Depends on heat treatment"}</td>
+                      <td className="border-b border-line px-4 py-3 text-muted">{std.mechanical?.condition ?? std.noMechanicalReason ?? "Depends on heat treatment"}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.densityGcm3}</td>
                     </tr>
                   );

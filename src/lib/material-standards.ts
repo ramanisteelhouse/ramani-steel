@@ -1,5 +1,5 @@
 /**
- * Specification data, per grade — titanium and nickel alloys.
+ * Specification data, per grade — titanium, nickel alloys, stainless and duplex.
  *
  * WHAT THIS IS: the chemical limits and minimum mechanical properties published
  * in the ASTM product standard for each grade, with its UNS and DIN Werkstoff
@@ -14,16 +14,23 @@
  * standards, not read from a copy of each standard on the company share. They are
  * long-established figures, but should be checked against the current edition
  * before anyone quotes them to a customer. Cross-checks available so far: titanium
- * Grade 5 is recorded as "3.7165" in the company product file, and Nickel 201 as
- * "DIN 2.4068" in the busbar product database — both match below.
+ * Grade 5 is recorded as "3.7165" in the company product file, Nickel 201 as
+ * "DIN 2.4068" in the busbar product database, and the company's own research
+ * notes agree on the 304/316, duplex, 321H/347H and 17-4PH/15-5PH chemistry.
  *
  * DELIBERATELY ABSENT, because their values were not confirmed to the same
  * standard: titanium Grade 6, Nickel N6 and 270, Monel K-400 and K-405, Inconel
  * 602CA, 617, 626, 725 and 751, Incoloy 330, 909 and 925, Hastelloy C4, C2000, B3
- * and G, and the Nimonic family. Their pages render without these tables rather
- * than with numbers that might be wrong. Monel K-500 and Inconel X-750 carry
- * chemistry but no mechanical table, because their minimums depend heavily on
- * the heat-treated condition ordered.
+ * and G, the Nimonic family, and stainless 310 (S31000, which ASTM A240 does not
+ * cover). Their pages render without these tables rather than with numbers that
+ * might be wrong.
+ *
+ * PARTIAL, deliberately:
+ *  - No mechanical table where minimums depend on the heat-treated condition
+ *    ordered: Monel K-500, Inconel X-750, 17-4PH, 15-5PH — and 303, whose bar
+ *    standard sets hardness rather than tensile minimums.
+ *  - No Werkstoff number where no single DIN equivalent could be confirmed: 321H,
+ *    347H and XM-19. The row is omitted rather than filled with a near-match.
  */
 
 export type ChemistryLimit = {
@@ -38,11 +45,19 @@ export type MechanicalMinimums = {
   elongationPct: number;
   /** The condition the minimums apply to, as the standard states it. */
   condition: string;
+  /**
+   * The standard's own ksi figures, where they differ from a rounded MPa
+   * conversion. ASTM A240 gives S32750 as 795 MPa and 116 ksi; converting 795
+   * MPa gives 115, which would misquote the standard.
+   */
+  tensileKsi?: number;
+  yieldKsi?: number;
 };
 
 export type MaterialStandard = {
   uns: string;
-  werkstoff: string;
+  /** Null where no single DIN equivalent is confirmed. */
+  werkstoff: string | null;
   type: string;
   densityGcm3: number;
   /** The standards the limits are taken from, e.g. "ASTM B443 / B446". */
@@ -51,12 +66,19 @@ export type MaterialStandard = {
   chemistryNote?: string;
   mechanical: MechanicalMinimums | null;
   /**
+   * Why there is no mechanical table, where the reason is not the default one —
+   * minimums that depend on the heat-treated condition ordered.
+   */
+  noMechanicalReason?: string;
+  /**
    * Sheet format for the "kg per sheet" weight column. Only set where the format
    * is grounded in the company's own stock data; omitted otherwise, and the column
    * is dropped rather than using an invented standard size.
    */
   sheetFormatMm?: { width: number; length: number };
 };
+
+const el = (element: string, limit: string): ChemistryLimit => ({ element, limit });
 
 // ---------------------------------------------------------------------------
 // Titanium — ASTM B265 (strip, sheet, plate) and B348 (bar, billet)
@@ -68,14 +90,12 @@ const TI_NOTE = "Residual elements: each 0.10 max, total 0.40 max.";
 const TI_SHEET = { width: 1250, length: 2500 };
 
 const tiBase = (n: string, c: string, h: string, fe: string, o: string): ChemistryLimit[] => [
-  { element: "Nitrogen (N)", limit: n },
-  { element: "Carbon (C)", limit: c },
-  { element: "Hydrogen (H)", limit: h },
-  { element: "Iron (Fe)", limit: fe },
-  { element: "Oxygen (O)", limit: o },
+  el("Nitrogen (N)", n),
+  el("Carbon (C)", c),
+  el("Hydrogen (H)", h),
+  el("Iron (Fe)", fe),
+  el("Oxygen (O)", o),
 ];
-
-const TI_BALANCE: ChemistryLimit = { element: "Titanium (Ti)", limit: "Balance" };
 
 const ti = (
   uns: string,
@@ -87,7 +107,7 @@ const ti = (
 ): MaterialStandard => ({
   uns, werkstoff, type, densityGcm3,
   specBasis: TI_BASIS,
-  chemistry: [...chemistry, TI_BALANCE],
+  chemistry: [...chemistry, el("Titanium (Ti)", "Balance")],
   chemistryNote: TI_NOTE,
   mechanical: { tensileMpa, yieldMpa, elongationPct, condition: "Annealed" },
   sheetFormatMm: TI_SHEET,
@@ -98,7 +118,7 @@ const ti = (
 // held in ksi here and converted, which keeps the source figures recognisable.
 // ---------------------------------------------------------------------------
 
-const mpa = (ksi: number) => Math.round(ksi * 6.894757);
+const mpa = (ksiValue: number) => Math.round(ksiValue * 6.894757);
 
 const mech = (
   tensileKsi: number,
@@ -112,7 +132,28 @@ const mech = (
   condition,
 });
 
-const el = (element: string, limit: string): ChemistryLimit => ({ element, limit });
+// ---------------------------------------------------------------------------
+// Stainless and duplex — ASTM A240 (plate, sheet, strip) unless stated. Bar
+// standards such as A276 carry slightly different limits for some grades, so
+// these are labelled A240 rather than implying one table covers both.
+// ---------------------------------------------------------------------------
+
+const ssBase = (c: string, mn: string, p: string, s: string, si: string): ChemistryLimit[] => [
+  el("Carbon (C)", c),
+  el("Manganese (Mn)", mn),
+  el("Phosphorus (P)", p),
+  el("Sulphur (S)", s),
+  el("Silicon (Si)", si),
+];
+
+const FE_BALANCE = el("Iron (Fe)", "Balance");
+
+const ssMech = (
+  tensileMpa: number,
+  yieldMpa: number,
+  elongationPct: number,
+  condition = "Annealed",
+): MechanicalMinimums => ({ tensileMpa, yieldMpa, elongationPct, condition });
 
 export const MATERIAL_STANDARDS: Record<string, MaterialStandard> = {
   // --- Titanium ------------------------------------------------------------
@@ -189,7 +230,7 @@ export const MATERIAL_STANDARDS: Record<string, MaterialStandard> = {
     chemistry: [
       el("Nickel (Ni)", "58.0 – 63.0"), el("Chromium (Cr)", "21.0 – 25.0"), el("Aluminium (Al)", "1.0 – 1.7"),
       el("Carbon (C)", "0.10"), el("Manganese (Mn)", "1.0"), el("Silicon (Si)", "0.50"),
-      el("Copper (Cu)", "1.0"), el("Sulphur (S)", "0.015"), el("Iron (Fe)", "Balance"),
+      el("Copper (Cu)", "1.0"), el("Sulphur (S)", "0.015"), FE_BALANCE,
     ],
     mechanical: mech(80, 30, 30, "Annealed"),
   },
@@ -212,7 +253,7 @@ export const MATERIAL_STANDARDS: Record<string, MaterialStandard> = {
       el("Molybdenum (Mo)", "2.80 – 3.30"), el("Titanium (Ti)", "0.65 – 1.15"), el("Aluminium (Al)", "0.20 – 0.80"),
       el("Cobalt (Co)", "1.0"), el("Carbon (C)", "0.08"), el("Manganese (Mn)", "0.35"), el("Silicon (Si)", "0.35"),
       el("Copper (Cu)", "0.30"), el("Boron (B)", "0.006"), el("Phosphorus (P)", "0.015"), el("Sulphur (S)", "0.015"),
-      el("Iron (Fe)", "Balance"),
+      FE_BALANCE,
     ],
     mechanical: mech(185, 150, 12, "Solution treated and precipitation hardened (ASTM B637)"),
   },
@@ -306,6 +347,179 @@ export const MATERIAL_STANDARDS: Record<string, MaterialStandard> = {
     ],
     mechanical: mech(95, 35, 35, "Solution annealed"),
   },
+
+  // --- Austenitic stainless ------------------------------------------------
+  "stainless-steel-303": {
+    uns: "S30300", werkstoff: "1.4305", type: "Free-machining austenitic stainless", densityGcm3: 8.00,
+    specBasis: "ASTM A582",
+    chemistry: [
+      ...ssBase("0.15", "2.00", "0.20", "0.15 min", "1.00"),
+      el("Chromium (Cr)", "17.0 – 19.0"), el("Nickel (Ni)", "8.0 – 10.0"), FE_BALANCE,
+    ],
+    chemistryNote: "Sulphur is a deliberate minimum, not a maximum — it is what makes the grade free-machining.",
+    mechanical: null,
+    noMechanicalReason: "Bar standard sets hardness, not tensile minimums",
+  },
+  "stainless-steel-304": {
+    uns: "S30400", werkstoff: "1.4301", type: "Austenitic stainless", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.07", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "17.5 – 19.5"), el("Nickel (Ni)", "8.0 – 10.5"), el("Nitrogen (N)", "0.10"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+  "stainless-steel-304l": {
+    uns: "S30403", werkstoff: "1.4307", type: "Austenitic stainless, low carbon", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.030", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "17.5 – 19.5"), el("Nickel (Ni)", "8.0 – 12.0"), el("Nitrogen (N)", "0.10"), FE_BALANCE,
+    ],
+    mechanical: ssMech(485, 170, 40),
+  },
+  "stainless-steel-304h": {
+    uns: "S30409", werkstoff: "1.4948", type: "Austenitic stainless, controlled carbon", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.04 – 0.10", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "18.0 – 20.0"), el("Nickel (Ni)", "8.0 – 10.5"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+  "stainless-steel-309s": {
+    uns: "S30908", werkstoff: "1.4833", type: "Heat-resistant austenitic stainless", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.08", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "22.0 – 24.0"), el("Nickel (Ni)", "12.0 – 15.0"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+  "stainless-steel-310s": {
+    uns: "S31008", werkstoff: "1.4845", type: "Heat-resistant austenitic stainless", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.08", "2.00", "0.045", "0.030", "1.50"),
+      el("Chromium (Cr)", "24.0 – 26.0"), el("Nickel (Ni)", "19.0 – 22.0"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+  "stainless-steel-316": {
+    uns: "S31600", werkstoff: "1.4401", type: "Molybdenum-bearing austenitic stainless", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.08", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "16.0 – 18.0"), el("Nickel (Ni)", "10.0 – 14.0"), el("Molybdenum (Mo)", "2.00 – 3.00"),
+      el("Nitrogen (N)", "0.10"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+  "stainless-steel-316l": {
+    uns: "S31603", werkstoff: "1.4404", type: "Molybdenum-bearing austenitic stainless, low carbon", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.030", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "16.0 – 18.0"), el("Nickel (Ni)", "10.0 – 14.0"), el("Molybdenum (Mo)", "2.00 – 3.00"),
+      el("Nitrogen (N)", "0.10"), FE_BALANCE,
+    ],
+    mechanical: ssMech(485, 170, 40),
+  },
+  "stainless-steel-317l": {
+    uns: "S31703", werkstoff: "1.4438", type: "High-molybdenum austenitic stainless, low carbon", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.030", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "18.0 – 20.0"), el("Nickel (Ni)", "11.0 – 15.0"), el("Molybdenum (Mo)", "3.0 – 4.0"),
+      el("Nitrogen (N)", "0.10"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+  "stainless-steel-321h": {
+    uns: "S32109", werkstoff: null, type: "Titanium-stabilised austenitic stainless, controlled carbon", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.04 – 0.10", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "17.0 – 19.0"), el("Nickel (Ni)", "9.0 – 12.0"), el("Nitrogen (N)", "0.10"),
+      el("Titanium (Ti)", "4 × (C + N) min, 0.70 max"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+  "stainless-steel-347h": {
+    uns: "S34709", werkstoff: null, type: "Niobium-stabilised austenitic stainless, controlled carbon", densityGcm3: 8.00,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.04 – 0.10", "2.00", "0.045", "0.030", "0.75"),
+      el("Chromium (Cr)", "17.0 – 19.0"), el("Nickel (Ni)", "9.0 – 13.0"),
+      el("Niobium (Nb)", "8 × C min, 1.00 max"), FE_BALANCE,
+    ],
+    mechanical: ssMech(515, 205, 40),
+  },
+
+  // --- Duplex, super duplex, PH and nitrogen-strengthened -------------------
+  "duplex-2205": {
+    uns: "S31803", werkstoff: "1.4462", type: "Duplex stainless", densityGcm3: 7.80,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.030", "2.00", "0.030", "0.020", "1.00"),
+      el("Chromium (Cr)", "21.0 – 23.0"), el("Nickel (Ni)", "4.5 – 6.5"), el("Molybdenum (Mo)", "2.5 – 3.5"),
+      el("Nitrogen (N)", "0.08 – 0.20"), FE_BALANCE,
+    ],
+    mechanical: ssMech(620, 450, 25),
+  },
+  "super-duplex-32750": {
+    uns: "S32750", werkstoff: "1.4410", type: "Super duplex stainless", densityGcm3: 7.80,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.030", "1.20", "0.035", "0.020", "0.80"),
+      el("Chromium (Cr)", "24.0 – 26.0"), el("Nickel (Ni)", "6.0 – 8.0"), el("Molybdenum (Mo)", "3.0 – 5.0"),
+      el("Nitrogen (N)", "0.24 – 0.32"), el("Copper (Cu)", "0.50"), FE_BALANCE,
+    ],
+    mechanical: { ...ssMech(795, 550, 15), tensileKsi: 116, yieldKsi: 80 },
+  },
+  "super-duplex-32760": {
+    uns: "S32760", werkstoff: "1.4501", type: "Super duplex stainless", densityGcm3: 7.84,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.030", "1.00", "0.030", "0.010", "1.00"),
+      el("Chromium (Cr)", "24.0 – 26.0"), el("Nickel (Ni)", "6.0 – 8.0"), el("Molybdenum (Mo)", "3.0 – 4.0"),
+      el("Nitrogen (N)", "0.20 – 0.30"), el("Copper (Cu)", "0.50 – 1.00"), el("Tungsten (W)", "0.50 – 1.00"),
+      FE_BALANCE,
+    ],
+    chemistryNote: "The standard also requires Cr + 3.3 Mo + 16 N of at least 40.",
+    mechanical: { ...ssMech(750, 550, 25), tensileKsi: 109, yieldKsi: 80 },
+  },
+  "17-4ph": {
+    uns: "S17400", werkstoff: "1.4542", type: "Precipitation-hardening martensitic stainless", densityGcm3: 7.80,
+    specBasis: "ASTM A564 / A693",
+    chemistry: [
+      ...ssBase("0.07", "1.00", "0.040", "0.030", "1.00"),
+      el("Chromium (Cr)", "15.0 – 17.5"), el("Nickel (Ni)", "3.0 – 5.0"), el("Copper (Cu)", "3.0 – 5.0"),
+      el("Niobium + tantalum", "0.15 – 0.45"), FE_BALANCE,
+    ],
+    mechanical: null,
+  },
+  "15-5ph": {
+    uns: "S15500", werkstoff: "1.4545", type: "Precipitation-hardening martensitic stainless", densityGcm3: 7.80,
+    specBasis: "ASTM A564",
+    chemistry: [
+      ...ssBase("0.07", "1.00", "0.040", "0.030", "1.00"),
+      el("Chromium (Cr)", "14.0 – 15.5"), el("Nickel (Ni)", "3.5 – 5.5"), el("Copper (Cu)", "2.5 – 4.5"),
+      el("Niobium + tantalum", "0.15 – 0.45"), FE_BALANCE,
+    ],
+    mechanical: null,
+  },
+  "xm-19": {
+    uns: "S20910", werkstoff: null, type: "Nitrogen-strengthened austenitic stainless", densityGcm3: 7.88,
+    specBasis: "ASTM A240",
+    chemistry: [
+      ...ssBase("0.060", "4.0 – 6.0", "0.045", "0.030", "1.00"),
+      el("Chromium (Cr)", "20.5 – 23.5"), el("Nickel (Ni)", "11.5 – 13.5"), el("Molybdenum (Mo)", "1.50 – 3.00"),
+      el("Nitrogen (N)", "0.20 – 0.40"), el("Niobium (Nb)", "0.10 – 0.30"), el("Vanadium (V)", "0.10 – 0.30"),
+      FE_BALANCE,
+    ],
+    mechanical: ssMech(690, 380, 35),
+  },
 };
 
 export function materialStandard(slug: string): MaterialStandard | null {
@@ -349,3 +563,12 @@ export function barWeights(densityGcm3: number) {
 
 /** MPa → ksi, rounded, as ASTM tables quote both. */
 export const ksi = (mpaValue: number) => Math.round(mpaValue / 6.894757);
+
+/** The ksi figure to display: the standard's own where held, else converted. */
+export function tensileKsi(m: MechanicalMinimums): number {
+  return m.tensileKsi ?? ksi(m.tensileMpa);
+}
+
+export function yieldKsi(m: MechanicalMinimums): number {
+  return m.yieldKsi ?? ksi(m.yieldMpa);
+}

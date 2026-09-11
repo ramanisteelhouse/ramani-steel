@@ -15,7 +15,7 @@ import {
   getProductsByCategory, productPath,
 } from "@/lib/data";
 import { photoCaption, productPhotos } from "@/lib/images";
-import { barWeights, ksi, materialStandard, plateWeights } from "@/lib/material-standards";
+import { barWeights, materialStandard, plateWeights, tensileKsi, yieldKsi } from "@/lib/material-standards";
 import {
   breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph, productSchema,
 } from "@/lib/seo";
@@ -226,7 +226,7 @@ export default async function ProductPage({ params }: Params) {
             uns: product.uns,
             standards: spec?.standards ?? null,
             image: photos?.images[0]?.src ?? null,
-            extraIdentifiers: std ? [{ name: "Werkstoff Nr.", value: std.werkstoff }] : null,
+            extraIdentifiers: std?.werkstoff ? [{ name: "Werkstoff Nr.", value: std.werkstoff }] : null,
           }),
           // Only emitted where real FAQs are rendered on the page. Never
           // fabricated to win the rich result.
@@ -359,7 +359,9 @@ export default async function ProductPage({ params }: Params) {
                     rows={[
                       { label: "Grade", value: product.grade ?? product.name },
                       { label: "UNS", value: <Designation>{std.uns}</Designation> },
-                      { label: "Werkstoff Nr. (DIN)", value: <Designation>{std.werkstoff}</Designation> },
+                      ...(std.werkstoff
+                        ? [{ label: "Werkstoff Nr. (DIN)", value: <Designation>{std.werkstoff}</Designation> }]
+                        : []),
                       { label: "Alloy type", value: std.type },
                       { label: "Specification", value: std.specBasis },
                       { label: "Density", value: `${std.densityGcm3} g/cm³` },
@@ -387,8 +389,8 @@ export default async function ProductPage({ params }: Params) {
                       caption={`${product.name} minimum mechanical properties, ${std.mechanical.condition.toLowerCase()}`}
                       head={["Property", `Minimum — ${std.mechanical.condition.toLowerCase()}`]}
                       rows={[
-                        ["Tensile strength", `${std.mechanical.tensileMpa} MPa (${ksi(std.mechanical.tensileMpa)} ksi)`],
-                        ["Yield strength (0.2% offset)", `${std.mechanical.yieldMpa} MPa (${ksi(std.mechanical.yieldMpa)} ksi)`],
+                        ["Tensile strength", `${std.mechanical.tensileMpa} MPa (${tensileKsi(std.mechanical)} ksi)`],
+                        ["Yield strength (0.2% offset)", `${std.mechanical.yieldMpa} MPa (${yieldKsi(std.mechanical)} ksi)`],
                         ["Elongation", `${std.mechanical.elongationPct} %`],
                       ]}
                       numeric

@@ -519,6 +519,306 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       { sector: "Petrochemical", detail: "High-temperature process components." },
     ],
   },
+
+  // ---------------------------------------------------------------------------
+  // Stainless and duplex
+  //
+  // No rows for these families in either company stock file, so no size tables.
+  // Selection points follow the company's own researched comparisons: 304 vs 316
+  // (molybdenum and chlorides), duplex vs 316L (PREN and yield strength), 309S vs
+  // 310S (cyclic vs continuous heat), 321H vs 347H (knife-line attack) and 17-4PH
+  // vs 15-5PH (melt practice). Prices from that research are never published.
+  // ---------------------------------------------------------------------------
+
+  "stainless-steel-303": {
+    character:
+      "The free-machining version of 18/8 stainless. A deliberate sulphur addition breaks chips cleanly in high-speed machining, at the cost of some corrosion resistance and weldability compared with 304.",
+    standards: ["ASTM A582"],
+    sizes: [],
+    applications: [
+      { sector: "Precision machining", detail: "Screw-machine parts, fittings, bushings and shafts produced at volume." },
+      { sector: "Fasteners", detail: "Nuts, bolts and threaded components that are machined rather than welded." },
+      { sector: "Pumps & valves", detail: "Machined internals in mildly corrosive service." },
+    ],
+    faqs: [
+      {
+        question: "Can stainless steel 303 be welded?",
+        answer:
+          "It is generally not recommended. The sulphur that makes 303 easy to machine also makes it prone to hot cracking when welded, and it lowers corrosion resistance. For a part that must be welded, 304 or 304L is the usual choice.",
+      },
+    ],
+  },
+
+  "stainless-steel-304": {
+    character:
+      "The most widely used stainless steel — the 18/8 chromium-nickel grade. It combines good corrosion resistance in most everyday environments with excellent formability and weldability, and it is the default choice until chlorides or temperature say otherwise.",
+    standards: ["ASTM A240", "ASTM A276"],
+    sizes: [],
+    applications: [
+      { sector: "Food & beverage", detail: "Process equipment, tanks and surfaces that are cleaned frequently." },
+      { sector: "Architecture", detail: "Interior and inland architectural and structural work." },
+      { sector: "General fabrication", detail: "Enclosures, frames and equipment away from chloride exposure." },
+    ],
+    faqs: [
+      {
+        question: "Should I choose stainless steel 304 or 316?",
+        answer:
+          "Match the grade to the environment. 316 contains 2–3% molybdenum, which makes its passive film far more resistant to pitting and crevice corrosion by chlorides — seawater, coastal air, de-icing salt and many cleaning chemicals. Where chlorides are present, 316 is usually worth its premium. Where they are not, 304 performs well and specifying 316 adds cost without benefit.",
+      },
+    ],
+  },
+
+  "stainless-steel-304l": {
+    character:
+      "The low-carbon version of 304. Holding carbon to 0.030% prevents chromium carbides forming at grain boundaries in the heat-affected zone when the steel is welded, so welded joints keep the corrosion resistance of the parent metal.",
+    standards: ["ASTM A240", "ASTM A276"],
+    sizes: [],
+    applications: [
+      { sector: "Welded process equipment", detail: "Vessels, tanks and piping that are welded and not heat treated afterwards." },
+      { sector: "Food, dairy & brewing", detail: "Welded tanks and process lines." },
+      { sector: "Chemical storage", detail: "Welded equipment in non-chloride chemical service." },
+    ],
+    faqs: [
+      {
+        question: "When is 304L specified instead of 304?",
+        answer:
+          "When the part is welded. Standard 304 can become sensitised in the heat-affected zone — chromium combines with carbon at the grain boundaries, leaving them open to intergranular corrosion. 304L's lower carbon prevents that. Its minimum strength is slightly lower, as the tables show.",
+      },
+    ],
+  },
+
+  "stainless-steel-304h": {
+    character:
+      "304 with carbon deliberately held to 0.04–0.10%. The higher carbon is what gives it better strength and creep resistance at elevated temperature, so the 'H' is a chemistry restriction for high-temperature service, not a heat-treated condition.",
+    standards: ["ASTM A240"],
+    sizes: [],
+    applications: [
+      { sector: "Power generation", detail: "Boiler and heat-exchanger tubing in elevated-temperature service." },
+      { sector: "Petrochemical", detail: "Pressure-retaining piping and vessels running hot." },
+      { sector: "Process heating", detail: "Components that need strength at temperature rather than weld-zone corrosion resistance." },
+    ],
+  },
+
+  "stainless-steel-309s": {
+    character:
+      "A heat-resistant austenitic grade with more chromium and nickel than 304, giving useful oxidation resistance at elevated temperature. The low-carbon 'S' version is the one normally supplied for welded fabrication.",
+    standards: ["ASTM A240"],
+    sizes: [],
+    applications: [
+      { sector: "Heat treatment", detail: "Fixtures and baskets under repeated, moderate heating." },
+      { sector: "Industrial furnaces", detail: "Furnace parts and ducting below the range where 310S is needed." },
+      { sector: "Kilns", detail: "Components in cyclic thermal service." },
+    ],
+    faqs: [
+      {
+        question: "Should I choose 309S or 310S for high-temperature service?",
+        answer:
+          "310S carries more chromium and nickel and is the grade for continuous service at the highest temperatures, up to around 1150 °C in clean oxidising conditions. 309S is the lower-cost choice for moderate, cyclic duty below roughly 980 °C. Atmosphere changes both ratings — sulphur-bearing and low-oxygen atmospheres cut them. And where parts sag rather than scale, the limit is creep strength, not the temperature rating: that is where 253MA is often the better choice.",
+      },
+    ],
+  },
+
+  "stainless-steel-310": {
+    character:
+      "A high-chromium, high-nickel heat-resistant stainless with a higher carbon limit than 310S. The extra carbon raises strength at temperature; where the part is welded, the low-carbon 310S is normally preferred.",
+    standards: [],
+    sizes: [],
+    applications: [
+      { sector: "Industrial furnaces", detail: "Load-bearing high-temperature furnace components." },
+      { sector: "Heat treatment", detail: "Radiant tubes and fixtures in continuous heat." },
+      { sector: "Process heating", detail: "Burner and combustion hardware." },
+    ],
+  },
+
+  "stainless-steel-310s": {
+    character:
+      "The low-carbon version of 310, with 24–26% chromium and 19–22% nickel. It is the austenitic stainless chosen for continuous service at very high temperature, where its high alloy content resists oxidation and scaling.",
+    standards: ["ASTM A240"],
+    sizes: [],
+    applications: [
+      { sector: "Industrial furnaces", detail: "Muffles, retorts and radiant tubes in continuous high-temperature service." },
+      { sector: "Heat treatment", detail: "Furnace hardware in clean oxidising atmospheres." },
+      { sector: "Petrochemical", detail: "High-temperature process components." },
+    ],
+  },
+
+  "stainless-steel-316": {
+    character:
+      "The molybdenum-bearing austenitic stainless. Its 2–3% molybdenum strengthens the passive film against chlorides, which is why 316 is the standard step up from 304 for marine, coastal and chemical environments.",
+    standards: ["ASTM A240", "ASTM A276"],
+    sizes: [],
+    applications: [
+      { sector: "Marine", detail: "Deck hardware, fittings and components exposed to seawater and spray." },
+      { sector: "Chemical & pharmaceutical", detail: "Process equipment handling chlorides and cleaning chemicals." },
+      { sector: "Coastal architecture", detail: "Façades and fittings exposed to salt air." },
+    ],
+  },
+
+  "stainless-steel-316l": {
+    character:
+      "The low-carbon version of 316, and the grade most often specified for welded equipment in chloride and hygienic service. It keeps 316's molybdenum and adds weld-zone corrosion resistance.",
+    standards: ["ASTM A240", "ASTM A276"],
+    sizes: [],
+    applications: [
+      { sector: "Pharmaceutical", detail: "Welded hygienic vessels and piping." },
+      { sector: "Chemical processing", detail: "Welded equipment in chloride-bearing service." },
+      { sector: "Marine", detail: "Welded fabrications exposed to seawater." },
+    ],
+    faqs: [
+      {
+        question: "Should I choose 316 or 316L?",
+        answer:
+          "For welded equipment, 316L. Its low carbon prevents sensitisation in the heat-affected zone, so the welds resist corrosion as well as the plate. Standard 316 is stronger, as the tables show, and is often chosen for parts that are not welded. Material is often dual-certified as 316/316L, meeting both, so check the mill certificate.",
+      },
+    ],
+  },
+
+  "stainless-steel-317l": {
+    character:
+      "A low-carbon austenitic stainless with 3–4% molybdenum, above 316L's 2–3%. The extra molybdenum gives better resistance to pitting and to acid attack where 316L is marginal.",
+    standards: ["ASTM A240"],
+    sizes: [],
+    applications: [
+      { sector: "Pollution control", detail: "Flue gas desulphurisation scrubber components." },
+      { sector: "Pulp & paper", detail: "Bleach plant equipment." },
+      { sector: "Chemical processing", detail: "Equipment in chloride and acid service beyond 316L's limits." },
+    ],
+  },
+
+  "stainless-steel-321h": {
+    character:
+      "An austenitic stainless stabilised with titanium, which ties up carbon so chromium stays in solution through the sensitising range of roughly 425–870 °C. The 'H' holds carbon to 0.04–0.10% for elevated-temperature strength.",
+    standards: ["ASTM A240"],
+    sizes: [],
+    applications: [
+      { sector: "Refining & petrochemical", detail: "Elevated-temperature piping, furnace tubes and vessels." },
+      { sector: "Expansion joints", detail: "Welded bellows and joints in hot service." },
+      { sector: "Process heating", detail: "Welded components cycling through the sensitising range." },
+    ],
+    faqs: [
+      {
+        question: "Are 321H and 347H interchangeable?",
+        answer:
+          "Not for every duty. Both are stabilised against sensitisation, but titanium carbides in 321H are less thermally stable than the niobium carbides in 347H. After a later high-temperature exposure — post-weld heat treatment or long continuous service — 321H can suffer knife-line attack in a narrow band beside the weld. 347H resists this, which is why it is preferred for long continuous high-temperature duty such as superheater tubing. 321H remains the economical choice for general elevated-temperature piping and vessels.",
+      },
+    ],
+  },
+
+  "stainless-steel-347h": {
+    character:
+      "An austenitic stainless stabilised with niobium, with carbon held to 0.04–0.10% for high-temperature strength. Niobium carbides stay stable to higher temperatures than titanium carbides, which makes 347H the grade for long, continuous high-temperature service.",
+    standards: ["ASTM A240"],
+    sizes: [],
+    applications: [
+      { sector: "Power generation", detail: "Superheater and reheater tubing in long continuous service." },
+      { sector: "Refining & petrochemical", detail: "Reactors and piping where knife-line attack must be avoided." },
+      { sector: "Process heating", detail: "Welded equipment exposed to repeated high-temperature cycles." },
+    ],
+  },
+
+  "duplex-2205": {
+    character:
+      "The workhorse duplex stainless: a roughly equal mix of austenite and ferrite. It resists chloride pitting far better than 316L and has well over twice its minimum yield strength, so sections can often be specified thinner.",
+    standards: ["ASTM A240", "ASTM A790", "ASTM A182"],
+    sizes: [],
+    applications: [
+      { sector: "Chemical processing", detail: "Process equipment and piping in moderate chloride service." },
+      { sector: "Oil & gas", detail: "Process piping and vessels where 316L would pit." },
+      { sector: "Pulp & paper", detail: "Digesters and bleach plant equipment." },
+      { sector: "Structural", detail: "Bridges and load-bearing members needing strength with corrosion resistance." },
+    ],
+    faqs: [
+      {
+        question: "Why choose duplex 2205 instead of 316L?",
+        answer:
+          "Chloride resistance and strength. 2205's pitting resistance equivalent number is typically around 35, against roughly 25 for 316L, and its minimum yield strength is 450 MPa against 170 MPa — the tables on each page show both. It also resists chloride stress corrosion cracking far better. Where chlorides are low and loads are modest, 304L or 316L is cheaper and entirely adequate.",
+      },
+      {
+        question: "How is pitting resistance compared between grades?",
+        answer:
+          "With the pitting resistance equivalent number, PREN = %Cr + 3.3 × %Mo + 16 × %N. It ranks resistance to chloride pitting and crevice corrosion: roughly 25 for 316L, around 35 for 2205 and above 40 for super duplex grades.",
+      },
+    ],
+  },
+
+  "super-duplex-32750": {
+    character:
+      "A super duplex stainless with higher chromium, molybdenum and nitrogen than 2205, for a pitting resistance equivalent number above 40. It is the grade for the harshest combinations of chloride, pressure and temperature.",
+    standards: ["ASTM A240", "ASTM A790", "ASTM A182"],
+    sizes: [],
+    applications: [
+      { sector: "Offshore & subsea", detail: "Seawater systems, subsea pipework and risers." },
+      { sector: "Desalination", detail: "High-pressure seawater and brine components." },
+      { sector: "Oil & gas", detail: "Downhole and high-pressure chloride service." },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between super duplex S32750 and S32760?",
+        answer:
+          "Both are super duplex grades with a pitting resistance equivalent number above 40. S32760 adds controlled copper and tungsten, and its standard explicitly requires a minimum PREN of 40. In practice the choice is usually set by the project or code specification rather than by a large performance gap.",
+      },
+    ],
+  },
+
+  "super-duplex-32760": {
+    character:
+      "A super duplex stainless alloyed with copper and tungsten as well as high chromium, molybdenum and nitrogen. Its standard requires a pitting resistance equivalent number of at least 40, for seawater and aggressive chloride service.",
+    standards: ["ASTM A240", "ASTM A790", "ASTM A182"],
+    sizes: [],
+    applications: [
+      { sector: "Offshore", detail: "Firewater and seawater piping systems." },
+      { sector: "Desalination", detail: "Pumps, valves and pipework in seawater and brine." },
+      { sector: "Chemical processing", detail: "Equipment in severe chloride-bearing process streams." },
+    ],
+  },
+
+  "17-4ph": {
+    character:
+      "A precipitation-hardening martensitic stainless steel with copper and niobium. It is supplied soft and aged to a range of strength levels, combining high strength with corrosion resistance better than most hardenable stainless steels.",
+    standards: ["ASTM A564", "ASTM A693"],
+    sizes: [],
+    applications: [
+      { sector: "Pumps & valves", detail: "Shafts, stems and wear parts." },
+      { sector: "Fasteners", detail: "High-strength bolts and fasteners." },
+      { sector: "General engineering", detail: "Moulds and mechanical parts loaded mainly along one direction." },
+    ],
+    faqs: [
+      {
+        question: "Are 17-4PH and 15-5PH interchangeable?",
+        answer:
+          "Not always. Their strength tables look almost identical, but conventionally melted 17-4PH can contain delta-ferrite stringers that reduce toughness across the grain, most noticeably in thicker bar and forgings. 15-5PH is double melted to minimise delta ferrite, so it holds its toughness through larger sections and in multi-directional loading. Choosing a softer ageing condition for 17-4PH does not close that gap, because it comes from melt practice rather than heat treatment.",
+      },
+      {
+        question: "What do conditions such as H900 and H1150 mean?",
+        answer:
+          "They are ageing treatments, named after the ageing temperature in °F. H900 gives the highest strength and the lowest ductility; H1150 gives the lowest strength and the best toughness, with H1025, H1075 and H1100 in between. Strength depends so heavily on the condition that it must be stated on the order.",
+      },
+    ],
+  },
+
+  "15-5ph": {
+    character:
+      "A precipitation-hardening martensitic stainless steel from the same family as 17-4PH, conventionally produced by double melting to minimise delta ferrite. That gives it better toughness across the grain and more consistent properties through larger sections.",
+    standards: ["ASTM A564"],
+    sizes: [],
+    applications: [
+      { sector: "Aerospace", detail: "Fittings and highly stressed structural parts." },
+      { sector: "Precision engineering", detail: "Shafts and components loaded in more than one direction." },
+      { sector: "Valves", detail: "Valve components needing toughness through thick sections." },
+    ],
+  },
+
+  "xm-19": {
+    character:
+      "A nitrogen-strengthened austenitic stainless with manganese, molybdenum, niobium and vanadium. It offers roughly twice the minimum yield strength of 316L together with corrosion resistance better than 316L in many environments.",
+    standards: ["ASTM A240", "ASTM A276"],
+    sizes: [],
+    applications: [
+      { sector: "Marine", detail: "Propeller and pump shafting, and marine hardware." },
+      { sector: "Pumps & valves", detail: "Shafts, stems and fasteners needing strength with corrosion resistance." },
+      { sector: "Chemical processing", detail: "Components in corrosive service under mechanical load." },
+    ],
+  },
 };
 
 /**

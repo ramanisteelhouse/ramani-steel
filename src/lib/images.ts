@@ -147,6 +147,27 @@ const grade = (slug: string, n: number, alt: string): ProductImage => ({
 });
 
 const GRADE_IMAGES: Record<string, ProductImage[]> = {
+  // Both reuse photographs already imported for their family. The super duplex
+  // plate's mill stamp reads "GRADE 2507"; the stainless blocks come from the
+  // company's own "SS 304 Blocks" folder. On every other grade in those families
+  // the same photographs are captioned as representative, not as that grade.
+  "super-duplex-32750": [{
+    src: "/images/products/duplex-super-duplex-1.webp",
+    thumb: "/images/products/duplex-super-duplex-1-sm.webp",
+    alt: "Super duplex plate stamped GRADE 2507, 10 x 2000 x 6000 mm, with Nippon Steel Stainless Corporation mill markings",
+  }],
+  "stainless-steel-304": [
+    {
+      src: "/images/products/stainless-steel-1.webp",
+      thumb: "/images/products/stainless-steel-1-sm.webp",
+      alt: "Two stainless steel 304 blocks with sawn faces, from stock",
+    },
+    {
+      src: "/images/products/stainless-steel-2.webp",
+      thumb: "/images/products/stainless-steel-2-sm.webp",
+      alt: "Stainless steel 304 block with a sawn face, from stock",
+    },
+  ],
   "inconel-718": [grade("inconel-718", 1, "Inconel 718 sheet, 1.8 mm, with mill marking for UNS N07718 visible across the surface")],
   "inconel-600": [grade("inconel-600", 1, "Alloy 600 sheet stamped UNS N06600, 3 mm thick")],
   "inconel-601": [grade("inconel-601", 1, "Inconel 601 sheet with its grade marked by hand for identification in stock")],
