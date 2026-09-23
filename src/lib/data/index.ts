@@ -83,10 +83,53 @@ function assertQueryOk(table: string, error: { message: string } | null): void {
   throw new Error(`[data] Query on "${table}" failed: ${error.message}`);
 }
 
+let warnedAboutUnreachable = false;
+
+/** Whether an error is the database being unreachable rather than the query being wrong. */
+function isConnectionFailure(message: string): boolean {
+  // A paused project, a restore in progress or a gateway fault answers with an
+  // HTML error page instead of PostgREST JSON, so the "error message" is a whole
+  // document. A real database error is never one.
+  if (/^s*(<!doctype|<html)/i.test(message)) return true;
+
+  return /fetch failed|ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|socket hang up|network|timeout/i.test(
+    message,
+  );
+}
+
+/**
+ * Development only: keep the site running when the database cannot be reached.
+ *
+ * A project that has been deleted, paused or blocked by the network is a
+ * configuration problem, not a bug in the query, and crashing every page over it
+ * makes the rest of the site impossible to work on. A real query error — missing
+ * table, wrong column, RLS refusal — still throws, because that is a bug worth
+ * seeing immediately.
+ *
+ * Production never takes this branch. Serving a snapshot frozen at build time as
+ * if it were live data is precisely the failure the rest of this module exists to
+ * prevent, and an unreachable database is a deploy that should fail.
+ */
+function unreachableInDev(error: { message: string } | null): boolean {
+  if (!error || process.env.NODE_ENV === "production") return false;
+  if (!isConnectionFailure(error.message)) return false;
+
+  if (!warnedAboutUnreachable) {
+    warnedAboutUnreachable = true;
+    console.warn(
+      `[data] Supabase is unreachable (${error.message}); serving the build-time ` +
+        "catalogue so the site still runs. Check that the project in " +
+        "NEXT_PUBLIC_SUPABASE_URL still exists and is not paused.",
+    );
+  }
+  return true;
+}
+
 // --- Categories ------------------------------------------------------------
 
 export const getCategories = cache(async (): Promise<Category[]> => {
-  if (useFallback()) return [...CATEGORIES].sort(byOrder);
+  const fallback = () => [...CATEGORIES].sort(byOrder);
+  if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
   const { data, error } = await db
@@ -94,6 +137,7 @@ export const getCategories = cache(async (): Promise<Category[]> => {
     .select("name, slug, summary, sort_order, parent:parent_id(slug)")
     .eq("status", "published");
 
+  if (unreachableInDev(error)) return fallback();
   assertQueryOk("product_categories", error);
 
   return (data ?? [])
@@ -130,7 +174,8 @@ export const getSubcategories = cache(
 // --- Products --------------------------------------------------------------
 
 export const getProducts = cache(async (): Promise<Product[]> => {
-  if (useFallback()) return [...PRODUCTS].sort(byOrder);
+  const fallback = () => [...PRODUCTS].sort(byOrder);
+  if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
   const { data, error } = await db
@@ -140,6 +185,7 @@ export const getProducts = cache(async (): Promise<Product[]> => {
     )
     .eq("status", "published");
 
+  if (unreachableInDev(error)) return fallback();
   assertQueryOk("products", error);
 
   return (data ?? [])
@@ -200,7 +246,8 @@ export const getFeaturedProducts = cache(
 // --- Industries ------------------------------------------------------------
 
 export const getIndustries = cache(async (): Promise<Industry[]> => {
-  if (useFallback()) return [...INDUSTRIES].sort(byOrder);
+  const fallback = () => [...INDUSTRIES].sort(byOrder);
+  if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
   const { data, error } = await db
@@ -208,6 +255,7 @@ export const getIndustries = cache(async (): Promise<Industry[]> => {
     .select("name, slug, summary, sort_order")
     .eq("status", "published");
 
+  if (unreachableInDev(error)) return fallback();
   assertQueryOk("industries", error);
 
   return (data ?? [])
