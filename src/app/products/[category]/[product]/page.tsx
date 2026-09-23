@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { BAR_FINISHES, hasBarForm } from "@/lib/bar-finishes";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand, StickyEnquiryBar } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
@@ -179,6 +180,14 @@ export default async function ProductPage({ params }: Params) {
   });
   const industries = industriesForGrade(product.slug);
 
+  // Forms the grade's own standards cover — see designations.ts. Drives both the
+  // Forms row and whether bar finishes are worth showing at all.
+  const standardForms = formsFromStandards([
+    ...(spec?.standards ?? []),
+    ...(std ? [std.specBasis] : []),
+  ]);
+  const showBarFinishes = hasBarForm([...forms, ...standardForms]);
+
   const related = siblings
     .filter((p) => p.slug !== product.slug)
     .slice(0, 6);
@@ -214,10 +223,7 @@ export default async function ProductPage({ params }: Params) {
       value:
         forms.length > 0
           ? forms.join(" · ")
-          : (formsFromStandards([
-              ...(spec?.standards ?? []),
-              ...(std ? [std.specBasis] : []),
-            ]).join(" · ") || PRODUCT_FORMS.join(" · ")),
+          : (standardForms.join(" · ") || PRODUCT_FORMS.join(" · ")),
     },
     { label: "Processing", value: PROCESSING.join(" · ") },
     { label: "Traceability", value: "Mill test certificate with every order · AS9120:2018 certified" },
@@ -247,6 +253,7 @@ export default async function ProductPage({ params }: Params) {
     { id: "composition", label: "Chemical composition", show: Boolean(std) },
     { id: "mechanical", label: "Mechanical properties", show: Boolean(std?.mechanical) },
     { id: "weight", label: "Weight chart", show: Boolean(std) },
+    { id: "finishes", label: "Bar surface finishes", show: showBarFinishes },
     { id: "applications", label: "Applications", show: Boolean(spec?.applications.length) },
     { id: "industries", label: "Industries served", show: industries.length > 0 },
     { id: "quality", label: "Inspection & certificates", show: true },
@@ -520,6 +527,43 @@ export default async function ProductPage({ params }: Params) {
                   the mill test certificate available for the heat in stock.
                 </CtaBand>
               </>
+            )}
+
+            {/*
+              Bar surface finishes.
+
+              Reference data, not a stock list: which finishes exist in a given
+              grade and diameter depends on the mill, so the section asks rather
+              than claims. See bar-finishes.ts.
+            */}
+            {showBarFinishes && (
+              <PageSection id="finishes" title={`${product.name} bar surface finishes`}>
+                <p className="-mt-2 mb-4 text-sm text-muted">
+                  Round bar is quoted by finish as well as by diameter, and the
+                  finish changes both the surface and how closely the diameter is
+                  held. These are the standard designations — tell us which you
+                  need and we will confirm what is available in this grade and size.
+                </p>
+                <DataTable
+                  caption={`Standard surface finish designations for ${product.name} round bar`}
+                  head={["Code", "Finish", "How it is produced", "What you get"]}
+                  rows={BAR_FINISHES.map((finish) => [
+                    finish.code,
+                    finish.name,
+                    finish.route,
+                    finish.character,
+                  ])}
+                  minWidth="46rem"
+                />
+                <CtaBand
+                  heading="Need a specific finish or diameter tolerance?"
+                  action="Ask about finish"
+                >
+                  Say which finish and tolerance the part needs — ground for a
+                  bearing fit, peeled for machining — and we will confirm what we
+                  can supply.
+                </CtaBand>
+              </PageSection>
             )}
 
             {/* Applications — "where is this grade used" is a real query */}
