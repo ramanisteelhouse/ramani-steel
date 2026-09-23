@@ -11,6 +11,58 @@
  * single source of truth for facts that are not editable content.
  */
 
+/**
+ * Profiles the company controls on third-party platforms.
+ *
+ * Each was checked against identity we already hold before being listed here,
+ * because a wrong profile in `sameAs` tells search engines the company is an
+ * entity it is not:
+ *  - IndiaMART storefront carries the Habib Building, C.P. Tank Road address and
+ *    the GST number on the company's own registration certificate.
+ *  - TradeIndia profile carries the same GST number, the same address and 1974.
+ *  - LinkedIn page carries the same address and founding year.
+ *
+ * These feed `sameAs` in the Organization schema, which is how a search engine
+ * joins the listings, the website and the company into one entity. Consistency is
+ * the whole point: the same name, address and trade role in every one.
+ */
+export const VERIFIED_LISTINGS = [
+  {
+    platform: "IndiaMART",
+    url: "https://www.indiamart.com/ramanisteelhouse/",
+    matched: "GST number and C.P. Tank Road address",
+  },
+  {
+    platform: "TradeIndia",
+    url: "https://www.tradeindia.com/ramani-steel-house-316328/",
+    matched: "GST number, address and year established",
+  },
+  {
+    platform: "LinkedIn",
+    url: "https://in.linkedin.com/company/ramani-steel-house",
+    matched: "Address and year established",
+  },
+] as const;
+
+/**
+ * The trade roles the company may describe itself by.
+ *
+ * Not marketing vocabulary — every term here is inside the scope of an audited
+ * certificate: AS9120:2018 certifies "importer, stockholder, exporter and
+ * distributor", and ISO 9001:2015 adds "supplier" and, narrowly,
+ * "manufacturers of busbars and sheet metal components".
+ *
+ * That last one is the reason this list exists. "Manufacturer" is true of the
+ * busbar and sheet-metal work and false of the mill products we stock, so it is
+ * held separately and must never be applied to a grade page.
+ */
+export const SUPPLY_ROLES = [
+  "Supplier", "Stockist", "Stockholder", "Distributor", "Importer", "Exporter",
+] as const;
+
+/** The only scope in which the company manufactures. ISO 9001:2015 certificate. */
+export const MANUFACTURING_SCOPE = "busbars and sheet metal components";
+
 export const SITE = {
   name: "Ramani Steel House",
   shortName: "RSH",
@@ -54,8 +106,14 @@ export const SITE = {
   panNumber: "AAAFR8488B" as string | null,
   iecCode: "0393066606" as string | null,
 
-  /** [CONTENT REQUIRED] — Organization `sameAs` stays empty until supplied. */
-  socialLinks: [] as string[],
+  /**
+   * Organization `sameAs`: the verified third-party profiles above.
+   *
+   * Only profiles whose identity details match the company's own documents are
+   * listed — see VERIFIED_LISTINGS. Directory pages the company does not control
+   * are deliberately excluded: they are citations, not the entity speaking.
+   */
+  socialLinks: VERIFIED_LISTINGS.map((l) => l.url) as readonly string[],
 } as const;
 
 /**

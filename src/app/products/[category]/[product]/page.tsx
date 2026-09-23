@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CtaBand, StickyEnquiryBar } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import {
@@ -14,14 +15,20 @@ import {
   getCategories, getCategory, getProduct, getProducts,
   getProductsByCategory, productPath,
 } from "@/lib/data";
+import {
+  formsFromStandards, searchNames, withAsmeEquivalents,
+} from "@/lib/designations";
 import { photoCaption, productPhotos } from "@/lib/images";
+import { industriesForGrade } from "@/lib/industries";
 import { barWeights, materialStandard, plateWeights, tensileKsi, yieldKsi } from "@/lib/material-standards";
 import {
   breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph, productSchema,
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { gradeSpec } from "@/lib/specs";
-import { PRODUCT_FORMS, PROCESSING, SITE } from "@/lib/site";
+import {
+  CERTIFICATIONS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES,
+} from "@/lib/site";
 
 type Params = { params: Promise<{ category: string; product: string }> };
 
@@ -159,6 +166,19 @@ export default async function ProductPage({ params }: Params) {
   const h1Forms = headlineForms(product.name, product.slug, forms);
   const description = describe(product.name, product.uns, forms, spec?.standards ?? []);
 
+  // Every true name for this material — the names buyers actually type. See
+  // designations.ts; nothing here is invented to widen the net.
+  const alsoCalled = searchNames({
+    name: product.name,
+    forms,
+    uns: product.uns,
+    werkstoff: std?.werkstoff ?? null,
+    type: std?.type ?? null,
+    alsoKnownAs: spec?.alsoKnownAs ?? null,
+    standards: [...(spec?.standards ?? []), ...(std ? [std.specBasis] : [])],
+  });
+  const industries = industriesForGrade(product.slug);
+
   const related = siblings
     .filter((p) => p.slug !== product.slug)
     .slice(0, 6);
@@ -178,7 +198,10 @@ export default async function ProductPage({ params }: Params) {
           label: "Standards",
           value: (
             <span className="flex flex-wrap gap-1.5">
-              {spec.standards.map((s) => (
+              {/* ASTM plus its ASME code equivalent: pressure-vessel buyers order
+                  against SB-/SA- numbers, and a page carrying only the ASTM
+                  number never reaches them. */}
+              {withAsmeEquivalents(spec.standards).map((s) => (
                 <Designation key={s}>{s}</Designation>
               ))}
             </span>
@@ -188,11 +211,26 @@ export default async function ProductPage({ params }: Params) {
     { label: "Material family", value: categoryName },
     {
       label: "Forms",
-      value: forms.length > 0 ? forms.join(" · ") : PRODUCT_FORMS.join(" · "),
+      value:
+        forms.length > 0
+          ? forms.join(" · ")
+          : (formsFromStandards([
+              ...(spec?.standards ?? []),
+              ...(std ? [std.specBasis] : []),
+            ]).join(" · ") || PRODUCT_FORMS.join(" · ")),
     },
     { label: "Processing", value: PROCESSING.join(" · ") },
     { label: "Traceability", value: "Mill test certificate with every order · AS9120:2018 certified" },
-    { label: "Availability", value: "Confirmed on enquiry" },
+    {
+      label: "Supplied as",
+      // Certified vocabulary, not marketing: every role here sits inside the
+      // scope of the AS9120 and ISO 9001 certificates. "Manufacturer" is
+      // deliberately absent — it is true only of the busbar and sheet-metal
+      // work, never of the mill products stocked on this page.
+      value: `${SUPPLY_ROLES.join(" · ")} — ${SITE.address.city}, ${SITE.address.country}`,
+    },
+    { label: "Availability", value: "Ex-stock and against order — confirmed on enquiry" },
+    { label: "Cut to size", value: PROCESSING.slice(0, 4).join(" · ") + " — no minimum length" },
   ];
 
   /**
@@ -210,6 +248,8 @@ export default async function ProductPage({ params }: Params) {
     { id: "mechanical", label: "Mechanical properties", show: Boolean(std?.mechanical) },
     { id: "weight", label: "Weight chart", show: Boolean(std) },
     { id: "applications", label: "Applications", show: Boolean(spec?.applications.length) },
+    { id: "industries", label: "Industries served", show: industries.length > 0 },
+    { id: "quality", label: "Inspection & certificates", show: true },
     { id: "faqs", label: "FAQs", show: Boolean(spec?.faqs?.length) },
   ].filter((t) => t.show);
 
@@ -320,6 +360,41 @@ export default async function ProductPage({ params }: Params) {
                   ? "The specification tables below give the limits and minimums set by the standard. The chemistry and properties of the actual heat supplied are reported on its mill test certificate."
                   : "Chemical composition, mechanical properties and dimensional tolerances are supplied against the applicable standard with each order. Ask us for the datasheet and test certificate for the exact form and size you need."}
               </p>
+
+              {/*
+                The other names this material is ordered under.
+
+                A buyer types "titanium gr 2 round bar", "CP titanium grade 2
+                rod" or "ASME SB-348" far more often than our catalogue name.
+                Every line is a true designation for this grade, generated from
+                data already verified — see designations.ts.
+              */}
+              {alsoCalled.length > 1 && (
+                <div className="mt-6 rounded-md border border-line bg-surface-subtle p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    Also specified as
+                  </p>
+                  <ul className="mt-2.5 flex flex-wrap gap-2">
+                    {alsoCalled.map((name) => (
+                      <li
+                        key={name}
+                        className="rounded border border-line bg-surface px-2.5 py-1 text-sm text-steel-800"
+                      >
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
+                    The same material under the names and designations buyers order
+                    it by. Quote any one of them and we will supply against it.
+                  </p>
+                </div>
+              )}
+
+              <CtaBand heading={`Need ${product.name} in a specific size?`}>
+                Send the form, dimensions and quantity — we confirm what is in
+                stock, what we can cut, and the price.
+              </CtaBand>
             </PageSection>
 
             {/* Size ranges — from the company's own product file, see specs.ts */}
@@ -437,6 +512,13 @@ export default async function ProductPage({ params }: Params) {
                     />
                   </div>
                 </PageSection>
+                <CtaBand
+                  heading="Ordering against a specification?"
+                  action="Ask for the certificate"
+                >
+                  Tell us the standard and condition you need and we will confirm
+                  the mill test certificate available for the heat in stock.
+                </CtaBand>
               </>
             )}
 
@@ -458,6 +540,72 @@ export default async function ProductPage({ params }: Params) {
                 </dl>
               </PageSection>
             )}
+
+            {/*
+              Industries served, with the reason written once on the industry
+              page and reused here. Links both ways so a buyer who arrived on a
+              grade can reach the industry page, and the other way round.
+            */}
+            {industries.length > 0 && (
+              <PageSection id="industries" title={`Industries that specify ${product.name}`}>
+                <ul className="grid gap-3">
+                  {industries.map((industry) => (
+                    <li
+                      key={industry.slug}
+                      className="rounded-md border border-line bg-surface p-4"
+                    >
+                      <Link
+                        href={`/industries/${industry.slug}`}
+                        className="font-semibold text-brand-700 hover:underline"
+                      >
+                        {industry.titleSubject}
+                      </Link>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                        {industry.why}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </PageSection>
+            )}
+
+            {/*
+              Inspection and certification.
+
+              Only what the certificates on file actually say, with the PDFs
+              linked so a QA department can read the original rather than trust
+              this page. Nothing is claimed about testing we have not confirmed
+              we arrange — the section asks instead.
+            */}
+            <PageSection id="quality" title={`${product.name} inspection & test certificates`}>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {CERTIFICATIONS.filter((c) => c.certificateNumber).map((cert) => (
+                  <li key={cert.name} className="rounded-md border border-line bg-surface p-4">
+                    <p className="font-semibold text-steel-900">{cert.name}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{cert.relevance}</p>
+                    <a
+                      href={cert.documentPath}
+                      className="mt-2 inline-block text-sm font-semibold text-brand-700 hover:underline"
+                    >
+                      Download certificate (PDF)
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Material is supplied with its mill test certificate, reporting the
+                chemistry and mechanical properties of the heat you receive —
+                which is what the limits in the tables above are checked against.
+                If your order needs third-party inspection, additional testing or a
+                specific certificate type, say so with the enquiry and we will
+                confirm what we can arrange before you order.
+              </p>
+              <p className="mt-3 text-sm">
+                <Link href="/quality" className="font-semibold text-brand-700 hover:underline">
+                  See all certifications and the quality process →
+                </Link>
+              </p>
+            </PageSection>
 
             {/* FAQs — real buyer questions, and the source of the FAQPage schema */}
             {spec?.faqs && spec.faqs.length > 0 && (
@@ -555,6 +703,8 @@ export default async function ProductPage({ params }: Params) {
           </p>
         </Section>
       )}
+
+      <StickyEnquiryBar label={product.name} />
     </>
   );
 }

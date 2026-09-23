@@ -211,6 +211,25 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
   },
 };
 
+/**
+ * The industries whose profile names this grade, with the reason already written
+ * for that industry page.
+ *
+ * Reverse lookup rather than a second list on the grade: the reason a refinery
+ * buys 321H is written once, on the industry page, and the grade page shows the
+ * same sentence. Two lists would drift.
+ */
+export function industriesForGrade(
+  gradeSlug: string,
+): { slug: string; titleSubject: string; why: string }[] {
+  const out: { slug: string; titleSubject: string; why: string }[] = [];
+  for (const [slug, profile] of Object.entries(INDUSTRY_PROFILES)) {
+    const match = profile.keyGrades.find((g) => g.slug === gradeSlug);
+    if (match) out.push({ slug, titleSubject: profile.titleSubject, why: match.why });
+  }
+  return out;
+}
+
 export function industryProfile(slug: string): IndustryProfile | null {
   return INDUSTRY_PROFILES[slug] ?? null;
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE, TRADEMARK_DISCLAIMER, yearsInBusiness } from "@/lib/site";
+import { VERIFIED_LISTINGS, SITE, TRADEMARK_DISCLAIMER, yearsInBusiness } from "@/lib/site";
 import { getTopCategories, getIndustries } from "@/lib/data";
 
 /**
@@ -114,6 +114,33 @@ export async function SiteFooter() {
             </dl>
           )}
 
+
+          {/*
+            The same company, on the platforms buyers already check.
+
+            These are the profiles fed to Organization sameAs, so the listing,
+            the certificate and this site describe one entity rather than three
+            similarly-named ones. Identity on each was matched against the
+            company's own documents before it was listed — see site.ts.
+          */}
+          <div className="mt-6">
+            <p className="text-xs uppercase tracking-wider text-steel-400">
+              Also listed on
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              {VERIFIED_LISTINGS.map((listing) => (
+                <li key={listing.platform}>
+                  <a
+                    href={listing.url}
+                    rel="noopener"
+                    className="text-xs text-steel-300 underline-offset-2 hover:text-white hover:underline"
+                  >
+                    {listing.platform}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="mt-6 flex flex-col gap-3 text-xs text-steel-400 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {year} {SITE.name}. {yearsInBusiness()} years in metals.

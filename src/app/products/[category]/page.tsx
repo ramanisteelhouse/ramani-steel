@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { CtaBand } from "@/components/cta-band";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import {
   ButtonLink, Card, Designation, Section, SectionHeading,
@@ -201,6 +202,12 @@ export default async function CategoryPage({ params }: Params) {
               </tbody>
             </table>
           </div>
+
+          <CtaBand heading={`Not sure which ${category.name.toLowerCase()} grade fits?`}>
+            Send the service conditions — medium, temperature, pressure and the
+            standard you work to — and we will tell you which grades qualify and
+            what we hold.
+          </CtaBand>
         </Section>
       )}
 
@@ -322,6 +329,15 @@ export default async function CategoryPage({ params }: Params) {
             ))}
           </ul>
         )}
+
+        <CtaBand
+          heading="Tell us the grade, size and quantity"
+          action="Get a quote"
+          href="#enquire"
+        >
+          Ex-stock and against order, cut to size, despatched from Mumbai across
+          India and exported worldwide.
+        </CtaBand>
       </Section>
 
       <Section tone="dark">
