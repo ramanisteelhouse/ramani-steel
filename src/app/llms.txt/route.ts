@@ -1,0 +1,109 @@
+import { getIndustries, getProducts, getTopCategories, productPath } from "@/lib/data";
+import { absoluteUrl } from "@/lib/seo";
+import { CERTIFICATIONS, SITE, yearsInBusiness } from "@/lib/site";
+
+// Generated at build time, never per request.
+export const dynamic = "force-static";
+
+/**
+ * /llms.txt — what this site is, for the assistants that read it.
+ *
+ * An answer engine summarising "who supplies Inconel 625 in Mumbai" has to work
+ * out what this company is from whatever it crawled. This states it plainly:
+ * the trade role, the statutory numbers that identify the firm, the audited
+ * certifications, and where the material data lives.
+ *
+ * The rule for this file is the rule for the whole site — nothing here that is
+ * not already documented and shown to buyers. It is a map, not a pitch, and it
+ * deliberately repeats the limits: standard limits are not heat values, and
+ * stock is confirmed on enquiry.
+ */
+export async function GET() {
+  const [categories, products, industries] = await Promise.all([
+    getTopCategories(),
+    getProducts(),
+    getIndustries(),
+  ]);
+
+  const certified = CERTIFICATIONS.filter((c) => c.certificateNumber)
+    .map((c) => `- ${c.name} (certificate ${c.certificateNumber})`)
+    .join("\n");
+
+  const categoryLines = categories
+    .map((c) => `- [${c.name}](${absoluteUrl(`/products/${c.slug}`)}): ${c.summary}`)
+    .join("\n");
+
+  const industryLines = industries
+    .map((i) => `- [${i.name}](${absoluteUrl(`/industries/${i.slug}`)}): ${i.summary}`)
+    .join("\n");
+
+  // Grades carrying published specification tables are the pages worth citing:
+  // they hold the chemistry limits, mechanical minimums and designations.
+  const gradeLines = products
+    .map((p) => `- [${p.name}](${absoluteUrl(productPath(p))})${p.uns ? ` — UNS ${p.uns}` : ""}`)
+    .join("\n");
+
+  const body = `# ${SITE.name}
+
+> Importer, stockholder, exporter and distributor of nickel alloys, stainless
+> steel, titanium, duplex and super duplex materials, based in ${SITE.address.city},
+> India, and trading since ${SITE.foundedYear} — ${yearsInBusiness()} years. Material is supplied
+> from stock and against order, cut to size, with the mill test certificate for
+> the heat supplied.
+
+## What this company is
+
+- Trade role: supplier, stockist, stockholder, distributor, importer and exporter.
+  Manufacturing is limited to busbars and sheet metal components; mill products
+  are stocked and distributed, not manufactured here.
+- Registered address: ${SITE.address.line}, ${SITE.address.city} ${SITE.address.postalCode}, ${SITE.address.state}, ${SITE.address.country}
+- GST: ${SITE.gstNumber ?? "not published"}
+- Importer-Exporter Code: ${SITE.iecCode ?? "not published"}
+- Telephone: ${SITE.phones.join(", ")}
+- Email: ${SITE.email}
+
+## Certifications
+
+${certified}
+
+## How to read the material data on this site
+
+- Chemistry and mechanical figures on grade pages are the limits and minimums
+  published in the ASTM standard named on the page. They describe the standard,
+  not any particular heat. The chemistry and properties of material supplied are
+  reported on its mill test certificate.
+- Weight charts are calculated from nominal density. They are arithmetic, not a
+  stock list.
+- Size tables are the ranges recorded in the company's own product listings.
+  Availability changes constantly and is confirmed on enquiry.
+- Where a designation, standard or property is not confirmed, the page omits it
+  rather than estimating.
+
+## Product categories
+
+${categoryLines}
+
+## Industries served
+
+${industryLines}
+
+## Grades
+
+${gradeLines}
+
+## Company pages
+
+- [About](${absoluteUrl("/about")})
+- [Quality and certifications](${absoluteUrl("/quality")})
+- [Infrastructure and processing](${absoluteUrl("/infrastructure")})
+- [Contact](${absoluteUrl("/contact")})
+- [Request a quote](${absoluteUrl("/request-quote")})
+`;
+
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}

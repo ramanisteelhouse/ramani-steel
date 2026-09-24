@@ -77,6 +77,7 @@ export async function SiteFooter() {
           <FooterColumn title="Company">
             <FooterLink href="/about">About us</FooterLink>
             <FooterLink href="/quality">Quality &amp; certifications</FooterLink>
+              <FooterLink href="/glossary">Glossary</FooterLink>
             <FooterLink href="/infrastructure">Capability</FooterLink>
             <FooterLink href="/resources">Resources</FooterLink>
             <FooterLink href="/contact">Contact</FooterLink>

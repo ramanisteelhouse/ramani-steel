@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { gradeAnswer } from "@/lib/answers";
 import { BAR_FINISHES, hasBarForm } from "@/lib/bar-finishes";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand, StickyEnquiryBar } from "@/components/cta-band";
@@ -25,6 +26,7 @@ import { industriesForGrade } from "@/lib/industries";
 import { barWeights, materialStandard, plateWeights, tensileKsi, yieldKsi } from "@/lib/material-standards";
 import {
   breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph, productSchema,
+  speakableSchema,
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { gradeSpec } from "@/lib/specs";
@@ -189,6 +191,16 @@ export default async function ProductPage({ params }: Params) {
   ]);
   const showBarFinishes = hasBarForm([...forms, ...standardForms]);
 
+  // The passage an answer engine can quote whole. See answers.ts.
+  const answer = gradeAnswer({
+    name: product.name,
+    uns: product.uns,
+    standard: std,
+    standards: spec?.standards ?? [],
+    forms: forms.length > 0 ? forms : standardForms,
+    character: spec?.character,
+  });
+
   const related = siblings
     .filter((p) => p.slug !== product.slug)
     .slice(0, 6);
@@ -279,6 +291,10 @@ export default async function ProductPage({ params }: Params) {
           // Only emitted where real FAQs are rendered on the page. Never
           // fabricated to win the rich result.
           ...(spec?.faqs?.length ? [faqSchema(spec.faqs)] : []),
+          // Points a voice assistant at the passage worth reading aloud, and
+          // states the page's own summary for engines that read the graph
+          // rather than the prose.
+          speakableSchema(productPath(product), answer, ["#quick-answer"]),
         )}
       />
       <Breadcrumbs trail={trail} />
@@ -304,6 +320,21 @@ export default async function ProductPage({ params }: Params) {
                 </Notice>
               </div>
             )}
+
+            {/*
+              Answer first.
+
+              A short, self-contained passage stating what this grade is and what
+              it is made to, before any prose. It is what gets lifted into a
+              featured snippet or an assistant's answer, and it is marked up as
+              speakable for voice results.
+            */}
+            <div
+              id="quick-answer"
+              className="mt-6 rounded-lg border-l-4 border-brand-600 bg-surface-subtle px-5 py-4"
+            >
+              <p className="text-base leading-relaxed text-steel-900">{answer}</p>
+            </div>
 
             {spec && (
               <p className="mt-6 text-lg leading-relaxed text-steel-800">

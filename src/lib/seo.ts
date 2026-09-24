@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { STATIC_EXPORT } from "@/lib/build-mode";
-import { SITE } from "@/lib/site";
+import { CERTIFICATIONS, SITE } from "@/lib/site";
 
 /**
  * Metadata and structured data builders.
@@ -136,8 +136,73 @@ export function organizationSchema(): JsonLd {
       availableLanguage: ["en"],
     },
     ...(SITE.socialLinks.length > 0 && { sameAs: SITE.socialLinks }),
+
+    /*
+      Entity signals for answer engines.
+
+      An assistant asked "who supplies Inconel 625 in Mumbai" has to decide which
+      real-world company a page belongs to. A name and an address are weak
+      identifiers — dozens of Mumbai metal traders share both patterns. A
+      government tax number is unique, the certificate numbers are verifiable
+      against the issuing bodies, and knowsAbout states the subject matter
+      explicitly rather than leaving it to be inferred from page text.
+
+      Every value traces to a document: GST and IEC to their certificates, the
+      certifications to the PDFs served from /documents.
+    */
+    legalName: SITE.name,
+    ...(SITE.gstNumber ? { taxID: SITE.gstNumber } : {}),
+    ...(SITE.iecCode
+      ? {
+          identifier: {
+            "@type": "PropertyValue",
+            propertyID: "Importer-Exporter Code (DGFT, India)",
+            value: SITE.iecCode,
+          },
+        }
+      : {}),
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Worldwide (export)" },
+    ],
+    knowsAbout: KNOWS_ABOUT,
+    hasCertification: CERTIFICATIONS.filter((c) => c.certificateNumber).map((c) => ({
+      "@type": "Certification",
+      name: c.name,
+      certificationIdentification: c.certificateNumber,
+      ...(c.issuedBy ? { issuedBy: { "@type": "Organization", name: c.issuedBy } } : {}),
+      ...(c.issuedOn ? { datePublished: c.issuedOn } : {}),
+      ...(c.expiresOn ? { expires: c.expiresOn } : {}),
+      about: c.scope,
+      url: absoluteUrl(c.documentPath),
+    })),
   };
 }
+
+/**
+ * What this company is authoritative about.
+ *
+ * Materials and specifications it actually stocks and publishes data for, not a
+ * keyword list. Each entry appears as a real page or a real table on the site.
+ */
+const KNOWS_ABOUT = [
+  "Nickel alloys",
+  "Inconel",
+  "Incoloy",
+  "Monel",
+  "Hastelloy",
+  "Commercially pure nickel",
+  "Nickel busbars and battery strip",
+  "Titanium and titanium alloys",
+  "Stainless steel",
+  "Duplex and super duplex stainless steel",
+  "Precipitation-hardening stainless steel",
+  "Metal powder for additive manufacturing",
+  "ASTM and ASME material specifications",
+  "UNS and Werkstoff grade designations",
+  "Mill test certificates and material traceability",
+  "Corrosion-resistant alloy selection",
+];
 
 export function websiteSchema(): JsonLd {
   return {
@@ -247,4 +312,61 @@ export function articleSchema(input: {
 /** Wraps nodes into a single @graph so each page emits exactly one script tag. */
 export function jsonLdGraph(...nodes: JsonLd[]): string {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes });
+}
+
+/**
+ * The page itself, with the passage worth reading aloud.
+ *
+ * `speakable` tells a voice assistant which part of the page answers the
+ * question, rather than leaving it to read the navigation. `abstract` states the
+ * same answer in the graph, for engines that read structured data instead of
+ * parsing prose.
+ */
+export function speakableSchema(
+  path: string,
+  abstract: string,
+  cssSelector: string[],
+): JsonLd {
+  return {
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    abstract,
+    isPartOf: { "@id": `${SITE.url}#website` },
+    publisher: { "@id": ORGANIZATION_ID },
+    speakable: { "@type": "SpeakableSpecification", cssSelector },
+  };
+}
+
+/**
+ * A set of defined terms — the glossary.
+ *
+ * DefinedTerm states a definition as data rather than leaving an engine to guess
+ * which sentence on the page is the definition. Each term carries its own URL, so
+ * an answer engine can cite the exact entry rather than the whole page.
+ */
+export function definedTermSetSchema(input: {
+  name: string;
+  description: string;
+  path: string;
+  terms: { term: string; definition: string; id: string; alsoKnownAs?: string[] }[];
+}): JsonLd {
+  const setId = `${absoluteUrl(input.path)}#glossary`;
+  return {
+    "@type": "DefinedTermSet",
+    "@id": setId,
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    publisher: { "@id": ORGANIZATION_ID },
+    hasDefinedTerm: input.terms.map((t) => ({
+      "@type": "DefinedTerm",
+      "@id": `${absoluteUrl(input.path)}#${t.id}`,
+      name: t.term,
+      description: t.definition,
+      url: `${absoluteUrl(input.path)}#${t.id}`,
+      ...(t.alsoKnownAs?.length ? { alternateName: t.alsoKnownAs } : {}),
+      inDefinedTermSet: { "@id": setId },
+    })),
+  };
 }
