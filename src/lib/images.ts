@@ -14,6 +14,8 @@
  * "<category name> product image".
  */
 
+import { assetPath } from "@/lib/build-mode";
+
 export type ProductImage = {
   /** 1200px wide. */
   src: string;
@@ -94,17 +96,31 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
  * stronger trust signal than restating the claim in prose.
  */
 export const NSSC_IMAGE: ProductImage = {
-  src: "/images/products/nssc-plate.webp",
-  thumb: "/images/products/nssc-plate-sm.webp",
+  src: assetPath("/images/products/nssc-plate.webp"),
+  thumb: assetPath("/images/products/nssc-plate-sm.webp"),
   alt: "Super duplex plate stamped with Nippon Steel Stainless Corporation mill markings",
 };
 
+
+/**
+ * Apply the deployment base path to an image.
+ *
+ * The tables in this file hold paths as they sit in public/. A deployment under
+ * a sub-path (the GitHub Pages preview) needs that prefix added, and next/image
+ * will not add it once optimisation is off. Applied at the accessor boundary so
+ * every caller gets it without thinking about it.
+ */
+function based(image: ProductImage): ProductImage {
+  return { ...image, src: assetPath(image.src), thumb: assetPath(image.thumb) };
+}
+
 export function categoryImages(slug: string): ProductImage[] {
-  return CATEGORY_IMAGES[slug] ?? [];
+  return (CATEGORY_IMAGES[slug] ?? []).map(based);
 }
 
 export function categoryImage(slug: string): ProductImage | null {
-  return CATEGORY_IMAGES[slug]?.[0] ?? null;
+  const image = CATEGORY_IMAGES[slug]?.[0];
+  return image ? based(image) : null;
 }
 
 /**
@@ -120,7 +136,7 @@ export function productImage(
 ): ProductImage | null {
   const set = CATEGORY_IMAGES[categorySlug];
   if (!set || set.length === 0) return null;
-  return set[index % set.length];
+  return based(set[index % set.length]);
 }
 
 // ---------------------------------------------------------------------------
@@ -141,8 +157,8 @@ export function productImage(
 export type PhotoScope = "grade" | "family" | "stock" | "illustrative";
 
 const grade = (slug: string, n: number, alt: string): ProductImage => ({
-  src: `/images/grades/${slug}-${n}.webp`,
-  thumb: `/images/grades/${slug}-${n}-sm.webp`,
+  src: assetPath(`/images/grades/${slug}-${n}.webp`),
+  thumb: assetPath(`/images/grades/${slug}-${n}-sm.webp`),
   alt,
 });
 
@@ -196,8 +212,8 @@ const FAMILY_FALLBACK: Record<string, string> = {
 };
 
 export const STOCK_IMAGE: ProductImage = {
-  src: "/images/stock/warehouse.webp",
-  thumb: "/images/stock/warehouse-sm.webp",
+  src: assetPath("/images/stock/warehouse.webp"),
+  thumb: assetPath("/images/stock/warehouse-sm.webp"),
   alt: "Racks of bar, sheet and coil stock in the Ramani Steel House warehouse",
 };
 
@@ -214,7 +230,7 @@ const isPowder = (slug: string) => slug.startsWith("powder-");
 export function productPhotos(slug: string, categorySlug: string): PhotoSet | null {
   const own = GRADE_IMAGES[slug];
   if (own?.length) {
-    return { images: own, scope: isPowder(slug) ? "illustrative" : "grade" };
+    return { images: own.map(based), scope: isPowder(slug) ? "illustrative" : "grade" };
   }
   if (categorySlug === "metal-powder") return null;
 
@@ -222,7 +238,7 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
     ? categorySlug
     : FAMILY_FALLBACK[categorySlug];
   const family = familyKey ? CATEGORY_IMAGES[familyKey] : undefined;
-  if (family?.length) return { images: family.slice(0, 2), scope: "family" };
+  if (family?.length) return { images: family.slice(0, 2).map(based), scope: "family" };
 
   return { images: [STOCK_IMAGE], scope: "stock" };
 }
@@ -233,13 +249,13 @@ export function categoryPhotos(slug: string): PhotoSet {
     const powders = Object.entries(GRADE_IMAGES)
       .filter(([key]) => isPowder(key))
       .map(([, imgs]) => imgs[0]);
-    return { images: powders.slice(0, 3), scope: "illustrative" };
+    return { images: powders.slice(0, 3).map(based), scope: "illustrative" };
   }
   const own = CATEGORY_IMAGES[slug];
-  if (own?.length) return { images: own, scope: "family" };
+  if (own?.length) return { images: own.map(based), scope: "family" };
   const fallback = FAMILY_FALLBACK[slug];
   if (fallback && CATEGORY_IMAGES[fallback]?.length) {
-    return { images: CATEGORY_IMAGES[fallback], scope: "family" };
+    return { images: CATEGORY_IMAGES[fallback].map(based), scope: "family" };
   }
   return { images: [STOCK_IMAGE], scope: "stock" };
 }

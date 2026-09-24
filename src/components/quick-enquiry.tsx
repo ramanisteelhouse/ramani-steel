@@ -5,6 +5,8 @@ import { useFormStatus } from "react-dom";
 import { submitInquiry } from "@/lib/actions";
 import type { InquiryResult } from "@/lib/validation";
 import { cx } from "@/components/ui";
+import { ContactPanel } from "@/components/contact-panel";
+import { STATIC_EXPORT } from "@/lib/build-mode";
 
 /**
  * Two-field enquiry CTA.
@@ -21,7 +23,27 @@ import { cx } from "@/components/ui";
  * The full form still exists at /request-quote for buyers who want to specify
  * grade, size and tolerance up front.
  */
-export function QuickEnquiry({
+/**
+ * The enquiry CTA, or a contact panel where no server exists to receive it.
+ *
+ * The branch lives in a wrapper rather than inside the form so the form's hooks
+ * are never called conditionally. See build-mode.ts for why the static export
+ * cannot post to a server action.
+ */
+export function QuickEnquiry(props: Parameters<typeof QuickEnquiryForm>[0]) {
+  if (STATIC_EXPORT) {
+    return (
+      <ContactPanel
+        productName={props.productName}
+        tone={props.tone}
+        className={props.className}
+      />
+    );
+  }
+  return <QuickEnquiryForm {...props} />;
+}
+
+function QuickEnquiryForm({
   productName,
   productSlug,
   tone = "light",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -136,9 +137,9 @@ export default function ContactPage() {
             <h2 className="text-xl font-bold text-steel-900">Send a message</h2>
             <p className="mt-2 text-sm text-muted">
               For pricing, use{" "}
-              <a href="/request-quote" className="font-semibold text-brand-700 hover:underline">
+              <Link href="/request-quote" className="font-semibold text-brand-700 hover:underline">
                 request a quote
-              </a>{" "}
+              </Link>{" "}
               instead — it asks for the details we need to quote quickly.
             </p>
             <div className="mt-6">

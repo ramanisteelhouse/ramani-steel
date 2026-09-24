@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/legal";
 import { buildMetadata } from "@/lib/seo";
@@ -50,9 +51,9 @@ export default function CookiePolicyPage() {
         <p>
           When you submit an enquiry, your browser sends the details you entered
           along with the page you submitted from. This is described in our{" "}
-          <a href="/privacy" className="font-semibold text-brand-700 hover:underline">
+          <Link href="/privacy" className="font-semibold text-brand-700 hover:underline">
             privacy policy
-          </a>
+          </Link>
           .
         </p>
       </LegalSection>

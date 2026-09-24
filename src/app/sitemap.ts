@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { getCategories, getIndustries, getProducts, productPath } from "@/lib/data";
 import { absoluteUrl } from "@/lib/seo";
 
+// Static export needs this stated explicitly: the route is generated at build
+// time, never per request.
+export const dynamic = "force-static";
+
 /**
  * Sitemap.
  *

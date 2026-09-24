@@ -27,6 +27,43 @@ const CSP = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+/**
+ * The static export, for the GitHub Pages preview.
+ *
+ * Pages serves files, not a Node server, so this build drops the enquiry server
+ * action, the legacy redirects, the security headers and image optimisation —
+ * none of which a static host can run. It is a preview of design and content
+ * only; the real site needs a host that runs a server, or the enquiry forms stop
+ * capturing leads. See src/lib/build-mode.ts.
+ */
+const staticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+
+/**
+ * Pages serves a project site under /<repo>, so assets need that prefix.
+ *
+ * Normalised to a single leading slash: Git Bash rewrites a leading "/" in an
+ * environment variable into a Windows path, so the variable is passed without one.
+ */
+const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const basePath = rawBasePath
+  ? `/${rawBasePath.replace(/^\/+/, "").replace(/\/+$/, "")}`
+  : "";
+
+const staticExportConfig: NextConfig = {
+  output: "export",
+  // Pages resolves /products/titanium/ to index.html; without this the nested
+  // routes 404.
+  trailingSlash: true,
+  ...(basePath ? { basePath, assetPrefix: basePath } : {}),
+  images: { unoptimized: true },
+  turbopack: {
+    // Keeps the "use server" module out of the graph entirely — a static export
+    // cannot compile a server action, so excluding it is what makes this build
+    // possible at all.
+    resolveAlias: { "@/lib/actions": "./src/lib/actions.static.ts" },
+  },
+};
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
 
@@ -38,11 +75,14 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // Neither redirects nor headers exist in a static export; Next ignores them
+  // there, and the preview loses both.
   async redirects() {
-    return LEGACY_REDIRECTS;
+    return staticExport ? [] : LEGACY_REDIRECTS;
   },
 
   async headers() {
+    if (staticExport) return [];
     return [
       {
         source: "/:path*",
@@ -59,4 +99,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+function staticConfig(): NextConfig {
+  // Drop the server-only keys rather than leaving them to be ignored, which is
+  // what Next warns about during an export build.
+  const { redirects: _redirects, headers: _headers, ...rest } = nextConfig;
+  return { ...rest, ...staticExportConfig };
+}
+
+export default staticExport ? staticConfig() : nextConfig;

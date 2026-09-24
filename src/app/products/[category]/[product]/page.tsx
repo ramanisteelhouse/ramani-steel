@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { assetPath } from "@/lib/build-mode";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -628,7 +629,7 @@ export default async function ProductPage({ params }: Params) {
                     <p className="font-semibold text-steel-900">{cert.name}</p>
                     <p className="mt-1 text-sm leading-relaxed text-muted">{cert.relevance}</p>
                     <a
-                      href={cert.documentPath}
+                      href={assetPath(cert.documentPath)}
                       className="mt-2 inline-block text-sm font-semibold text-brand-700 hover:underline"
                     >
                       Download certificate (PDF)

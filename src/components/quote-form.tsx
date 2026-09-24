@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useId, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { submitInquiry } from "@/lib/actions";
 import type { InquiryResult } from "@/lib/validation";
 import { Button, Notice, cx } from "@/components/ui";
+import { ContactPanel } from "@/components/contact-panel";
+import { STATIC_EXPORT } from "@/lib/build-mode";
 
 /** Campaign parameters captured from the landing URL and attached to the lead. */
 const UTM_KEYS = [
@@ -25,7 +28,13 @@ const UTM_KEYS = [
  * UTM parameters are read from the URL and passed through as hidden fields so the
  * sales team can see which campaign produced a lead.
  */
-export function QuoteForm({
+/** The quote form, or a contact panel in the static export. See build-mode.ts. */
+export function QuoteForm(props: Parameters<typeof QuoteFormFields>[0]) {
+  if (STATIC_EXPORT) return <ContactPanel productName={props.productName} />;
+  return <QuoteFormFields {...props} />;
+}
+
+function QuoteFormFields({
   productName,
   productSlug,
   kind = "quote",
@@ -169,7 +178,7 @@ export function QuoteForm({
 
       <p className="text-xs leading-relaxed text-muted">
         We use your details only to respond to this enquiry. See our{" "}
-        <a href="/privacy" className="underline hover:text-brand-700">privacy policy</a>.
+        <Link href="/privacy" className="underline hover:text-brand-700">privacy policy</Link>.
       </p>
     </form>
   );

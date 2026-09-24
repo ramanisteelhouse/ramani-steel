@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { STATIC_EXPORT } from "@/lib/build-mode";
 import { SITE } from "@/lib/site";
 
 /**
@@ -71,9 +72,13 @@ export function buildMetadata({
     title: fullTitle,
     description: desc,
     alternates: { canonical: url },
-    robots: noindex
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
+    // The static preview is a public copy of every page. Whatever the page asks
+    // for, it must never be indexable, or it competes with the real domain.
+    robots: STATIC_EXPORT
+      ? { index: false, follow: false }
+      : noindex
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
     openGraph: {
       title: fullTitle,
       description: desc,

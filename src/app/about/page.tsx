@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { assetPath } from "@/lib/build-mode";
 
 import Image from "next/image";
 
@@ -83,7 +84,7 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <figure className="overflow-hidden rounded-lg border border-line bg-surface">
             <Image
-              src="/images/about/nssc-visit-2.webp"
+              src={assetPath("/images/about/nssc-visit-2.webp")}
               alt="Nippon Steel Stainless Corporation delegation presenting a commemorative plate to the Ramani Steel House partners marking 50 years"
               width={1200}
               height={900}
@@ -98,7 +99,7 @@ export default function AboutPage() {
 
           <figure className="overflow-hidden rounded-lg border border-line bg-surface">
             <Image
-              src="/images/about/nssc-visit-1.webp"
+              src={assetPath("/images/about/nssc-visit-1.webp")}
               alt="Representatives of Nippon Steel Stainless Corporation with the Ramani Steel House team at the Mumbai office"
               width={1200}
               height={900}

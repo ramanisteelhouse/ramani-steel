@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { assetPath } from "@/lib/build-mode";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -129,7 +130,7 @@ function CertificateCard({ cert }: { cert: Certification }) {
 
       <div className="mt-auto pt-6">
         <a
-          href={cert.documentPath}
+          href={assetPath(cert.documentPath)}
           target="_blank"
           rel="noopener"
           data-analytics="certificate_download"

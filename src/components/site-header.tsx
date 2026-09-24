@@ -1,5 +1,6 @@
 "use client";
 
+import { assetPath } from "@/lib/build-mode";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -49,7 +50,7 @@ export function SiteHeader({
           <Link href="/" aria-label="Ramani Steel House, home" className="shrink-0">
             {/* priority: the logo is above the fold on every page. */}
             <Image
-              src="/images/brand/logo-horizontal.png"
+              src={assetPath("/images/brand/logo-horizontal.png")}
               alt="Ramani Steel House"
               width={640}
               height={118}
