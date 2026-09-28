@@ -21,6 +21,16 @@
  *  - assets/powder/ti64_1.png — its label reads "ASTM B348 / AMS 4928", which are
  *    bar standards, not powder standards. Publishing it would state a wrong spec.
  *  - assets/powder/cocrmo_1.png and ss316l_1.png — digital renders.
+ *  - "SS 304 Blocks/RSH Watermark/4.jpg" — not a product photo at all: the blank
+ *    RSH watermark stamp on an empty white canvas, evidently left in the folder
+ *    by whoever produced the watermarked set. Folder sort order put it third,
+ *    which is how a watermark-only image ended up on the Stainless Steel
+ *    category page. See EXCLUDED_SOURCE_FILES.
+ *  - "SS 304 Blocks/RSH Watermark/SS bLOCK (1).jpg" — a real stock photo, but it
+ *    shows several blocks with different handwritten grade tags in one frame.
+ *    Using it needs a caption that does not claim a single grade, which is a
+ *    judgement call left for deliberate review rather than picked up
+ *    automatically by number-of-files-in-folder.
  */
 
 import { readdir, mkdir, access, copyFile } from "node:fs/promises";
@@ -127,6 +137,19 @@ const CERT_DIR =
 const IMAGE_RE = /\.(jpe?g|png|webp)$/i;
 const MAX_PER_CATEGORY = 3;
 
+/**
+ * Files that live in a picked source folder but are not stock photos.
+ *
+ * imagesIn() picks the first MAX_PER_CATEGORY files by sorted filename, so a
+ * stray non-photo in a folder is picked as confidently as a real one — this is
+ * how a blank watermark stamp ended up published as a product photo. See the
+ * file header for what each of these is and why it is here rather than in the
+ * per-category source list above.
+ */
+const EXCLUDED_SOURCE_FILES = new Set([
+  "SS 304 Blocks/RSH Watermark/4.jpg",
+]);
+
 async function exists(p) {
   try { await access(p); return true; } catch { return false; }
 }
@@ -137,6 +160,15 @@ async function imagesIn(dir) {
     return entries
       .filter((e) => e.isFile() && IMAGE_RE.test(e.name))
       .map((e) => join(dir, e.name))
+      .filter((p) => {
+        // join() gives back OS-native separators (backslashes on Windows),
+        // while PHOTOS and EXCLUDED_SOURCE_FILES are written with forward
+        // slashes — normalise both sides before comparing, or the prefix
+        // strip below silently matches nothing and every file survives.
+        const normalised = p.replace(/\\/g, "/");
+        const relative = normalised.replace(`${PHOTOS}/`, "");
+        return !EXCLUDED_SOURCE_FILES.has(relative);
+      })
       .sort();
   } catch {
     return [];

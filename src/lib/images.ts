@@ -70,8 +70,11 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Stainless steel 304 blocks in stock" },
     { src: "/images/products/stainless-steel-2.webp", thumb: "/images/products/stainless-steel-2-sm.webp",
       alt: "Stainless steel block, machined face detail" },
-    { src: "/images/products/stainless-steel-3.webp", thumb: "/images/products/stainless-steel-3-sm.webp",
-      alt: "Stainless steel block stock ready for cutting" },
+    // Deliberately two images, not three. The source folder's third file
+    // ("4.jpg" in SS 304 Blocks/RSH Watermark) is not a product photo — it is
+    // the blank RSH watermark stamp on an empty canvas, left in the folder by
+    // whoever produced the watermarked set. See import-assets.mjs, which now
+    // excludes it by name so a re-import cannot reintroduce it.
   ],
   "duplex-super-duplex": [
     { src: "/images/products/duplex-super-duplex-1.webp", thumb: "/images/products/duplex-super-duplex-1-sm.webp",
