@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteForm } from "@/components/quote-form";
 import { HeroCanvas } from "@/components/hero-canvas";
+import { CountUp } from "@/components/count-up";
 import { ButtonLink, Designation, Section, SectionHeading } from "@/components/ui";
 import {
   getCategories, getTopCategories, getIndustries, getProducts, productPath,
@@ -141,7 +142,8 @@ export default async function HomePage() {
           <div className="max-w-3xl">
             <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-200 backdrop-blur-sm">
               <span className="size-1.5 rounded-full bg-accent-500" />
-              Established {SITE.foundedYear} · {years} years in metals
+              Established {SITE.foundedYear} · <CountUp value={years} /> years in
+              metals
             </p>
 
             {/* Material names are proper nouns here, capitalised as the company
@@ -198,7 +200,7 @@ export default async function HomePage() {
         <div className="container-page relative border-t border-white/10">
           <dl className="grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4">
             <Stat value={years} label="Years in metals" />
-            <Stat value={`${products.length}+`} label="Grades catalogued" />
+            <Stat value={products.length} suffix="+" label="Grades catalogued" />
             <Stat value={industries.length} label="Industries served" />
             <Stat value={SOURCING_COUNTRIES.length} label="Countries sourced" />
           </dl>
@@ -405,14 +407,24 @@ export default async function HomePage() {
   );
 }
 
-function Stat({ value, label }: { value: string | number; label: string }) {
+function Stat({
+  value,
+  suffix,
+  label,
+}: {
+  value: number;
+  suffix?: string;
+  label: string;
+}) {
   return (
     <div>
       <dt className="sr-only">{label}</dt>
       <dd>
-        <span className="block text-4xl font-bold tracking-tight text-white md:text-5xl">
-          {value}
-        </span>
+        <CountUp
+          value={value}
+          suffix={suffix}
+          className="block text-4xl font-bold tracking-tight text-white md:text-5xl"
+        />
         <span className="mt-2 block text-sm text-steel-400">{label}</span>
       </dd>
     </div>

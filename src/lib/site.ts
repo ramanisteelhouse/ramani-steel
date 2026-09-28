@@ -119,13 +119,19 @@ export const SITE = {
 /**
  * Years in business, computed so it never goes stale in copy.
  *
- * Counted inclusively, with 1974 as year one: the company states 53 years in
- * 2026. Plain subtraction gives 52, which is the number of *completed* years —
- * so if the wording ever changes to "completed years", drop the `+ 1`. Advances
- * each January.
+ * Counted inclusively, with 1974 as year one — the company states 53 years in
+ * September 2026, where plain subtraction gives 52 completed years.
+ *
+ * The count turns over in September, not January: the business states it becomes
+ * 54 in September 2027, which puts the anniversary in September 1974. A January
+ * rollover would have claimed 54 from 1 January 2027, eight months early, and an
+ * overstated age is the kind of small false claim a buyer can check.
  */
+const ANNIVERSARY_MONTH = 8; // September, zero-indexed as Date reports months.
+
 export function yearsInBusiness(now: Date = new Date()): number {
-  return now.getFullYear() - SITE.foundedYear + 1;
+  const elapsed = now.getFullYear() - SITE.foundedYear;
+  return now.getMonth() >= ANNIVERSARY_MONTH ? elapsed + 1 : elapsed;
 }
 
 /**
