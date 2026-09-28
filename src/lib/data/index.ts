@@ -128,13 +128,16 @@ function unreachableInDev(error: { message: string } | null): boolean {
 // --- Categories ------------------------------------------------------------
 
 export const getCategories = cache(async (): Promise<Category[]> => {
-  const fallback = () => [...CATEGORIES].sort(byOrder);
+  // Fallback rows carry no real edit history — updatedAt: null, so the sitemap
+  // falls back to build time only for them, never fabricating a change date.
+  const fallback = () =>
+    [...CATEGORIES].sort(byOrder).map((c) => ({ ...c, updatedAt: null }));
   if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
   const { data, error } = await db
     .from("product_categories")
-    .select("name, slug, summary, sort_order, parent:parent_id(slug)")
+    .select("name, slug, summary, sort_order, updated_at, parent:parent_id(slug)")
     .eq("status", "published");
 
   if (unreachableInDev(error)) return fallback();
@@ -147,6 +150,7 @@ export const getCategories = cache(async (): Promise<Category[]> => {
       summary: (r.summary as string) ?? "",
       parentSlug: one<{ slug: string }>(r.parent)?.slug ?? null,
       sortOrder: (r.sort_order as number) ?? 0,
+      updatedAt: (r.updated_at as string) ?? null,
     }))
     .sort(byOrder);
 });
@@ -174,14 +178,15 @@ export const getSubcategories = cache(
 // --- Products --------------------------------------------------------------
 
 export const getProducts = cache(async (): Promise<Product[]> => {
-  const fallback = () => [...PRODUCTS].sort(byOrder);
+  const fallback = () =>
+    [...PRODUCTS].sort(byOrder).map((p) => ({ ...p, updatedAt: null }));
   if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
   const { data, error } = await db
     .from("products")
     .select(
-      "name, slug, grade_designation, uns_number, trademark_owner, sort_order, category:category_id(slug)",
+      "name, slug, grade_designation, uns_number, trademark_owner, sort_order, updated_at, category:category_id(slug)",
     )
     .eq("status", "published");
 
@@ -197,6 +202,7 @@ export const getProducts = cache(async (): Promise<Product[]> => {
       trademarkOwner: (r.trademark_owner as string) ?? null,
       categorySlug: one<{ slug: string }>(r.category)?.slug ?? "",
       sortOrder: (r.sort_order as number) ?? 0,
+      updatedAt: (r.updated_at as string) ?? null,
     }))
     .sort(byOrder);
 });
@@ -246,13 +252,14 @@ export const getFeaturedProducts = cache(
 // --- Industries ------------------------------------------------------------
 
 export const getIndustries = cache(async (): Promise<Industry[]> => {
-  const fallback = () => [...INDUSTRIES].sort(byOrder);
+  const fallback = () =>
+    [...INDUSTRIES].sort(byOrder).map((i) => ({ ...i, updatedAt: null }));
   if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
   const { data, error } = await db
     .from("industries")
-    .select("name, slug, summary, sort_order")
+    .select("name, slug, summary, sort_order, updated_at")
     .eq("status", "published");
 
   if (unreachableInDev(error)) return fallback();
@@ -264,6 +271,7 @@ export const getIndustries = cache(async (): Promise<Industry[]> => {
       slug: r.slug as string,
       summary: (r.summary as string) ?? "",
       sortOrder: (r.sort_order as number) ?? 0,
+      updatedAt: (r.updated_at as string) ?? null,
     }))
     .sort(byOrder);
 });

@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getCategories, getIndustries, getProducts, productPath } from "@/lib/data";
+import {
+  getCategories, getIndustries, getProducts, productPath,
+} from "@/lib/data";
+import { categoryPhotos, productPhotos } from "@/lib/images";
 import { absoluteUrl } from "@/lib/seo";
 
 // Static export needs this stated explicitly: the route is generated at build
@@ -12,6 +15,17 @@ export const dynamic = "force-static";
  * Generated from the same data the pages render from, so it cannot list a URL that
  * does not exist or miss one that does. Noindex routes (search, filtered listings,
  * admin) are never included.
+ *
+ * `lastModified` uses each row's real `updated_at` where the live database
+ * supplied one, and only falls back to build time for the static pages below and
+ * for fallback-catalogue rows (the dev-only build without a database, which have
+ * no real edit history to report). Giving every URL the same build timestamp on
+ * every deploy — the previous behaviour — is indistinguishable from lying: it
+ * tells a crawler content changed when it may not have.
+ *
+ * `images` uses the same photographs the page itself renders — see
+ * productPhotos()/categoryPhotos() in images.ts — so Image Search can index the
+ * company's own stock photography rather than only the generic HTML crawl.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, products, industries] = await Promise.all([
@@ -21,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const now = new Date();
+  const dateOf = (updatedAt: string | null) => (updatedAt ? new Date(updatedAt) : now);
 
   const staticRoutes: MetadataRoute.Sitemap = (
     [
@@ -43,19 +58,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...categories.map((c) => ({
       url: absoluteUrl(`/products/${c.slug}`),
-      lastModified: now,
+      lastModified: dateOf(c.updatedAt),
       changeFrequency: "weekly" as const,
       priority: 0.8,
+      images: categoryPhotos(c.slug).images.map((img) => absoluteUrl(img.src)),
     })),
-    ...products.map((p) => ({
-      url: absoluteUrl(productPath(p)),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    ...products.map((p) => {
+      const photos = productPhotos(p.slug, p.categorySlug);
+      return {
+        url: absoluteUrl(productPath(p)),
+        lastModified: dateOf(p.updatedAt),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+        ...(photos ? { images: photos.images.map((img) => absoluteUrl(img.src)) } : {}),
+      };
+    }),
     ...industries.map((i) => ({
       url: absoluteUrl(`/industries/${i.slug}`),
-      lastModified: now,
+      lastModified: dateOf(i.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { STATIC_EXPORT } from "@/lib/build-mode";
+import { assetPath, STATIC_EXPORT } from "@/lib/build-mode";
 import { CERTIFICATIONS, SITE } from "@/lib/site";
 
 /**
@@ -66,7 +66,14 @@ export function buildMetadata({
   const pageTitle = clamp(title, MAX_TITLE);
   const fullTitle = `${pageTitle}${TITLE_SUFFIX}`;
   const desc = clamp(description, MAX_DESCRIPTION);
-  const images = ogImage ? [{ url: absoluteUrl(ogImage) }] : undefined;
+  // Every page gets a share image: the page's own where one was passed, the
+  // generated brand card otherwise — see app/og-default/route.tsx for why that
+  // is a plain route rather than an opengraph-image.tsx file.
+  //
+  // assetPath() only on the fallback: an explicit ogImage already comes from
+  // images.ts, which applies it once at the source (based()). Applying it again
+  // here would double the deployment base path on the static preview build.
+  const images = [{ url: absoluteUrl(ogImage ?? assetPath("/og-default")) }];
 
   return {
     title: fullTitle,

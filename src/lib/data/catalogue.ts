@@ -19,6 +19,9 @@ export type Category = {
   summary: string;
   parentSlug: string | null;
   sortOrder: number;
+  /** From the database's `updated_at`. Null for build-time fallback rows, which
+   *  carry no real edit history — the sitemap falls back to build time for those. */
+  updatedAt: string | null;
 };
 
 export type Product = {
@@ -29,6 +32,7 @@ export type Product = {
   uns: string | null;
   trademarkOwner: string | null;
   sortOrder: number;
+  updatedAt: string | null;
 };
 
 export type Industry = {
@@ -36,9 +40,15 @@ export type Industry = {
   slug: string;
   summary: string;
   sortOrder: number;
+  updatedAt: string | null;
 };
 
-export const CATEGORIES: Category[] = [
+/** The literal seed rows, before `updatedAt` is attached by the accessor. */
+type CategorySeed = Omit<Category, "updatedAt">;
+type ProductSeed = Omit<Product, "updatedAt">;
+type IndustrySeed = Omit<Industry, "updatedAt">;
+
+export const CATEGORIES: CategorySeed[] = [
   { slug: "pure-nickel", name: "Pure Nickel", parentSlug: null, sortOrder: 10,
     summary: "Commercially pure nickel in grades 200, 201, N6 and 270, held in Mumbai stock for chemical, chlor-alkali, electrical and battery applications." },
   { slug: "nickel-alloys", name: "Nickel Alloys & Super Alloys", parentSlug: null, sortOrder: 20,
@@ -195,13 +205,13 @@ const ROWS: [string, string, string, string | null, string | null, string | null
   ["metal-powder", "AlSi10Mg Metal Powder", "powder-alsi10mg", "AlSi10Mg", null, null, 90],
 ];
 
-export const PRODUCTS: Product[] = ROWS.map(
+export const PRODUCTS: ProductSeed[] = ROWS.map(
   ([categorySlug, name, slug, grade, uns, trademarkOwner, sortOrder]) => ({
     categorySlug, name, slug, grade, uns, trademarkOwner, sortOrder,
   }),
 );
 
-export const INDUSTRIES: Industry[] = [
+export const INDUSTRIES: IndustrySeed[] = [
   { slug: "aerospace", name: "Aerospace", sortOrder: 10,
     summary: "Titanium, nickel super alloys and precipitation-hardening stainless for airframe, engine and fastener applications." },
   { slug: "oil-and-gas", name: "Oil & Gas", sortOrder: 20,
