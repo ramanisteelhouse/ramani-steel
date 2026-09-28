@@ -64,18 +64,18 @@ const FAQS = [
  * here; the trademark notice sits in the footer, where it applies site-wide.
  */
 const HERO_RANGE = [
-  "Pure Nickel",
-  "Inconel",
-  "Incoloy",
-  "Monel",
-  "Hastelloy",
-  "Nimonic",
-  "Titanium Grade 1–23",
-  "Stainless Steel 303–347H",
-  "Duplex & Super Duplex",
-  "6Mo Stainless",
-  "Busbars & Nickel Strip",
-  "Metal Powder",
+  { name: "Pure Nickel", slug: "pure-nickel" },
+  { name: "Inconel", slug: "inconel" },
+  { name: "Incoloy", slug: "incoloy" },
+  { name: "Monel", slug: "monel" },
+  { name: "Hastelloy", slug: "hastelloy" },
+  { name: "Nimonic", slug: "nimonic" },
+  { name: "Titanium Grade 1–23", slug: "titanium" },
+  { name: "Stainless Steel 303–347H", slug: "stainless-steel" },
+  { name: "Duplex & Super Duplex", slug: "duplex-super-duplex" },
+  { name: "6Mo Stainless", slug: "6mo-stainless" },
+  { name: "Busbars & Nickel Strip", slug: "busbars" },
+  { name: "Metal Powder", slug: "metal-powder" },
 ];
 
 const POPULAR_SLUGS = [
@@ -163,20 +163,24 @@ export default async function HomePage() {
             </p>
 
             {/*
-              The range, named.
+              The range, named — and each one a link.
 
               A buyer scanning the hero is looking for their grade, not a
               positioning statement — and an answer engine reading it needs the
               nouns. Each name here is a category that exists on the site, so
-              every word is a claim the catalogue backs.
+              every word is a claim the catalogue backs; making each chip a
+              link to that category page is what turns the claim into a path
+              to the material, one click from the hero.
             */}
             <ul className="mt-8 flex flex-wrap gap-x-2.5 gap-y-2 text-sm text-steel-300">
               {HERO_RANGE.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 backdrop-blur-sm"
-                >
-                  {item}
+                <li key={item.slug}>
+                  <Link
+                    href={`/products/${item.slug}`}
+                    className="block rounded-full border border-white/15 bg-white/5 px-3 py-1 backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white"
+                  >
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
