@@ -246,14 +246,15 @@ async function main() {
     }
   }
 
-  // Logo: keep PNG, transparency matters and it is already small.
-  const logoSrc = join(LOGOS, "Logo New/RAMANI STEEL HOUSE Logo -horizontal Transparent.png");
+  // Logo: the vector original, copied rather than rasterised.
+  //
+  // It carries the wordmark's gradient and stays crisp at any size, which the
+  // 640px PNG it replaced could not — the header renders it at 64px on desktop
+  // and it is the first thing on every page.
+  const logoSrc = join(LOGOS, "Logo New/RSH SVG logo/Ramani_Steel_House_Logo_Horizontal_3.svg");
   if (await exists(logoSrc)) {
-    await sharp(logoSrc)
-      .resize({ width: 640, withoutEnlargement: true })
-      .png({ compressionLevel: 9 })
-      .toFile(`${OUT}/brand/logo-horizontal.png`);
-    console.log("  brand/logo-horizontal.png");
+    await copyFile(logoSrc, `${OUT}/brand/logo-horizontal.svg`);
+    console.log("  brand/logo-horizontal.svg");
   } else {
     console.warn("  ! logo not found at", logoSrc);
   }

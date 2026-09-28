@@ -67,7 +67,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
 
-        <SiteHeader nav={NAV} phone={SITE.phones[0]} />
+        {/*
+          The number in the header is the second line, by request. Both numbers
+          reach the same sales desk; the footer, the contact page and the call
+          buttons still list both.
+        */}
+        <SiteHeader nav={NAV} phone={SITE.phones[1] ?? SITE.phones[0]} />
         <main id="main" className="flex-1">
           {children}
         </main>

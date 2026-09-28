@@ -46,16 +46,25 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="container-page">
-        <div className="flex h-16 items-center justify-between gap-4 md:h-20">
+        <div className="flex h-20 items-center justify-between gap-4 md:h-24">
           <Link href="/" aria-label="Ramani Steel House, home" className="shrink-0">
-            {/* priority: the logo is above the fold on every page. */}
+            {/*
+              The vector logo, at its own intrinsic ratio (4598 × 969).
+
+              `unoptimized` because an SVG is already resolution-independent —
+              putting it through the image optimiser would rasterise it and lose
+              the crispness that is the whole reason for shipping vector.
+
+              priority: the logo is above the fold on every page.
+            */}
             <Image
-              src={assetPath("/images/brand/logo-horizontal.png")}
+              src={assetPath("/images/brand/logo-horizontal.svg")}
               alt="Ramani Steel House"
-              width={640}
-              height={118}
+              width={4598}
+              height={969}
               priority
-              className="h-9 w-auto md:h-11"
+              unoptimized
+              className="h-12 w-auto md:h-16"
             />
           </Link>
 

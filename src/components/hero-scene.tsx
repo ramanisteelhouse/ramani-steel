@@ -23,9 +23,24 @@ import type { Group } from "three";
  *    dpr is capped at 1.5 so high-density screens do not quietly render 4x pixels.
  */
 
+/*
+  Metallic grey, not brand teal.
+
+  The bars are meant to read as the material itself — bar, plate and coil on a
+  warehouse floor — and real stock is grey. A tinted metal reads as a rendered
+  graphic, which undercuts the point of showing stock at all. The brand colour
+  stays where it belongs: the wash behind the scene and the typography in front
+  of it.
+
+  Three values rather than one, so the bars separate from each other in
+  silhouette instead of merging into a single grey mass.
+*/
+const STEEL = "#9BA3A9";
+const STEEL_DARK = "#6B7379";
+const STEEL_LIGHT = "#C6CCD1";
+
+/** Kept for the lighting, which kept a faint cool cast. */
 const BRAND = "#3E5C66";
-const BRAND_DARK = "#2B4650";
-const BRAND_LIGHT = "#7B959E";
 
 type Bar = {
   position: [number, number, number];
@@ -40,11 +55,11 @@ function useBars(): Bar[] {
   // composition is art-directed and identical on every load.
   return useMemo(
     () => [
-      { position: [-2.6, 0.4, -1], rotation: [0.2, 0, 0.5], length: 4.2, radius: 0.22, color: BRAND },
-      { position: [-1.1, -0.9, 0.4], rotation: [-0.1, 0.3, 0.42], length: 3.6, radius: 0.16, color: BRAND_LIGHT },
-      { position: [0.6, 0.9, -0.6], rotation: [0.3, -0.2, 0.55], length: 4.6, radius: 0.19, color: BRAND_DARK },
-      { position: [2.2, -0.3, 0.2], rotation: [-0.2, 0.1, 0.48], length: 3.9, radius: 0.25, color: BRAND },
-      { position: [1.2, -1.6, -1.4], rotation: [0.1, 0.4, 0.6], length: 3.2, radius: 0.14, color: BRAND_LIGHT },
+      { position: [-2.6, 0.4, -1], rotation: [0.2, 0, 0.5], length: 4.2, radius: 0.22, color: STEEL },
+      { position: [-1.1, -0.9, 0.4], rotation: [-0.1, 0.3, 0.42], length: 3.6, radius: 0.16, color: STEEL_LIGHT },
+      { position: [0.6, 0.9, -0.6], rotation: [0.3, -0.2, 0.55], length: 4.6, radius: 0.19, color: STEEL_DARK },
+      { position: [2.2, -0.3, 0.2], rotation: [-0.2, 0.1, 0.48], length: 3.9, radius: 0.25, color: STEEL },
+      { position: [1.2, -1.6, -1.4], rotation: [0.1, 0.4, 0.6], length: 3.2, radius: 0.14, color: STEEL_LIGHT },
     ],
     [],
   );
@@ -80,8 +95,8 @@ function MetalBars({ animate }: { animate: boolean }) {
             <cylinderGeometry args={[bar.radius, bar.radius, bar.length, 48]} />
             <meshStandardMaterial
               color={bar.color}
-              metalness={0.95}
-              roughness={0.22}
+              metalness={0.82}
+              roughness={0.34}
             />
           </mesh>
         </Float>
@@ -91,7 +106,7 @@ function MetalBars({ animate }: { animate: boolean }) {
       <Float enabled={animate} speed={0.9} rotationIntensity={0.1} floatIntensity={0.4}>
         <mesh position={[0.1, 0.1, -2.4]} rotation={[0.35, 0.5, 0.15]}>
           <boxGeometry args={[4.4, 0.09, 2.8]} />
-          <meshStandardMaterial color={BRAND_DARK} metalness={0.9} roughness={0.3} />
+          <meshStandardMaterial color={STEEL_DARK} metalness={0.8} roughness={0.38} />
         </mesh>
       </Float>
 
@@ -99,7 +114,7 @@ function MetalBars({ animate }: { animate: boolean }) {
       <Float enabled={animate} speed={1.3} rotationIntensity={0.2} floatIntensity={0.6}>
         <mesh position={[-3.1, -1.5, 0.8]} rotation={[1.2, 0.3, 0]}>
           <torusGeometry args={[0.85, 0.3, 32, 72]} />
-          <meshStandardMaterial color={BRAND_LIGHT} metalness={0.95} roughness={0.25} />
+          <meshStandardMaterial color={STEEL_LIGHT} metalness={0.85} roughness={0.3} />
         </mesh>
       </Float>
     </group>
@@ -127,9 +142,9 @@ export default function HeroScene() {
       gl={{ antialias: true, alpha: true }}
       style={{ pointerEvents: "none" }}
     >
-      <ambientLight intensity={0.5} />
+      <ambientLight intensity={0.85} />
       <directionalLight position={[5, 6, 4]} intensity={2.2} />
-      <directionalLight position={[-6, -2, -3]} intensity={0.7} color={BRAND_LIGHT} />
+      <directionalLight position={[-6, -2, -3]} intensity={0.7} color={STEEL_LIGHT} />
 
       {/*
         Environment built from Lightformers rather than a preset.
@@ -143,17 +158,17 @@ export default function HeroScene() {
       <Environment resolution={256}>
         {/* Broad key light above, the main sweep down each bar */}
         <Lightformer
-          intensity={2.4} form="rect" position={[0, 5, -6]}
+          intensity={3.2} form="rect" position={[0, 5, -6]}
           rotation={[Math.PI / 2, 0, 0]} scale={[12, 6, 1]}
         />
         {/* Cool rim from the left, picks out the silhouettes */}
         <Lightformer
-          intensity={1.4} form="rect" color={BRAND_LIGHT}
+          intensity={1.4} form="rect" color={STEEL_LIGHT}
           position={[-6, 1, -2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 5, 1]}
         />
         {/* Narrow strip right, the specular streak that makes it read as metal */}
         <Lightformer
-          intensity={2.8} form="rect" position={[5, 0, 1]}
+          intensity={3.4} form="rect" position={[5, 0, 1]}
           rotation={[0, -Math.PI / 2, 0]} scale={[1.5, 6, 1]}
         />
         {/* Soft fill below so the undersides are not dead black */}

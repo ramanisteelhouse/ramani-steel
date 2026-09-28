@@ -7,7 +7,7 @@ import { QuoteForm } from "@/components/quote-form";
 import { HeroCanvas } from "@/components/hero-canvas";
 import { ButtonLink, Designation, Section, SectionHeading } from "@/components/ui";
 import {
-  getTopCategories, getIndustries, getProducts, productPath,
+  getCategories, getTopCategories, getIndustries, getProducts, productPath,
 } from "@/lib/data";
 import { categoryImage, NSSC_IMAGE } from "@/lib/images";
 import {
@@ -55,17 +55,61 @@ const FAQS = [
   },
 ];
 
+/**
+ * The range as the company states it on its own flyer.
+ *
+ * Every entry maps to a category page on this site, so the hero names what the
+ * catalogue can actually show. Trade names stay lowercase-free and unmarked
+ * here; the trademark notice sits in the footer, where it applies site-wide.
+ */
+const HERO_RANGE = [
+  "Pure Nickel",
+  "Inconel",
+  "Incoloy",
+  "Monel",
+  "Hastelloy",
+  "Nimonic",
+  "Titanium Grade 1–23",
+  "Stainless Steel 303–347H",
+  "Duplex & Super Duplex",
+  "6Mo Stainless",
+  "Busbars & Nickel Strip",
+  "Metal Powder",
+];
+
 const POPULAR_SLUGS = [
   "inconel-625", "hastelloy-c276", "titanium-grade-5",
   "stainless-steel-316l", "duplex-2205", "904l",
 ];
 
 export default async function HomePage() {
-  const [categories, industries, products] = await Promise.all([
+  const [categories, allCategories, industries, products] = await Promise.all([
     getTopCategories(),
+    getCategories(),
     getIndustries(),
     getProducts(),
   ]);
+
+  /*
+    Grades held under each top-level family, for the range cards.
+
+    Nickel alloys hang off Inconel, Incoloy, Monel, Hastelloy and Nimonic rather
+    than off the parent, so a direct match would leave that card empty. Rolling
+    the children up is what lets the card name real grades — which is what a
+    buyer scans for, and the only version of this list the catalogue can back.
+  */
+  const gradesByCategory = new Map<string, string[]>(
+    categories.map((category) => {
+      const family = new Set([
+        category.slug,
+        ...allCategories.filter((c) => c.parentSlug === category.slug).map((c) => c.slug),
+      ]);
+      return [
+        category.slug,
+        products.filter((p) => family.has(p.categorySlug)).map((p) => p.name),
+      ];
+    }),
+  );
 
   const years = yearsInBusiness();
 
@@ -100,18 +144,40 @@ export default async function HomePage() {
               Established {SITE.foundedYear} · {years} years in metals
             </p>
 
+            {/* Material names are proper nouns here, capitalised as the company
+                writes them on its own literature. */}
             <h1 className="text-display text-white">
-              Nickel alloys, titanium and
+              Nickel Alloys, Titanium and
               <br className="hidden sm:block" />{" "}
-              <span className="brand-gradient-text">stainless steel</span>, in stock.
+              <span className="brand-gradient-text">Stainless Steel</span>, in stock.
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-steel-200 md:text-xl">
-              India&rsquo;s leading importer and stockholder of nickel and
-              nickel-based alloys, stainless steel, titanium, duplex and super
-              duplex — supplying aerospace, oil &amp; gas, chemical, pharmaceutical
-              and EV battery manufacturers from Mumbai.
+              India&rsquo;s leading importer and stockholder of Nickel &amp;
+              Nickel Alloys, Stainless Steel, Titanium &amp; Titanium Alloys,
+              Duplex, Super Duplex and High-Performance Stainless Steel —
+              supplying aerospace, oil &amp; gas, chemical, pharmaceutical and EV
+              battery manufacturers from Mumbai.
             </p>
+
+            {/*
+              The range, named.
+
+              A buyer scanning the hero is looking for their grade, not a
+              positioning statement — and an answer engine reading it needs the
+              nouns. Each name here is a category that exists on the site, so
+              every word is a claim the catalogue backs.
+            */}
+            <ul className="mt-8 flex flex-wrap gap-x-2.5 gap-y-2 text-sm text-steel-300">
+              {HERO_RANGE.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 backdrop-blur-sm"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/request-quote" variant="onDark" className="px-7">
@@ -198,6 +264,7 @@ export default async function HomePage() {
               slug={category.slug}
               name={category.name}
               summary={category.summary}
+              grades={gradesByCategory.get(category.slug) ?? []}
             />
           ))}
         </div>
@@ -364,10 +431,13 @@ function CategoryCard({
   slug,
   name,
   summary,
+  grades,
 }: {
   slug: string;
   name: string;
   summary: string;
+  /** Grades held in this family, named on the card the way the flyer names them. */
+  grades: string[];
 }) {
   const image = categoryImage(slug);
 
@@ -403,6 +473,22 @@ function CategoryCard({
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
           {summary}
         </p>
+
+        {/*
+          The grades themselves.
+
+          A buyer scans for "Inconel 625", not for a family description, and an
+          answer engine has the same problem — the names have to be on the page.
+          Six, then a count: the full list is one click away and a card that
+          names forty grades stops being scannable.
+        */}
+        {grades.length > 0 && (
+          <p className="mt-3 text-xs leading-relaxed text-steel-600">
+            {grades.slice(0, 6).join(" · ")}
+            {grades.length > 6 && ` · +${grades.length - 6} more`}
+          </p>
+        )}
+
         <span aria-hidden="true" className="mt-4 text-sm font-semibold text-brand-700">
           View range →
         </span>
