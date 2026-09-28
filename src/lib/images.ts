@@ -121,9 +121,19 @@ export function categoryImages(slug: string): ProductImage[] {
   return (CATEGORY_IMAGES[slug] ?? []).map(based);
 }
 
+/**
+ * The one photo for a category card.
+ *
+ * Delegates to categoryPhotos() rather than reading CATEGORY_IMAGES directly, so
+ * the homepage card and the category page it links to never disagree about
+ * whether a photo exists. They used to: this function had no fallback, so a
+ * family with no photos of its own — 6Mo Stainless, Special Stainless — showed a
+ * typographic panel on the homepage while its own category page, reading from
+ * categoryPhotos(), already showed the warehouse stock photo. Same category,
+ * two different answers, from two copies of the same lookup.
+ */
 export function categoryImage(slug: string): ProductImage | null {
-  const image = CATEGORY_IMAGES[slug]?.[0];
-  return image ? based(image) : null;
+  return categoryPhotos(slug).images[0] ?? null;
 }
 
 /**

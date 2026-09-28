@@ -473,8 +473,11 @@ function CategoryCard({
           />
         </div>
       ) : (
-        // No photograph for this family yet — a typographic panel reads as
-        // deliberate where a generic stock photo would read as filler.
+        // categoryImage() now always resolves to something — a dedicated photo,
+        // a parent family's, or the warehouse stock shot — for every category
+        // getTopCategories() can return, so this branch is defensive rather
+        // than expected. It stays as the fallback for a category slug with no
+        // catalogue entry at all, which categoryPhotos() cannot photograph.
         <div className="flex aspect-4/3 items-center justify-center brand-gradient">
           <span className="px-4 text-center text-lg font-bold text-white/90">
             {name}
