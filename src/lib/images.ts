@@ -31,7 +31,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
     { src: "/images/products/pure-nickel-2.webp", thumb: "/images/products/pure-nickel-2-sm.webp",
       alt: "Pure nickel strip coil, close view of the rolled edge" },
     { src: "/images/products/pure-nickel-3.webp", thumb: "/images/products/pure-nickel-3-sm.webp",
-      alt: "Pure nickel strip coils stacked in the Mumbai warehouse" },
+      alt: "Two banded pure nickel strip coils" },
   ],
   "nickel-alloys": [
     { src: "/images/products/nickel-alloys-1.webp", thumb: "/images/products/nickel-alloys-1-sm.webp",

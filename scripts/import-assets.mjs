@@ -150,6 +150,29 @@ const EXCLUDED_SOURCE_FILES = new Set([
   "SS 304 Blocks/RSH Watermark/4.jpg",
 ]);
 
+/**
+ * Hand-picked photos, in display order, for a category whose sort-order picks
+ * were not the best frames in the folder.
+ *
+ * imagesIn() takes the first MAX_PER_CATEGORY files by filename, which is an
+ * accident of how the folder was named, not an editorial choice. For pure nickel
+ * that put "1.jpg" first — a coil with a dark curled tail of strip falling across
+ * the frame, which read as a smudge on the homepage card. Pinned files go first,
+ * in this order, and any remaining slots are filled from the sorted list.
+ *
+ * Paths are relative to PHOTOS.
+ */
+const PINNED_FILES = {
+  "pure-nickel": [
+    "Nickel & Nickel Alloys/Coils, Precision Strip Coils/Pure Nickel Strip RSH Watermark/Pure Nickel Strip (2).jpg",
+    "Nickel & Nickel Alloys/Coils, Precision Strip Coils/Pure Nickel Strip RSH Watermark/12.jpg",
+    "Nickel & Nickel Alloys/Coils, Precision Strip Coils/Pure Nickel Strip RSH Watermark/Pure Nickel Strips (3).jpg",
+  ],
+};
+
+/** `--only=slug` regenerates one category without re-encoding the rest. */
+const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice(7) ?? null;
+
 async function exists(p) {
   try { await access(p); return true; } catch { return false; }
 }
@@ -198,10 +221,19 @@ async function main() {
   let count = 0;
 
   for (const [slug, folders] of Object.entries(SOURCES)) {
+    if (ONLY && slug !== ONLY) continue;
+
     let picked = [];
+    for (const rel of PINNED_FILES[slug] ?? []) {
+      const full = join(PHOTOS, rel);
+      if (await exists(full)) picked.push(full);
+      else console.warn(`  ! pinned file missing: ${rel}`);
+    }
     for (const folder of folders) {
       if (picked.length >= MAX_PER_CATEGORY) break;
-      const found = await imagesIn(join(PHOTOS, folder));
+      const found = (await imagesIn(join(PHOTOS, folder))).filter(
+        (f) => !picked.includes(f),
+      );
       picked.push(...found.slice(0, MAX_PER_CATEGORY - picked.length));
     }
 

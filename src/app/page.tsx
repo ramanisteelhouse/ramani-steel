@@ -130,12 +130,22 @@ export default async function HomePage() {
         {/*
           Contrast scrim. The bars rotate continuously, so no fixed composition can
           guarantee they stay clear of the headline — this keeps text legible over
-          whatever drifts behind it. Left-weighted so the metal still reads on the
-          right, where there is no text.
+          whatever drifts behind it.
+
+          Two layers because the 3D scene only exists from md up. Below it the whole
+          hero is text on a gradient. From md up the scrim is confined to the text
+          column and falls away to nothing by ~72% of the width: the previous
+          full-width version was still ~85% black through the middle of the page,
+          where the bars are, and dimmed bright steel to look black on screen no
+          matter how it was lit.
         */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-r from-carbon via-carbon/85 to-transparent md:to-carbon/10"
+          className="absolute inset-0 bg-linear-to-r from-carbon via-carbon/85 to-transparent md:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden bg-[linear-gradient(90deg,#0b1013_0%,rgba(11,16,19,0.92)_38%,rgba(11,16,19,0.8)_52%,rgba(11,16,19,0.22)_64%,transparent_74%)] md:block"
         />
 
         <div className="container-page relative py-24 md:py-36">
