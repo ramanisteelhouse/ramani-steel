@@ -37,6 +37,7 @@ function localBusinessSchema() {
     url: absoluteUrl("/contact"),
     telephone: SITE.phones[0],
     email: SITE.email,
+    hasMap: SITE.mapUrl,
     address: {
       "@type": "PostalAddress",
       streetAddress: address.line,
@@ -82,6 +83,15 @@ export default function ContactPage() {
                   <br />
                   {address.state}, {address.country}
                 </address>
+                <a
+                  href={SITE.mapUrl}
+                  target="_blank"
+                  rel="noopener"
+                  data-analytics="directions_click"
+                  className="mt-3 inline-block text-sm font-semibold text-brand-700 hover:underline"
+                >
+                  Get directions on Google Maps
+                </a>
               </div>
 
               <div>
@@ -146,6 +156,22 @@ export default function ContactPage() {
               <QuoteForm kind="contact" compact />
             </div>
           </div>
+        </div>
+      </Section>
+
+      <Section tone="subtle" aria-labelledby="map-heading">
+        <h2 id="map-heading" className="text-xl font-bold text-steel-900">
+          Find us
+        </h2>
+        <div className="mt-6 overflow-hidden rounded-lg border border-line">
+          <iframe
+            src={SITE.mapEmbedUrl}
+            title={`Map showing ${SITE.name}, ${address.line}, ${address.city}`}
+            className="block h-80 w-full md:h-[28rem]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </Section>
     </>

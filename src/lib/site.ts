@@ -83,6 +83,19 @@ export const SITE = {
     countryCode: "IN",
   },
 
+  /**
+   * The company's own Google Business profile (knowledge graph id /g/1tvq2lf_),
+   * shared by the business. Used for "Get directions" and schema `hasMap`.
+   */
+  mapUrl: "https://share.google/UM6rwsbngMvR9PNux",
+
+  /**
+   * Keyless Google Maps embed. Searches name plus address, so the pin lands on
+   * the business listing rather than on an invented coordinate.
+   */
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=Ramani+Steel+House,+65%2F73+C.P.+Tank+Road,+Mumbai+400004&output=embed",
+
   phones: ["+91 22 2242 1388", "+91 22 6636 2224"],
   email: "info@ramanisteel.com",
 
