@@ -1,16 +1,35 @@
 /**
- * Whether this build is the static export.
+ * How this build is shipped.
  *
- * GitHub Pages serves files, not a Node server, so the static export drops every
- * feature that needs one: the enquiry server action, the legacy redirects, the
- * security headers and image optimisation. That makes it a preview of the design
- * and the content — not the real site, which must be hosted somewhere that can
- * run a server or the enquiry forms silently stop capturing leads.
+ * The site is hosted as plain files on GitHub Pages, so the build is a static
+ * export: no Node server exists at runtime. That drops every feature that needs
+ * one — the enquiry server action, redirects, response headers, image
+ * optimisation — and each has a static replacement (see DEPLOYMENT.md).
  *
- * Set by NEXT_PUBLIC_STATIC_EXPORT=1, read on both server and client so a
- * component can render a contact panel where the form would be.
+ * Three independent switches, because three different situations need them:
+ *
+ *   STATIC_EXPORT  NEXT_PUBLIC_STATIC_EXPORT=1
+ *     Always set when building for Pages, for the live site and the preview alike.
+ *
+ *   NOINDEX        NEXT_PUBLIC_NOINDEX=1
+ *     The review copy on github.io. Every page is noindex and robots.txt
+ *     disallows everything, so a second public copy of the site cannot compete
+ *     with the real domain in search results. Never set for the live site.
+ *
+ *   STATIC_FORMS   NEXT_PUBLIC_STATIC_FORMS=1
+ *     Enquiry forms submit straight from the browser to the database's
+ *     submit_enquiry() function (migration 0005). Off until that migration has
+ *     been applied; with it off the forms are replaced by a phone/email panel,
+ *     because a form that looks live but cannot save a lead is worse than none.
+ *
+ * All read on both server and client so a component can render the right thing.
  */
 export const STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+export const NOINDEX = process.env.NEXT_PUBLIC_NOINDEX === "1";
+export const STATIC_FORMS = process.env.NEXT_PUBLIC_STATIC_FORMS === "1";
+
+/** True when the enquiry form should be replaced by the phone/email panel. */
+export const FORMS_UNAVAILABLE = STATIC_EXPORT && !STATIC_FORMS;
 
 /**
  * Where the site is served from, when that is not the domain root.

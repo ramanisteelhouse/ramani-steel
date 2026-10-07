@@ -1,7 +1,7 @@
 # Environment Variables
 
-Names and purposes only. **No values in this file, ever.** Values live in Vercel project settings and
-in a local `.env.local` that is gitignored.
+Names and purposes only. **No values in this file, ever.** Values live in GitHub repository variables/secrets
+(see `DEPLOYMENT.md`) and in a local `.env.local` that is gitignored.
 
 ## Supabase
 

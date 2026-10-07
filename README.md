@@ -28,7 +28,7 @@ catalogue here would put the group's own domains in competition with each other.
 ## Proposed stack
 
 Next.js 15 (App Router) · TypeScript · React 19 · Tailwind CSS v4 · Supabase Postgres, Auth and
-Storage · Server Actions with Zod · Vercel.
+Storage · static export hosted on GitHub Pages (see `DEPLOYMENT.md`).
 
 ## Development phases
 

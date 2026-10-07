@@ -7,7 +7,7 @@ import { submitInquiry } from "@/lib/actions";
 import type { InquiryResult } from "@/lib/validation";
 import { Button, Notice, cx } from "@/components/ui";
 import { ContactPanel } from "@/components/contact-panel";
-import { STATIC_EXPORT } from "@/lib/build-mode";
+import { FORMS_UNAVAILABLE } from "@/lib/build-mode";
 
 /** Campaign parameters captured from the landing URL and attached to the lead. */
 const UTM_KEYS = [
@@ -30,7 +30,7 @@ const UTM_KEYS = [
  */
 /** The quote form, or a contact panel in the static export. See build-mode.ts. */
 export function QuoteForm(props: Parameters<typeof QuoteFormFields>[0]) {
-  if (STATIC_EXPORT) return <ContactPanel productName={props.productName} />;
+  if (FORMS_UNAVAILABLE) return <ContactPanel productName={props.productName} />;
   return <QuoteFormFields {...props} />;
 }
 
@@ -110,6 +110,11 @@ function QuoteFormFields({
 
   const errors = state?.fieldErrors ?? {};
 
+  // What the buyer typed, handed back with a validation error. React 19 resets
+  // an uncontrolled form after its action runs even when the action failed, so
+  // without this one typo clears every field. See InquiryResult.values.
+  const kept = (name: string) => (state && !state.ok ? state.values?.[name] : undefined);
+
   return (
     <form ref={formRef} action={formAction} className="flex flex-col gap-4" noValidate>
       <input type="hidden" name="kind" value={kind} />
@@ -133,10 +138,10 @@ function QuoteFormFields({
       )}
 
       <div className={cx("grid gap-4", !compact && "sm:grid-cols-2")}>
-        <Field id={`${baseId}-name`} name="fullName" label="Your name" required error={errors.fullName} autoComplete="name" />
-        <Field id={`${baseId}-company`} name="company" label="Company" error={errors.company} autoComplete="organization" />
-        <Field id={`${baseId}-email`} name="email" label="Work email" type="email" required error={errors.email} autoComplete="email" inputMode="email" />
-        <Field id={`${baseId}-phone`} name="phone" label="Phone" type="tel" required error={errors.phone} autoComplete="tel" inputMode="tel" />
+        <Field id={`${baseId}-name`} name="fullName" defaultValue={kept("fullName")} label="Your name" required error={errors.fullName} autoComplete="name" />
+        <Field id={`${baseId}-company`} name="company" defaultValue={kept("company")} label="Company" error={errors.company} autoComplete="organization" />
+        <Field id={`${baseId}-email`} name="email" defaultValue={kept("email")} label="Work email" type="email" required error={errors.email} autoComplete="email" inputMode="email" />
+        <Field id={`${baseId}-phone`} name="phone" defaultValue={kept("phone")} label="Phone" type="tel" required error={errors.phone} autoComplete="tel" inputMode="tel" />
       </div>
 
       {productName && (
@@ -147,11 +152,11 @@ function QuoteFormFields({
       )}
 
       <div className={cx("grid gap-4", !compact && "sm:grid-cols-2")}>
-        <Field id={`${baseId}-quantity`} name="quantity" label="Quantity required" hint="e.g. 500 kg, 2 MT" error={errors.quantity} />
-        <Field id={`${baseId}-country`} name="country" label="Country" error={errors.country} autoComplete="country-name" />
+        <Field id={`${baseId}-quantity`} name="quantity" defaultValue={kept("quantity")} label="Quantity required" hint="e.g. 500 kg, 2 MT" error={errors.quantity} />
+        <Field id={`${baseId}-country`} name="country" defaultValue={kept("country")} label="Country" error={errors.country} autoComplete="country-name" />
       </div>
 
-      <Field id={`${baseId}-spec`} name="specification" label="Size or specification" hint="Thickness, width, length, grade or standard" error={errors.specification} />
+      <Field id={`${baseId}-spec`} name="specification" defaultValue={kept("specification")} label="Size or specification" hint="Thickness, width, length, grade or standard" error={errors.specification} />
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${baseId}-message`} className="text-sm font-semibold text-steel-800">
@@ -160,6 +165,7 @@ function QuoteFormFields({
         <textarea
           id={`${baseId}-message`}
           name="message"
+          defaultValue={kept("message")}
           rows={4}
           required
           aria-describedby={errors.message ? `${baseId}-message-error` : undefined}

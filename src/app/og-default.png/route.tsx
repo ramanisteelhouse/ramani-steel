@@ -1,6 +1,10 @@
 import { ImageResponse } from "next/og";
 import { SITE } from "@/lib/site";
 
+// Served at /og-default.png — the extension matters: a static host picks the
+// Content-Type from it, and an extensionless file comes back as
+// application/octet-stream, which a social scraper may refuse to show.
+//
 // Generated once at build time and cached — this route takes no request input,
 // so every hit renders the identical PNG.
 export const dynamic = "force-static";

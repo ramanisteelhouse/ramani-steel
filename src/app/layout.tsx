@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { STATIC_EXPORT } from "@/lib/build-mode";
+import { NOINDEX } from "@/lib/build-mode";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -25,7 +25,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   // Belt and braces with robots.txt: a disallowed page can still be indexed from
   // external links, but a noindex directive on the page itself cannot.
-  ...(STATIC_EXPORT ? { robots: { index: false, follow: false } } : {}),
+  ...(NOINDEX ? { robots: { index: false, follow: false } } : {}),
   metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.name} | Nickel Alloy, Stainless Steel & Titanium Stockholder`,

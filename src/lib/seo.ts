@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { assetPath, STATIC_EXPORT } from "@/lib/build-mode";
+import { assetPath, NOINDEX, STATIC_EXPORT } from "@/lib/build-mode";
 import { CERTIFICATIONS, SITE } from "@/lib/site";
 
 /**
@@ -26,7 +26,18 @@ const MAX_TITLE = 60;
 const MAX_DESCRIPTION = 160;
 
 export function absoluteUrl(path: string): string {
-  return new URL(path, SITE.url).toString();
+  const url = new URL(path, SITE.url);
+
+  // The static export is served with trailing slashes: GitHub Pages answers
+  // /about with a 301 to /about/. A canonical, sitemap entry or schema URL
+  // without the slash would therefore point at a redirect, which Search Console
+  // reports as "Page with redirect" and which makes the indexed URL ambiguous.
+  // Files (anything with an extension) are left alone.
+  if (STATIC_EXPORT && !url.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(url.pathname)) {
+    url.pathname += "/";
+  }
+
+  return url.toString();
 }
 
 /** Trim to a word boundary rather than mid-word, and only when actually over. */
@@ -67,13 +78,13 @@ export function buildMetadata({
   const fullTitle = `${pageTitle}${TITLE_SUFFIX}`;
   const desc = clamp(description, MAX_DESCRIPTION);
   // Every page gets a share image: the page's own where one was passed, the
-  // generated brand card otherwise — see app/og-default/route.tsx for why that
+  // generated brand card otherwise — see app/og-default.png/route.tsx for why that
   // is a plain route rather than an opengraph-image.tsx file.
   //
   // assetPath() only on the fallback: an explicit ogImage already comes from
   // images.ts, which applies it once at the source (based()). Applying it again
   // here would double the deployment base path on the static preview build.
-  const images = [{ url: absoluteUrl(ogImage ?? assetPath("/og-default")) }];
+  const images = [{ url: absoluteUrl(ogImage ?? assetPath("/og-default.png")) }];
 
   return {
     title: fullTitle,
@@ -81,7 +92,7 @@ export function buildMetadata({
     alternates: { canonical: url },
     // The static preview is a public copy of every page. Whatever the page asks
     // for, it must never be indexable, or it competes with the real domain.
-    robots: STATIC_EXPORT
+    robots: NOINDEX
       ? { index: false, follow: false }
       : noindex
         ? { index: false, follow: true }

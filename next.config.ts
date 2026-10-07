@@ -20,6 +20,8 @@ const CSP = [
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
   "connect-src 'self' https://*.supabase.co",
+  // The office map on /contact is a Google Maps embed.
+  "frame-src https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -102,7 +104,9 @@ const nextConfig: NextConfig = {
 function staticConfig(): NextConfig {
   // Drop the server-only keys rather than leaving them to be ignored, which is
   // what Next warns about during an export build.
-  const { redirects: _redirects, headers: _headers, ...rest } = nextConfig;
+  const rest: NextConfig = { ...nextConfig };
+  delete rest.redirects;
+  delete rest.headers;
   return { ...rest, ...staticExportConfig };
 }
 

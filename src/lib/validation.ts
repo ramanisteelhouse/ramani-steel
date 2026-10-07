@@ -109,4 +109,26 @@ export const MIN_FILL_SECONDS = 3;
 
 export type InquiryResult =
   | { ok: true; message: string }
-  | { ok: false; message: string; fieldErrors?: Record<string, string> };
+  | {
+      ok: false;
+      message: string;
+      fieldErrors?: Record<string, string>;
+      /**
+       * What the buyer typed, sent back with a validation error.
+       *
+       * The forms are uncontrolled, and React 19 resets an uncontrolled form once
+       * its action finishes — success or not. Without this, one mistyped email
+       * clears every other field and the buyer has to start again, which is a
+       * lost enquiry. The forms feed these back in as each field's defaultValue.
+       */
+      values?: Record<string, string>;
+    };
+
+/** The text fields of a submitted form, minus the honeypot, for echoing back. */
+export function submittedValues(formData: FormData): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (const [key, value] of formData.entries()) {
+    if (typeof value === "string" && key !== "website") values[key] = value;
+  }
+  return values;
+}

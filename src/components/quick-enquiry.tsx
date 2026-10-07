@@ -6,7 +6,7 @@ import { submitInquiry } from "@/lib/actions";
 import type { InquiryResult } from "@/lib/validation";
 import { cx } from "@/components/ui";
 import { ContactPanel } from "@/components/contact-panel";
-import { STATIC_EXPORT } from "@/lib/build-mode";
+import { FORMS_UNAVAILABLE } from "@/lib/build-mode";
 
 /**
  * Two-field enquiry CTA.
@@ -24,14 +24,14 @@ import { STATIC_EXPORT } from "@/lib/build-mode";
  * grade, size and tolerance up front.
  */
 /**
- * The enquiry CTA, or a contact panel where no server exists to receive it.
+ * The enquiry CTA, or a phone/email panel while the database function that
+ * receives static-site enquiries has not been switched on (see build-mode.ts).
  *
  * The branch lives in a wrapper rather than inside the form so the form's hooks
- * are never called conditionally. See build-mode.ts for why the static export
- * cannot post to a server action.
+ * are never called conditionally.
  */
 export function QuickEnquiry(props: Parameters<typeof QuickEnquiryForm>[0]) {
-  if (STATIC_EXPORT) {
+  if (FORMS_UNAVAILABLE) {
     return (
       <ContactPanel
         productName={props.productName}
@@ -103,6 +103,11 @@ function QuickEnquiryForm({
 
   const errors = state?.fieldErrors ?? {};
 
+  // Typed values handed back with a validation error — React 19 resets an
+  // uncontrolled form after its action, even a failed one, which would otherwise
+  // clear both fields on a single mistake. See InquiryResult.values.
+  const kept = (name: string) => (state && !state.ok ? state.values?.[name] : undefined);
+
   return (
     <form
       ref={formRef}
@@ -134,6 +139,7 @@ function QuickEnquiryForm({
       <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
         <QuickField
           name="fullName"
+          defaultValue={kept("fullName")}
           label="Your name"
           autoComplete="name"
           error={errors.fullName}
@@ -141,6 +147,7 @@ function QuickEnquiryForm({
         />
         <QuickField
           name="phone"
+          defaultValue={kept("phone")}
           label="Mobile number"
           type="tel"
           inputMode="tel"

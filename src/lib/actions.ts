@@ -8,6 +8,7 @@ import {
   inquirySchema,
   isFreeEmailDomain,
   MIN_FILL_SECONDS,
+  submittedValues,
   type InquiryResult,
 } from "@/lib/validation";
 
@@ -73,6 +74,7 @@ export async function submitInquiry(
       ok: false,
       message: "Please check the highlighted fields.",
       fieldErrors,
+      values: submittedValues(formData),
     };
   }
 

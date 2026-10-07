@@ -70,9 +70,9 @@ exist yet or is private and the local git has no credentials for it. See Risk R7
 | Database | **Supabase Postgres** — new project | See section 5 |
 | Auth (admin only) | **Supabase Auth** + RLS | Replaces the hand-rolled JWT/bcrypt scheme on the sibling |
 | Storage | **Supabase Storage** | Product images, certificates, datasheets |
-| Forms | Next.js **Server Actions** + Zod | Server-side validation, no public write path to the DB |
+| Forms | Browser → Postgres function `submit_enquiry()` | Validation and rate limiting live in the database (migration 0005), the only write the public key has. Originally Server Actions; changed when hosting moved to GitHub Pages, which has no server |
 | Email | **Resend** (provider-agnostic adapter) | Transactional; swap by changing one module |
-| Hosting | **Vercel** | Matches the sibling; ISR and image optimization are first-class |
+| Hosting | **GitHub Pages** (static export) + GoDaddy DNS | No hosting company in the path: code, build and hosting are all GitHub. See `DEPLOYMENT.md` |
 | Testing | **Vitest** + **Playwright** | Playwright already used on the sibling |
 
 ### Why Next.js rather than copying the sibling's Vite + Express SPA
@@ -237,7 +237,7 @@ Summarized here, detailed in `SEO_STRATEGY.md`.
 | Admin | Supabase Auth, allowlisted emails, `admin` role claim checked in middleware. |
 | Uploads | Admin-only, MIME and size validated, served from Storage. |
 | Headers | CSP, HSTS, X-Frame-Options, Referrer-Policy via middleware. |
-| Secrets | Vercel env vars. Only `NEXT_PUBLIC_*` reach the browser. |
+| Secrets | GitHub Actions secrets/variables. The static site holds no secret: the browser only ever has the public (anon) key, which the database restricts. |
 
 ---
 
@@ -252,9 +252,10 @@ it already reads. No event fires unless the user actually performed the action.
 
 ## 10. Deployment architecture
 
-GitHub → Vercel. Preview deployment per PR, production on `main`. Supabase migrations are SQL files
-in `supabase/migrations/`, applied to staging first. Rollback is a Vercel instant rollback plus a
-down migration.
+GitHub Actions builds the static export and publishes it to a GitHub Pages repository; the domain is a
+GoDaddy DNS record pointing at it. See `DEPLOYMENT.md` for setup, going live and the trade-offs of a
+static host. Supabase migrations are SQL files in `supabase/migrations/`, applied by hand in the SQL
+editor. Rollback is re-running the workflow on an earlier commit.
 
 ---
 
