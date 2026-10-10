@@ -1,0 +1,96 @@
+# Build the site and publish it to GitHub Pages.
+#
+# Everything here runs on GitHub. The only actions used are GitHub's own
+# (checkout, setup-node); the build is `next build` and the publish is
+# scripts/publish-pages.mjs. No hosting company is involved.
+#
+# One-time setup, and how to switch the live site on, is in DEPLOYMENT.md.
+#
+# What triggers a run:
+#   - a push to main                   -> rebuilds whatever DEPLOY_TARGET says
+#   - twice a week, on a schedule      -> rebuilds from the database, so edits made
+#                                         in Supabase reach the site, and the
+#                                         request keeps the free-plan database
+#                                         from pausing after a week of silence
+#   - "Run workflow" in the Actions tab -> lets you pick preview or production
+#
+# DEPLOY_TARGET is a repository variable. It is "preview" (a hidden review copy
+# that search engines are told to ignore) until you set it to "production", so a
+# push can never put the live domain on a half-finished site by accident.
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1,4" # 03:17 UTC Monday and Thursday
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to publish"
+        type: choice
+        options: [preview, production]
+        default: preview
+
+# One deploy at a time; a newer push replaces one still running.
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      TARGET: ${{ inputs.target || vars.DEPLOY_TARGET || 'preview' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # 24, matching the version this was developed and tested on:
+          # build-static.mjs imports a .ts file directly, which needs the
+          # type-stripping built into current Node.
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint and type-check
+        run: |
+          npx tsc --noEmit
+          npm run lint
+
+      # Public values by design: the anon key can only read published rows and
+      # call the enquiry function, both enforced inside the database.
+      - name: Build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_STATIC_FORMS: ${{ vars.NEXT_PUBLIC_STATIC_FORMS }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+          NEXT_PUBLIC_GSC_VERIFICATION: ${{ vars.NEXT_PUBLIC_GSC_VERIFICATION }}
+        run: node scripts/build-static.mjs "$TARGET"
+
+      - name: Publish
+        env:
+          PAGES_DEPLOY_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+          PREVIEW_REPO: ${{ vars.PAGES_REPO_PREVIEW || 'ramanisteelhouse/ramani-steel-preview' }}
+          PRODUCTION_REPO: ${{ vars.PAGES_REPO_PRODUCTION }}
+        run: |
+          if [ "$TARGET" = "production" ]; then
+            if [ -z "$PRODUCTION_REPO" ]; then
+              echo "PAGES_REPO_PRODUCTION is not set — see DEPLOYMENT.md." >&2
+              exit 1
+            fi
+            node scripts/publish-pages.mjs "$PRODUCTION_REPO"
+          else
+            node scripts/publish-pages.mjs "$PREVIEW_REPO"
+          fi
