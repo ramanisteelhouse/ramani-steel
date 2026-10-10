@@ -63,7 +63,7 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
       "Aerospace material is bought on strength-to-weight, high-temperature performance and, above all, traceability. Ramani Steel House is certified to AS9120:2018, the quality management standard written specifically for aerospace stockist distributors.",
     keyGrades: [
       { slug: "titanium-grade-5", why: "Airframe structures, engine components and fasteners where strength-to-weight decides." },
-      { slug: "titanium-grade-9", why: "Hydraulic and fuel-line tubing, where cold formability matters." },
+      { slug: "titanium-grade-9", why: "Cold-formed aerospace components, where cold formability matters." },
       { slug: "inconel-718", why: "Gas turbine discs, shafts, casings and high-strength fasteners." },
       { slug: "inconel-625", why: "Exhaust systems and ducting exposed to heat and corrosion." },
       { slug: "hastelloy-x", why: "Combustors, transition ducts and afterburner components." },

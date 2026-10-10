@@ -20,6 +20,7 @@ import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PRODUCT_FORMS } from "@/lib/site";
+import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 
 type Params = { params: Promise<{ category: string }> };
 
@@ -135,6 +136,45 @@ export default async function CategoryPage({ params }: Params) {
               </figure>
             ))}
           </div>
+        </Section>
+      )}
+
+      {/*
+        Titanium by form.
+
+        A buyer looking for titanium searches for the form — "titanium sheet
+        supplier", "titanium round bar stockist" — before the grade. Each card goes
+        to a page that answers for that form: standard, sizes, weight, uses.
+      */}
+      {category.slug === "titanium" && (
+        <Section tone="subtle" className={gallery.length > 0 ? "" : "pt-0"}>
+          <h2 className="text-2xl font-bold text-steel-900">Titanium by form</h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            We supply titanium as sheet, plate and round bar. Choose the form for its
+            standard, sizes, weight chart and the grades that come in it.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            {TITANIUM_FORM_SLUGS.map((slug) => {
+              const form = TITANIUM_FORMS[slug];
+              return (
+                <li key={slug}>
+                  <Link
+                    href={titaniumFormPath(slug)}
+                    className="flex h-full flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-brand-400"
+                  >
+                    <span className="text-lg font-semibold text-steel-900">{form.plural}</span>
+                    <span className="mt-1 text-sm text-muted">
+                      {form.astm} / {form.asme}
+                    </span>
+                    <span className="mt-3 text-sm leading-relaxed text-muted">
+                      {form.whatIs[0].split(". ")[0]}.
+                    </span>
+                    <span className="mt-4 text-sm font-semibold text-brand-700">View {form.plural.toLowerCase()} →</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </Section>
       )}
 

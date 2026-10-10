@@ -170,6 +170,19 @@ export const SOURCING_COUNTRIES = [
   "Netherlands", "Belgium", "France", "United Kingdom", "Finland", "Italy",
 ] as const;
 
+/**
+ * The forms a family is supplied in, where the business has said so.
+ *
+ * Titanium is supplied as sheet, plate and round bar — confirmed by the owner —
+ * and not as pipe or tube, which the catalogue-wide list below might otherwise
+ * suggest. Where a family appears here these override the forms read from the
+ * product file, because that file is a record of sizes once listed, not a
+ * statement of what is sold. Families not listed keep using the product file.
+ */
+export const FAMILY_SALE_FORMS: Record<string, readonly string[]> = {
+  titanium: ["Sheet", "Plate", "Round Bar"],
+};
+
 /** Product forms, from the brochure. */
 export const PRODUCT_FORMS = [
   "Sheets", "Plates", "Coil", "Round Bars", "Flat Bars",

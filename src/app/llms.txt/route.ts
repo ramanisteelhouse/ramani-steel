@@ -1,5 +1,6 @@
 import { getIndustries, getProducts, getTopCategories, productPath } from "@/lib/data";
 import { absoluteUrl } from "@/lib/seo";
+import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 import { CERTIFICATIONS, SITE, yearsInBusiness } from "@/lib/site";
 
 // Generated at build time, never per request.
@@ -43,6 +44,13 @@ export async function GET() {
     .map((p) => `- [${p.name}](${absoluteUrl(productPath(p))})${p.uns ? ` — UNS ${p.uns}` : ""}`)
     .join("\n");
 
+  // Titanium is sold by form — sheet, plate, round bar — and a buyer or an assistant
+  // asking for one is best sent to the page that answers for that form.
+  const titaniumFormLines = TITANIUM_FORM_SLUGS.map((slug) => {
+    const form = TITANIUM_FORMS[slug];
+    return `- [${form.plural}](${absoluteUrl(titaniumFormPath(slug))}): ${form.astm} / ${form.asme}, sizes, weight chart, grades`;
+  }).join("\n");
+
   const body = `# ${SITE.name}
 
 > Importer, stockholder, exporter and distributor of nickel alloys, stainless
@@ -82,6 +90,12 @@ ${certified}
 ## Product categories
 
 ${categoryLines}
+
+## Titanium by form
+
+Titanium is supplied as sheet, plate and round bar. It is not supplied as pipe or tube.
+
+${titaniumFormLines}
 
 ## Industries served
 

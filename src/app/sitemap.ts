@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import {
   getCategories, getIndustries, getProducts, productPath,
 } from "@/lib/data";
-import { categoryPhotos, productPhotos } from "@/lib/images";
+import { categoryPhotos, productPhotos, titaniumFormPhotos } from "@/lib/images";
+import { TITANIUM_FORM_SLUGS, titaniumFormPath } from "@/lib/titanium-forms";
 import { absoluteUrl } from "@/lib/seo";
 
 // Static export needs this stated explicitly: the route is generated at build
@@ -73,6 +74,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...(photos ? { images: photos.images.map((img) => absoluteUrl(img.src)) } : {}),
       };
     }),
+    // Fixed pages, so no database timestamp — they take build time like the
+    // other static routes above.
+    ...TITANIUM_FORM_SLUGS.map((slug) => ({
+      url: absoluteUrl(titaniumFormPath(slug)),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      images: (titaniumFormPhotos(slug)?.images ?? []).map((img) => absoluteUrl(img.src)),
+    })),
     ...industries.map((i) => ({
       url: absoluteUrl(`/industries/${i.slug}`),
       lastModified: dateOf(i.updatedAt),

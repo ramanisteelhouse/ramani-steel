@@ -3,13 +3,13 @@ import { assetPath } from "@/lib/build-mode";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import type { ReactNode } from "react";
 
 import { gradeAnswer } from "@/lib/answers";
 import { BAR_FINISHES, hasBarForm } from "@/lib/bar-finishes";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand, StickyEnquiryBar } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
+import { DataTable, PageSection } from "@/components/spec-blocks";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import {
   ButtonLink, Designation, Notice, Section, SectionHeading, SpecTable,
@@ -31,8 +31,9 @@ import {
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { gradeSpec } from "@/lib/specs";
 import {
-  CERTIFICATIONS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES,
+  CERTIFICATIONS, FAMILY_SALE_FORMS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES,
 } from "@/lib/site";
+import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 
 type Params = { params: Promise<{ category: string; product: string }> };
 
@@ -59,17 +60,31 @@ function describe(
   standards: string[],
 ): string {
   const unsPart = uns ? ` (UNS ${uns})` : "";
-  // Two forms only. Listing all five produced "in sheet, plate, sheet (2b
-  // finish), cold rolled, coil", which reads badly and pushes the useful part of
-  // the description past the SERP cutoff.
+  // Two forms from a stock-derived list: listing all five produced "in sheet,
+  // plate, sheet (2b finish), cold rolled, coil", which reads badly and pushes the
+  // useful part of the description past the SERP cutoff. A confirmed list of
+  // three or fewer is clean, so it is used whole.
+  const shown = forms.length <= 3 ? forms : forms.slice(0, 2);
   const formPart =
-    forms.length > 0 ? ` in ${forms.slice(0, 2).join(" and ").toLowerCase()}` : "";
+    shown.length > 0
+      ? ` in ${
+          shown.length > 1
+            ? `${shown.slice(0, -1).join(", ")} and ${shown[shown.length - 1]}`
+            : shown[0]
+        }`.toLowerCase()
+      : "";
   const standardPart = standards.length > 0 ? ` to ${standards[0]}` : "";
   return `${name}${unsPart}${formPart}${standardPart} from ${SITE.name}, importer and stockholder in Mumbai since ${SITE.foundedYear}. Request current sizes, stock and pricing.`;
 }
 
-/** The distinct product forms we have size data for, in listed order. */
-function stockedForms(slug: string): string[] {
+/**
+ * The forms to name for a grade: the family's confirmed sale forms where the
+ * business has given them (see FAMILY_SALE_FORMS), otherwise the distinct forms
+ * the product file has size data for, in listed order.
+ */
+function stockedForms(slug: string, categorySlug: string): string[] {
+  const confirmed = FAMILY_SALE_FORMS[categorySlug];
+  if (confirmed) return [...confirmed];
   const spec = gradeSpec(slug);
   if (!spec) return [];
   return [...new Set(spec.sizes.map((s) => s.form))];
@@ -82,7 +97,17 @@ function stockedForms(slug: string): string[] {
  * than a product form (powder rows hold the AM process). A form the name already
  * carries is never repeated: "Plain Nickel Strip Strip" is the bug this prevents.
  */
-function headlineForms(name: string, slug: string, forms: string[]): string[] {
+function headlineForms(
+  name: string,
+  slug: string,
+  forms: string[],
+  categorySlug: string,
+): string[] {
+  // A confirmed list is already the headline: no filtering of processing routes,
+  // no cap at two.
+  if (FAMILY_SALE_FORMS[categorySlug]) {
+    return forms.filter((f) => !name.toLowerCase().includes(f.toLowerCase()));
+  }
   const spec = gradeSpec(slug);
   if (spec && "seoForm" in spec) {
     return spec.seoForm ? [spec.seoForm] : [];
@@ -106,12 +131,30 @@ function headlineForms(name: string, slug: string, forms: string[]): string[] {
  * Every ranking reference page reviewed converges on grade + form + role +
  * location. The richest variant that fits the budget wins; see seo-title.ts.
  */
-function titleFor(name: string, slug: string, forms: string[]): string {
-  const [primary] = headlineForms(name, slug, forms);
+function titleFor(name: string, slug: string, forms: string[], categorySlug: string): string {
+  const all = headlineForms(name, slug, forms, categorySlug);
+  const [primary] = all;
+
+  // Where the family has a confirmed list, lead with every form: the grade page is
+  // one buyers reach from "titanium grade 2 round bar" as readily as from "...
+  // sheet", and a title naming one form leaves the others to the body copy.
+  // "Mumbai" is kept ahead of "Supplier" — see seo-title.ts for the order.
+  const multi =
+    FAMILY_SALE_FORMS[categorySlug] && all.length > 1
+      ? [`${name} ${joinForms(all)} Stockist in Mumbai`, `${name} ${joinForms(all)} Stockist India`]
+      : [];
+
   return fitTitle([
+    ...multi,
     ...(primary ? supplierTitles(`${name} ${primary}`) : []),
     ...supplierTitles(name),
   ]);
+}
+
+/** "Sheet", "Sheet & Plate", "Sheet, Plate & Round Bar". */
+function joinForms(forms: string[]): string {
+  if (forms.length <= 1) return forms[0] ?? "";
+  return `${forms.slice(0, -1).join(", ")} & ${forms[forms.length - 1]}`;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -119,12 +162,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = await getProduct(productSlug);
   if (!product) return {};
 
-  const forms = stockedForms(product.slug);
+  const forms = stockedForms(product.slug, product.categorySlug);
   const spec = gradeSpec(product.slug);
   const photos = productPhotos(product.slug, product.categorySlug);
 
   return buildMetadata({
-    title: titleFor(product.name, product.slug, forms),
+    title: titleFor(product.name, product.slug, forms, product.categorySlug),
     description: describe(product.name, product.uns, forms, spec?.standards ?? []),
     path: productPath(product),
     ogImage: photos?.images[0]?.src ?? null,
@@ -166,8 +209,8 @@ export default async function ProductPage({ params }: Params) {
   const spec = gradeSpec(product.slug);
   const std = materialStandard(product.slug);
   const photos = productPhotos(product.slug, product.categorySlug);
-  const forms = stockedForms(product.slug);
-  const h1Forms = headlineForms(product.name, product.slug, forms);
+  const forms = stockedForms(product.slug, product.categorySlug);
+  const h1Forms = headlineForms(product.name, product.slug, forms, product.categorySlug);
   const description = describe(product.name, product.uns, forms, spec?.standards ?? []);
 
   // Every true name for this material — the names buyers actually type. See
@@ -305,7 +348,7 @@ export default async function ProductPage({ params }: Params) {
             <SectionHeading
               as="h1"
               eyebrow={`Supplier & stockist · ${categoryName}`}
-              title={h1Forms.length > 0 ? `${product.name} ${h1Forms.join(" & ")}` : product.name}
+              title={h1Forms.length > 0 ? `${product.name} ${joinForms(h1Forms)}` : product.name}
               description={description}
             />
 
@@ -427,6 +470,28 @@ export default async function ProductPage({ params }: Params) {
                     The same material under the names and designations buyers order
                     it by. Quote any one of them and we will supply against it.
                   </p>
+                </div>
+              )}
+
+              {/* Titanium is bought by form first: send the buyer to the page that
+                  answers for the form, with this grade among its rows. */}
+              {product.categorySlug === "titanium" && (
+                <div className="mt-6">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    {product.name} by form
+                  </p>
+                  <ul className="mt-2.5 flex flex-wrap gap-2">
+                    {TITANIUM_FORM_SLUGS.map((slug) => (
+                      <li key={slug}>
+                        <Link
+                          href={titaniumFormPath(slug)}
+                          className="inline-block rounded-md border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:border-brand-400"
+                        >
+                          {TITANIUM_FORMS[slug].plural}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
@@ -782,88 +847,5 @@ export default async function ProductPage({ params }: Params) {
 
       <StickyEnquiryBar label={product.name} />
     </>
-  );
-}
-
-/**
- * A titled, anchor-addressable block. `scroll-mt` keeps the heading clear of the
- * sticky header when reached from the table of contents.
- */
-function PageSection({
-  id,
-  title,
-  children,
-}: {
-  id: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="scroll-mt-28 text-xl font-bold text-steel-900">
-        {title}
-      </h2>
-      <div className="mt-4">{children}</div>
-    </section>
-  );
-}
-
-/** Striped data table that scrolls inside itself on narrow screens. */
-function DataTable({
-  caption,
-  head,
-  rows,
-  minWidth,
-  numeric = false,
-}: {
-  caption: string;
-  head: string[];
-  rows: string[][];
-  minWidth?: string;
-  /** Monospace the value cells so digits align in columns. */
-  numeric?: boolean;
-}) {
-  return (
-    <div className="table-scroll rounded-lg border border-line">
-      <table
-        className="w-full border-collapse text-left text-sm"
-        style={minWidth ? { minWidth } : undefined}
-      >
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="border-b border-line bg-surface-subtle">
-            {head.map((h) => (
-              <th key={h} scope="col" className="px-4 py-3 font-semibold text-steel-800">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={row[0]} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
-              {row.map((cell, j) =>
-                j === 0 ? (
-                  <th
-                    key={j}
-                    scope="row"
-                    className="border-b border-line px-4 py-3 font-medium text-steel-900"
-                  >
-                    {cell}
-                  </th>
-                ) : (
-                  <td
-                    key={j}
-                    className={`border-b border-line px-4 py-3 text-ink ${numeric ? "designation" : ""}`}
-                  >
-                    {cell}
-                  </td>
-                ),
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }

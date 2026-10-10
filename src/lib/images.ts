@@ -63,7 +63,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
     { src: "/images/products/titanium-2.webp", thumb: "/images/products/titanium-2-sm.webp",
       alt: "Titanium round bar ends showing grade marking" },
     { src: "/images/products/titanium-3.webp", thumb: "/images/products/titanium-3-sm.webp",
-      alt: "Titanium sheet stock" },
+      alt: "Titanium round bar with its end marked for grade identification" },
   ],
   "stainless-steel": [
     { src: "/images/products/stainless-steel-1.webp", thumb: "/images/products/stainless-steel-1-sm.webp",
@@ -169,9 +169,18 @@ export function productImage(
 
 export type PhotoScope = "grade" | "family" | "stock" | "illustrative";
 
+/**
+ * A grade photograph, as a plain path in public/.
+ *
+ * No assetPath() here, deliberately. Every accessor below runs its results
+ * through based(), which applies the deployment base path once; applying it here
+ * too put it on twice, so on the sub-path preview these images requested
+ * /ramani-steel-preview/ramani-steel-preview/images/... and 404'd. It never showed
+ * locally or on a root-domain build, where the base path is empty.
+ */
 const grade = (slug: string, n: number, alt: string): ProductImage => ({
-  src: assetPath(`/images/grades/${slug}-${n}.webp`),
-  thumb: assetPath(`/images/grades/${slug}-${n}-sm.webp`),
+  src: `/images/grades/${slug}-${n}.webp`,
+  thumb: `/images/grades/${slug}-${n}-sm.webp`,
   alt,
 });
 
@@ -209,6 +218,16 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
     grade("hastelloy-c22", 1, "Hastelloy C22 round bars in stock"),
     grade("hastelloy-c22", 2, "Hastelloy C22 coil packed for despatch"),
   ],
+  // Titanium: photographs from the company's own sheet and bar folders, each
+  // grade-marked in the frame (hand-written on the plate or the bar end) or named
+  // for its grade in the source file.
+  "titanium-grade-2": [
+    grade("titanium-grade-2", 1, "Grade 2 titanium sheet on the stock rack, marked Ti Gr 2 and 1.5 mm × 1250 × 1500 by hand"),
+    grade("titanium-grade-2", 2, "Grade 2 titanium sheets on the stock rack, grade marked by hand"),
+  ],
+  "titanium-grade-4": [grade("titanium-grade-4", 1, "Grade 4 titanium sheets stacked, the grade written on each")],
+  "titanium-grade-5": [grade("titanium-grade-5", 1, "Grade 5 titanium round bars, ground bright")],
+  "titanium-grade-7": [grade("titanium-grade-7", 1, "Grade 7 titanium round bar with its end marked Gr 7")],
   "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder")],
   "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder")],
   "powder-h13": [grade("powder-h13", 1, "H13 tool steel metal powder")],
@@ -216,6 +235,43 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "powder-inconel-718": [grade("powder-inconel-718", 1, "Inconel 718 nickel alloy metal powder")],
   "powder-ms1": [grade("powder-ms1", 1, "MS1 maraging steel metal powder")],
 };
+
+/**
+ * Photographs for a titanium form page — sheet, plate or round bar — with the
+ * caption that says exactly what they show.
+ *
+ * None of the family photographs fit: all three titanium category images are
+ * round bar, and one of them was captioned "sheet stock". These come from the
+ * company's own folders. Plate has no photograph of its own, and the caption says
+ * so rather than passing sheet off as plate.
+ */
+const TITANIUM_SHEET_GAUGE = grade(
+  "titanium-sheet-gauge", 1, "Thin-gauge titanium sheet unrolled from a coil",
+);
+
+const TITANIUM_FORM_PHOTOS: Record<string, { images: ProductImage[]; caption: string }> = {
+  "titanium-sheets": {
+    images: [GRADE_IMAGES["titanium-grade-2"][0], TITANIUM_SHEET_GAUGE],
+    caption:
+      "Titanium sheet from our stock — Grade 2 on the racks, and thin-gauge sheet unrolled from a coil.",
+  },
+  "titanium-plates": {
+    images: [GRADE_IMAGES["titanium-grade-4"][0]],
+    caption:
+      "Flat titanium stock on our racks — Grade 4 sheets shown. A photograph of heavy plate on its own is not yet available.",
+  },
+  "titanium-round-bars": {
+    images: [GRADE_IMAGES["titanium-grade-7"][0], GRADE_IMAGES["titanium-grade-5"][0]],
+    caption: "Titanium round bar from our stock — Grade 7 with its end marked, and ground Grade 5 bars.",
+  },
+};
+
+export function titaniumFormPhotos(
+  slug: string,
+): { images: ProductImage[]; caption: string } | null {
+  const set = TITANIUM_FORM_PHOTOS[slug];
+  return set ? { images: set.images.map(based), caption: set.caption } : null;
+}
 
 /** Sub-families with no photographs of their own borrow their parent's. */
 const FAMILY_FALLBACK: Record<string, string> = {

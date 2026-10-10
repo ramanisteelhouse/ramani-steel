@@ -101,6 +101,18 @@ const GRADE_PHOTOS = {
     `${PHOTOS}/Hastelloy/Hestelloy Round Bars - Watermark/Hastelloy C22 (2).jpg`,
     `${ASSETS}/hastelloy/hast_c22_coil.jpg`,
   ],
+  // Titanium. Each is grade-marked in the frame or named for its grade in the
+  // source folder. Two sources are RSH-watermarked; "Titanium Sheets - Raw" is the
+  // unbranded original, which this site may use (Aurico-marked files may not).
+  "titanium-grade-2": [
+    `${PHOTOS}/Titanium/Coils, Precision Strip Coils/Titanium Sheets - watermark/Titanium Gr 2 - Sheets.png`,
+    `${PHOTOS}/Titanium/Coils, Precision Strip Coils/Titanium Sheets - watermark/Titanium Gr-2 Sheets.png`,
+  ],
+  "titanium-grade-4": [`${PHOTOS}/Titanium/Coils, Precision Strip Coils/Titanium Sheets - Raw/Titanium- Grade-4-sheets.jpeg`],
+  "titanium-grade-5": [`${PHOTOS}/Titanium/Ti Rods All Grade -RSH Watermark/Ti Grade 5 Round Bar.jpeg`],
+  "titanium-grade-7": [`${PHOTOS}/Titanium/Ti Rods All Grade -RSH Watermark/Ti gr 7 Round Bar.jpg`],
+  // Not a grade: thin sheet unrolled from a coil, for the titanium sheets page.
+  "titanium-sheet-gauge": [`${PHOTOS}/Titanium/Coils, Precision Strip Coils/Titanium Sheets - RSH watermarked/Titanium coil all grade (5).jpg`],
   "powder-alsi10mg": [`${ASSETS}/powder/alsi10mg_1.png`],
   "powder-cpti-gr2": [`${ASSETS}/powder/cpti_gr2_1.png`],
   "powder-h13": [`${ASSETS}/powder/h13_1.png`],

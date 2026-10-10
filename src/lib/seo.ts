@@ -388,3 +388,29 @@ export function definedTermSetSchema(input: {
     })),
   };
 }
+
+/**
+ * An ordered list of pages — the grades a form page lists.
+ *
+ * Tells a search engine that this page is a hub for these specific URLs, which is
+ * what a form page is: "titanium sheets" pointing at the grade pages that carry
+ * the detail.
+ */
+export function itemListSchema(input: {
+  name: string;
+  path: string;
+  items: { name: string; path: string }[];
+}): JsonLd {
+  return {
+    "@type": "ItemList",
+    "@id": `${absoluteUrl(input.path)}#list`,
+    name: input.name,
+    numberOfItems: input.items.length,
+    itemListElement: input.items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}

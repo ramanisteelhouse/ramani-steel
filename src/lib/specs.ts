@@ -93,7 +93,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
     applications: [
       { sector: "Chemical processing", detail: "Heat exchangers, reactor vessels, columns and piping in chloride and oxidising acid service." },
       { sector: "Desalination", detail: "Plate and tubular heat exchangers, where seawater would rapidly attack stainless." },
-      { sector: "Power generation", detail: "Surface condenser tubing and tube sheets on coastal and estuarine plant." },
+      { sector: "Power generation", detail: "Condenser tube sheets and water-box plate on coastal and estuarine plant." },
       { sector: "Oil & gas", detail: "Heat exchangers and piping in offshore process duty." },
     ],
     faqs: [
@@ -218,12 +218,12 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
   "titanium-grade-9": {
     alsoKnownAs: "Ti-3Al-2.5V",
     character:
-      "A lean alpha-beta alloy with roughly half the alloy content of Grade 5. It is considerably stronger than the commercially pure grades while remaining cold-formable, which makes it the usual titanium alloy for seamless tubing.",
+      "A lean alpha-beta alloy with roughly half the alloy content of Grade 5. It is considerably stronger than the commercially pure grades while remaining cold-formable, which makes it a common choice where parts are cold formed or drawn.",
     standards: ["ASTM B265", "ASTM B348"],
     sizes: [],
     applications: [
-      { sector: "Aerospace", detail: "Hydraulic and fuel-line tubing, where cold formability and strength-to-weight both matter." },
-      { sector: "Sports equipment", detail: "Bicycle frames and golf shafts drawn from tube." },
+      { sector: "Aerospace", detail: "Cold-formed aerospace components, where cold formability and strength-to-weight both matter." },
+      { sector: "Sports equipment", detail: "Bicycle frames and golf shafts, where light weight and fatigue strength matter." },
       { sector: "Medical", detail: "Instruments and components that need more strength than CP grades." },
     ],
   },
@@ -235,7 +235,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
     standards: ["ASTM B265", "ASTM B348"],
     sizes: [],
     applications: [
-      { sector: "Heat exchangers", detail: "Plates and tubing in hot brine and chloride service prone to crevice attack." },
+      { sector: "Heat exchangers", detail: "Plates in hot brine and chloride service prone to crevice attack." },
       { sector: "Chemical processing", detail: "Vessels and piping at temperatures where Grade 2 would suffer crevice corrosion." },
       { sector: "Marine & offshore", detail: "Hot seawater and brine systems." },
     ],

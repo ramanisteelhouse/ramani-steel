@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 import { VERIFIED_LISTINGS, SITE, TRADEMARK_DISCLAIMER, yearsInBusiness } from "@/lib/site";
 import { getTopCategories, getIndustries } from "@/lib/data";
 
@@ -64,6 +65,13 @@ export async function SiteFooter() {
                 {c.name}
               </FooterLink>
             ))}
+            {/* Titanium is bought by form; these are links to the pages for each,
+                present on every page of the site. */}
+            {TITANIUM_FORM_SLUGS.map((slug) => (
+              <FooterLink key={slug} href={titaniumFormPath(slug)}>
+                {TITANIUM_FORMS[slug].plural}
+              </FooterLink>
+            ))}
           </FooterColumn>
 
           <FooterColumn title="Industries">
@@ -77,9 +85,8 @@ export async function SiteFooter() {
           <FooterColumn title="Company">
             <FooterLink href="/about">About us</FooterLink>
             <FooterLink href="/quality">Quality &amp; certifications</FooterLink>
-              <FooterLink href="/glossary">Glossary</FooterLink>
+            <FooterLink href="/glossary">Glossary</FooterLink>
             <FooterLink href="/infrastructure">Capability</FooterLink>
-            <FooterLink href="/resources">Resources</FooterLink>
             <FooterLink href="/contact">Contact</FooterLink>
             <FooterLink href="/request-quote">Request a quote</FooterLink>
           </FooterColumn>

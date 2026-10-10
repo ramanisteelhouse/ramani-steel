@@ -538,11 +538,13 @@ const round = (n: number, dp: number) => Number(n.toFixed(dp));
 export function plateWeights(
   densityGcm3: number,
   sheetFormatMm?: { width: number; length: number },
+  /** Thicknesses to chart, in mm. Defaults to the general-purpose list. */
+  thicknessesMm: readonly number[] = PLATE_THICKNESSES_MM,
 ) {
   const sheetAreaM2 = sheetFormatMm
     ? (sheetFormatMm.width / 1000) * (sheetFormatMm.length / 1000)
     : null;
-  return PLATE_THICKNESSES_MM.map((t) => {
+  return thicknessesMm.map((t) => {
     // kg/m² = density (g/cm³) × thickness (mm)
     const perM2 = densityGcm3 * t;
     return {
