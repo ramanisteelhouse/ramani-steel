@@ -26,8 +26,9 @@ export async function SiteFooter() {
           <div>
             <p className="text-lg font-bold text-white">{SITE.name}</p>
             <p className="mt-2 text-sm leading-relaxed text-steel-300">
-              Importer and stockholder of nickel alloys, stainless steel, titanium,
-              duplex and super duplex since {SITE.foundedYear}.
+              Supplier and stockist of nickel alloys, stainless steel, titanium,
+              duplex and super duplex since {SITE.foundedYear}. Manufacturer of
+              nickel strips and busbars.
             </p>
 
             <address className="mt-5 not-italic text-sm leading-relaxed text-steel-300">
