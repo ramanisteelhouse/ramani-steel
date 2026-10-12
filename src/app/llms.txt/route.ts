@@ -53,8 +53,9 @@ export async function GET() {
 
   const body = `# ${SITE.name}
 
-> Importer, stockholder, exporter and distributor of nickel alloys, stainless
-> steel, titanium, duplex and super duplex materials, based in ${SITE.address.city},
+> Supplier, stockist, importer and exporter of nickel alloys, stainless
+> steel, titanium, duplex and super duplex materials, and manufacturer of nickel
+> strips and busbars, based in ${SITE.address.city},
 > India, and trading since ${SITE.foundedYear} — ${yearsInBusiness()} years. Material is supplied
 > from stock and against order, cut to size, with the mill test certificate for
 > the heat supplied.
@@ -62,8 +63,8 @@ export async function GET() {
 ## What this company is
 
 - Trade role: supplier, stockist, stockholder, distributor, importer and exporter.
-  Manufacturing is limited to busbars and sheet metal components; mill products
-  are stocked and distributed, not manufactured here.
+  Manufacturing is limited to nickel strips, busbars and sheet metal components;
+  mill products are stocked and distributed, not manufactured here.
 - Registered address: ${SITE.address.line}, ${SITE.address.city} ${SITE.address.postalCode}, ${SITE.address.state}, ${SITE.address.country}
 - GST: ${SITE.gstNumber ?? "not published"}
 - Importer-Exporter Code: ${SITE.iecCode ?? "not published"}

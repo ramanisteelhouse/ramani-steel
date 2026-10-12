@@ -53,11 +53,15 @@ export async function generateStaticParams() {
  * "Grade 5 titanium plate", not "Grade 5 titanium". The forms are read from the
  * size data rather than hardcoded, so the claim can never outrun the stock file.
  */
+/** Categories the company makes itself (nickel strips and busbars). */
+const MANUFACTURED_CATEGORIES = new Set(["busbars"]);
+
 function describe(
   name: string,
   uns: string | null,
   forms: string[],
   standards: string[],
+  made = false,
 ): string {
   const unsPart = uns ? ` (UNS ${uns})` : "";
   // Two forms from a stock-derived list: listing all five produced "in sheet,
@@ -74,7 +78,7 @@ function describe(
         }`.toLowerCase()
       : "";
   const standardPart = standards.length > 0 ? ` to ${standards[0]}` : "";
-  return `${name}${unsPart}${formPart}${standardPart} from ${SITE.name}, importer and stockholder in Mumbai since ${SITE.foundedYear}. Request current sizes, stock and pricing.`;
+  return `${name}${unsPart}${formPart}${standardPart} from ${SITE.name}, ${made ? "manufacturer and supplier" : "supplier and stockist"} in Mumbai since ${SITE.foundedYear}. Request current sizes, stock and pricing.`;
 }
 
 /**
@@ -168,7 +172,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return buildMetadata({
     title: titleFor(product.name, product.slug, forms, product.categorySlug),
-    description: describe(product.name, product.uns, forms, spec?.standards ?? []),
+    description: describe(product.name, product.uns, forms, spec?.standards ?? [], MANUFACTURED_CATEGORIES.has(product.categorySlug)),
     path: productPath(product),
     ogImage: photos?.images[0]?.src ?? null,
   });
@@ -211,7 +215,7 @@ export default async function ProductPage({ params }: Params) {
   const photos = productPhotos(product.slug, product.categorySlug);
   const forms = stockedForms(product.slug, product.categorySlug);
   const h1Forms = headlineForms(product.name, product.slug, forms, product.categorySlug);
-  const description = describe(product.name, product.uns, forms, spec?.standards ?? []);
+  const description = describe(product.name, product.uns, forms, spec?.standards ?? [], MANUFACTURED_CATEGORIES.has(categorySlug));
 
   // Every true name for this material — the names buyers actually type. See
   // designations.ts; nothing here is invented to widen the net.

@@ -18,9 +18,9 @@ import {
 import { buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Nickel Alloy, Stainless Steel & Titanium Stockholder",
+  title: "Nickel Alloy, Stainless Steel & Titanium Supplier & Stockist",
   description:
-    "Importer and stockholder of nickel alloys, stainless steel, titanium, duplex and super duplex since 1974. Appointed by Nippon Steel Stainless Corporation, Japan. Mumbai.",
+    "Supplier and stockist of nickel alloys, stainless steel, titanium and duplex since 1974, and manufacturer of nickel strips and busbars. Mumbai, India.",
   path: "/",
 });
 
@@ -165,11 +165,12 @@ export default async function HomePage() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-steel-200 md:text-xl">
-              India&rsquo;s leading importer and stockholder of Nickel &amp;
+              India&rsquo;s leading supplier and stockist of Nickel &amp;
               Nickel Alloys, Stainless Steel, Titanium &amp; Titanium Alloys,
               Duplex, Super Duplex and High-Performance Stainless Steel —
               supplying aerospace, oil &amp; gas, chemical, pharmaceutical and EV
-              battery manufacturers from Mumbai.
+              battery manufacturers from Mumbai. We also manufacture nickel
+              strips and busbars.
             </p>
 
             {/*

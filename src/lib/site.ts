@@ -60,8 +60,11 @@ export const SUPPLY_ROLES = [
   "Supplier", "Stockist", "Stockholder", "Distributor", "Importer", "Exporter",
 ] as const;
 
-/** The only scope in which the company manufactures. ISO 9001:2015 certificate. */
-export const MANUFACTURING_SCOPE = "busbars and sheet metal components";
+/**
+ * The only scope in which the company manufactures: the ISO 9001:2015 certificate
+ * names busbars and sheet metal components, and the owner confirms nickel strips.
+ */
+export const MANUFACTURING_SCOPE = "nickel strips, busbars and sheet metal components";
 
 export const SITE = {
   name: "Ramani Steel House",
@@ -70,9 +73,9 @@ export const SITE = {
   foundedYear: 1974,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ramanisteel.com",
 
-  /** Brochure positioning line, verbatim. */
+  /** Brochure positioning line, reworded to "supplier and stockist" at the owner's direction. */
   tagline:
-    "India's leading importer and stockholder of Nickel & Nickel-based Alloys, Stainless Steel, Titanium & Titanium Alloys, Duplex, Super Duplex and High-Performance Stainless Steel materials.",
+    "India's leading supplier and stockist of Nickel & Nickel-based Alloys, Stainless Steel, Titanium & Titanium Alloys, Duplex, Super Duplex and High-Performance Stainless Steel materials, and manufacturer of nickel strips and busbars.",
 
   address: {
     line: "65/73, C.P. Tank Road",
