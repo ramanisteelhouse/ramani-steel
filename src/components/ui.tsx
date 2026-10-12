@@ -151,13 +151,21 @@ export function Card({
   description,
   meta,
   className,
+  headingLevel = "h3",
 }: {
   href: string;
   title: string;
   description?: string;
   meta?: ReactNode;
   className?: string;
+  /**
+   * The heading element for the title. Defaults to h3 because most cards sit
+   * under an h2 section; a page whose cards follow its h1 directly passes "h2",
+   * or the outline skips a level.
+   */
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   return (
     <Link
       href={href}
@@ -167,9 +175,9 @@ export function Card({
         className,
       )}
     >
-      <h3 className="text-lg font-semibold text-steel-900 group-hover:text-brand-700">
+      <Heading className="text-lg font-semibold text-steel-900 group-hover:text-brand-700">
         {title}
-      </h3>
+      </Heading>
       {meta && <div className="mt-1.5">{meta}</div>}
       {description && (
         <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>

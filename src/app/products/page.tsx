@@ -55,6 +55,7 @@ export default async function ProductsIndexPage() {
               href={`/products/${category.slug}`}
               title={category.name}
               description={category.summary}
+              headingLevel="h2"
             />
           ))}
         </div>

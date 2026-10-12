@@ -103,7 +103,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
   const otherForms = Object.values(TITANIUM_FORMS).filter((f) => f.slug !== form.slug);
 
   const toc = [
-    { id: "what-is", label: `What is ${form.word}?` },
+    { id: "what-is", label: `What is titanium ${form.word}?` },
     { id: "grades", label: "Grades" },
     ...(isBar ? [] : [{ id: "sizes", label: "Sizes" }]),
     { id: isBar ? "finishes" : "types", label: isBar ? "Finishes" : "Types and finishes" },
@@ -198,7 +198,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             </nav>
 
             {/* ------------------------------------------------------ What is it */}
-            <PageSection id="what-is" title={`What is ${form.word}?`}>
+            <PageSection id="what-is" title={`What is titanium ${form.word}?`}>
               <div className="space-y-4 leading-relaxed text-steel-800">
                 {form.whatIs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -249,7 +249,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                 Grade 6 (Ti-5Al-2.5Sn) is also available on enquiry; its specification
                 data is supplied with the quotation.
               </p>
-              <CtaBand heading={`Which grade of ${form.word} do you need?`}>
+              <CtaBand heading={`Which grade of titanium ${form.word} do you need?`}>
                 Send the service conditions — medium, temperature, strength required —
                 and we will say which grade fits and what we can supply.
               </CtaBand>
@@ -311,7 +311,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                 </div>
               </PageSection>
             ) : (
-              <PageSection id="types" title={`Types of ${form.word} and finishes`}>
+              <PageSection id="types" title={`Types of titanium ${form.word} and finishes`}>
                 <div className="grid gap-4 sm:grid-cols-3">
                   {form.types.map((t) => (
                     <div key={t.name} className="rounded-md border border-line bg-surface-subtle p-4">
@@ -324,7 +324,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             )}
 
             {/* ---------------------------------------------------- Specification */}
-            <PageSection id="specification" title={`Specification of ${form.word}`}>
+            <PageSection id="specification" title={`Titanium ${form.word} specification`}>
               <SpecTable
                 rows={[
                   { label: "Standard", value: (

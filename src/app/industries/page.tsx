@@ -40,6 +40,7 @@ export default async function IndustriesPage() {
               href={`/industries/${industry.slug}`}
               title={industry.name}
               description={industry.summary}
+              headingLevel="h2"
             />
           ))}
         </div>
