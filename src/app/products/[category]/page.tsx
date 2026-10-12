@@ -17,12 +17,56 @@ import {
 import { categoryPhotos, photoCaption } from "@/lib/images";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
-import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
+import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
-import { PRODUCT_FORMS } from "@/lib/site";
+import { PROCESSING, PRODUCT_FORMS } from "@/lib/site";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 
 type Params = { params: Promise<{ category: string }> };
+
+/**
+ * Meta descriptions under ~110 characters waste the snippet. A short category
+ * summary gets one plain, true sentence of next steps appended.
+ */
+function describeCategory(summary: string): string {
+  return summary.length >= 110
+    ? summary
+    : `${summary} Stocked in Mumbai and cut to size — send the grade, size and quantity for a quote.`;
+}
+
+/**
+ * Question-and-answer pairs built only from what the catalogue holds: the grades
+ * listed, their designations, and the forms and processing the company supplies.
+ * Nothing here is invented, so the answers stay true as products are added.
+ */
+function categoryFaqs(
+  name: string,
+  grades: { name: string }[],
+): { question: string; answer: string }[] {
+  const lower = name.toLowerCase();
+  const faqs: { question: string; answer: string }[] = [];
+  if (grades.length > 0) {
+    faqs.push({
+      question: `Which ${lower} grades does Ramani Steel House supply?`,
+      answer: `We supply ${grades.map((g) => g.name).join(", ")}. Each grade has its own page with the specification, chemistry and available forms.`,
+    });
+  }
+  faqs.push(
+    {
+      question: `In what forms can I buy ${lower}?`,
+      answer: `We supply ${PRODUCT_FORMS.join(", ").toLowerCase()}, subject to grade and current stock. Cutting is available by ${PROCESSING.join(", ").toLowerCase()}.`,
+    },
+    {
+      question: `How do I get a price for ${lower}?`,
+      answer: "Send the grade, form, size and quantity through the quote form, or call the sales desk. We confirm availability and price against that requirement.",
+    },
+    {
+      question: `Where is ${lower} supplied from?`,
+      answer: "From our warehouse in Mumbai, to buyers across India and for export. Ramani Steel House has traded in specialty metals since 1974.",
+    },
+  );
+  return faqs;
+}
 
 /** Every published category becomes a static route. */
 export async function generateStaticParams() {
@@ -37,7 +81,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return buildMetadata({
     title: fitTitle(supplierTitles(category.name)),
-    description: category.summary,
+    description: describeCategory(category.summary),
     path: `/products/${category.slug}`,
     ogImage: categoryPhotos(category.slug).images[0]?.src ?? null,
   });
@@ -73,10 +117,11 @@ export default async function CategoryPage({ params }: Params) {
   // Grades with published ASTM data, in catalogue order. Sub-family grades roll up,
   // so the Nickel Alloys page compares Inconel, Incoloy, Monel and Hastelloy.
   const comparedGrades = products.filter((p) => MATERIAL_STANDARDS[p.slug]);
+  const faqs = categoryFaqs(category.name, products);
 
   return (
     <>
-      <JsonLd json={jsonLdGraph(breadcrumbSchema(trail))} />
+      <JsonLd json={jsonLdGraph(breadcrumbSchema(trail), faqSchema(faqs))} />
       <Breadcrumbs trail={trail} />
 
       <Section>
@@ -378,6 +423,20 @@ export default async function CategoryPage({ params }: Params) {
           Ex-stock and against order, cut to size, despatched from Mumbai across
           India and exported worldwide.
         </CtaBand>
+      </Section>
+
+      <Section>
+        <h2 className="text-2xl font-bold text-steel-900">
+          {category.name} — frequently asked
+        </h2>
+        <dl className="mt-6 max-w-3xl">
+          {faqs.map((faq) => (
+            <div key={faq.question} className="border-b border-line py-5 first:border-t">
+              <dt className="font-semibold text-steel-900">{faq.question}</dt>
+              <dd className="mt-2 leading-relaxed text-muted">{faq.answer}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       <Section tone="dark">

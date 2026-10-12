@@ -13,7 +13,7 @@ const TRAIL = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: "Request a Quote",
+  title: "Request a Quote for Nickel, Titanium and Stainless",
   description:
     "Send your grade, form, size and quantity to Ramani Steel House and our sales team will confirm availability and pricing.",
   path: "/request-quote",
