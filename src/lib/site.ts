@@ -177,6 +177,12 @@ export function yearsInBusiness(now: Date = new Date()): number {
  * metal powder, or the catalogue generally.
  */
 export const NIPPON_PARTNERSHIP = {
+  /**
+   * The letter of intent from NSSC to Ramani Steel House, 8 June 2023. It is a
+   * statement of intent to collaborate, not an appointment or an agency, and the
+   * site's wording must not say more than that.
+   */
+  letter: { from: "Nippon Steel Stainless Corporation (NSSC)", date: "8 June 2023" },
   partners: [
     "Nippon Steel Stainless Corporation (NSSC)",
     "Nippon Steel Trading Corporation (NST)",
@@ -184,6 +190,8 @@ export const NIPPON_PARTNERSHIP = {
   country: "Japan",
   scope: "Stainless Steel and Nickel Alloy Series Hot Rolled Plates",
   activities: ["stockholding", "distribution", "sales"],
+  /** "stockholding, distribution and sales" */
+  activitiesText: "stockholding, distribution and sales",
 } as const;
 
 /** Sourcing network, from the brochure. */

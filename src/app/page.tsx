@@ -227,24 +227,28 @@ export default async function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">
-              Mill partnership
+              Mill collaboration
             </p>
             <h2 className="text-display-sm text-steel-900">
-              Appointed by Nippon Steel Stainless Corporation, Japan
+              In collaboration with Nippon Steel Stainless Corporation, Japan
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              NSSC and Nippon Steel Trading Corporation have collaborated with{" "}
-              {SITE.name} for {NIPPON_PARTNERSHIP.activities.join(", ")} of{" "}
-              {NIPPON_PARTNERSHIP.scope}.
+              On {NIPPON_PARTNERSHIP.letter.date}, {NIPPON_PARTNERSHIP.letter.from}{" "}
+              issued a letter of intent to collaborate with {SITE.name} on{" "}
+              {NIPPON_PARTNERSHIP.activitiesText}, and to jointly promote and
+              expand the business of its stainless steel and nickel alloy plates.
             </p>
             <p className="mt-4 leading-relaxed text-muted">
-              For buyers that means Japanese mill material available from Indian
-              stock, with the traceability of a mill-appointed channel — not a
-              trader&rsquo;s assurance.
+              The collaboration covers {NIPPON_PARTNERSHIP.scope.toLowerCase()}. Our
+              other grades come through our wider mill network, and material is
+              supplied with the mill test certificate for the heat you receive.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/about" variant="secondary">
                 About the company
+              </ButtonLink>
+              <ButtonLink href="/brochure" variant="secondary">
+                Download the brochure
               </ButtonLink>
             </div>
           </div>
