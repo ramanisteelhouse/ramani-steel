@@ -169,7 +169,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       {
         question: "Do you supply titanium pipe or tube?",
         answer:
-          "No. We supply titanium as sheet, plate and round bar. If your requirement is pipe or tube we would rather tell you now than waste your time.",
+          "No. We supply titanium as sheet, plate and round bar, and as titanium powder for additive manufacturing. If your requirement is pipe or tube we would rather tell you now than waste your time.",
       },
     ],
   },
@@ -250,7 +250,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       {
         question: "Do you supply titanium pipe or tube?",
         answer:
-          "No. We supply titanium as sheet, plate and round bar. If your requirement is pipe or tube we would rather tell you now than waste your time.",
+          "No. We supply titanium as sheet, plate and round bar, and as titanium powder for additive manufacturing. If your requirement is pipe or tube we would rather tell you now than waste your time.",
       },
     ],
   },
@@ -332,7 +332,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       {
         question: "Do you supply titanium pipe or tube?",
         answer:
-          "No. We supply titanium as sheet, plate and round bar. If your requirement is pipe or tube we would rather tell you now than waste your time.",
+          "No. We supply titanium as sheet, plate and round bar, and as titanium powder for additive manufacturing. If your requirement is pipe or tube we would rather tell you now than waste your time.",
       },
     ],
   },

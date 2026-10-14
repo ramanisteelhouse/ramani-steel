@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { NOINDEX } from "@/lib/build-mode";
+import { BROCHURE_PATH } from "@/lib/site";
 
 // Static export needs this stated explicitly: the route is generated at build
 // time, never per request.
@@ -21,7 +22,7 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: [{ userAgent: "*", disallow: "/" }] };
   }
 
-  const disallow = ["/admin", "/admin/", "/api/", "/search"];
+  const disallow = ["/admin", "/admin/", "/api/", "/search", BROCHURE_PATH];
 
   return {
     rules: [

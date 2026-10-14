@@ -94,7 +94,7 @@ ${categoryLines}
 
 ## Titanium by form
 
-Titanium is supplied as sheet, plate and round bar. It is not supplied as pipe or tube.
+Titanium is supplied as sheet, plate and round bar, and as titanium powder (Ti-6Al-4V and CP Grade 2) for additive manufacturing. It is not supplied as pipe or tube.
 
 ${titaniumFormLines}
 
