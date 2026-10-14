@@ -99,8 +99,8 @@ function QuoteFormFields({
         <p className="mt-2 text-muted">{state.message}</p>
         <p className="mt-4 text-sm text-muted">
           If it is urgent, call{" "}
-          <a className="font-semibold text-brand-700 hover:underline" href="tel:+912222421388">
-            +91 22 2242 1388
+          <a className="font-semibold text-brand-700 hover:underline" href="tel:+912266362224">
+            +91 22 6636 2224
           </a>
           .
         </p>

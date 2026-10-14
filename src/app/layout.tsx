@@ -72,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           reach the same sales desk; the footer, the contact page and the call
           buttons still list both.
         */}
-        <SiteHeader nav={NAV} phone={SITE.phones[1] ?? SITE.phones[0]} />
+        <SiteHeader nav={NAV} phone={SITE.phones[0]} />
         <main id="main" className="flex-1">
           {children}
         </main>

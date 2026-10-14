@@ -25,7 +25,7 @@ const SUCCESS_MESSAGE =
   "Thank you. Your enquiry has been received and our sales team will contact you shortly.";
 
 const GENERIC_FAILURE =
-  "We could not submit your enquiry just now. Please try again, or call us on +91 22 2242 1388.";
+  "We could not submit your enquiry just now. Please try again, or call us on +91 22 6636 2224.";
 
 /** In-memory rate limit. */
 const RATE_LIMIT_MAX = 5;
@@ -94,7 +94,7 @@ export async function submitInquiry(
     return {
       ok: false,
       message:
-        "You have sent several enquiries in a short time. Please wait a few minutes, or call us on +91 22 2242 1388.",
+        "You have sent several enquiries in a short time. Please wait a few minutes, or call us on +91 22 6636 2224.",
     };
   }
 

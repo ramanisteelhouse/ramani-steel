@@ -99,7 +99,7 @@ export const SITE = {
   mapEmbedUrl:
     "https://www.google.com/maps?q=Ramani+Steel+House,+65%2F73+C.P.+Tank+Road,+Mumbai+400004&output=embed",
 
-  phones: ["+91 22 2242 1388", "+91 22 6636 2224"],
+  phones: ["+91 22 6636 2224", "+91 22 2242 1388"],
   email: "info@ramanisteel.com",
 
   /** [CONTENT REQUIRED] — WhatsApp CTA stays hidden until this is supplied. */
