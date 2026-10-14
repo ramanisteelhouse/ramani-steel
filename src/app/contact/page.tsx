@@ -18,7 +18,7 @@ const TRAIL = [
 export const metadata: Metadata = buildMetadata({
   title: "Contact Ramani Steel House, Mumbai",
   description:
-    "Ramani Steel House, 65/73 C.P. Tank Road, Mumbai 400004. Call +91 22 2242 1388 or send us your material requirement.",
+    "Ramani Steel House, 65/73 C.P. Tank Road, Mumbai 400004. Call +91 22 6636 2224 or send us your material requirement.",
   path: "/contact",
 });
 

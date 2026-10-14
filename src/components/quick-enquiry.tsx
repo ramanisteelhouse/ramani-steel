@@ -92,8 +92,8 @@ function QuickEnquiryForm({
         <p className="font-semibold">Enquiry received</p>
         <p className={cx("mt-1 text-sm", dark ? "text-steel-200" : "text-muted")}>
           Our sales team will call you shortly. For anything urgent, call{" "}
-          <a href="tel:+912222421388" className="font-semibold underline">
-            +91 22 2242 1388
+          <a href="tel:+912266362224" className="font-semibold underline">
+            +91 22 6636 2224
           </a>
           .
         </p>
