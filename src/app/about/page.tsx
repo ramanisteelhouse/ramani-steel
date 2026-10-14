@@ -21,7 +21,7 @@ const TRAIL = [
 export const metadata: Metadata = buildMetadata({
   title: "About Us — Metal Stockholders Since 1974",
   description:
-    "Ramani Steel House is a family-owned partnership firm in Mumbai, importing and stockholding nickel alloys, stainless steel and titanium since 1974, and appointed by Nippon Steel Stainless Corporation, Japan.",
+    "Ramani Steel House is a family-owned partnership firm in Mumbai, importing and stockholding nickel alloys, stainless steel and titanium since 1974, and working in collaboration with Nippon Steel Stainless Corporation, Japan.",
   path: "/about",
 });
 
@@ -67,10 +67,10 @@ export default function AboutPage() {
         />
         <div className="mt-6 max-w-3xl space-y-4 text-muted">
           <p>
-            {NIPPON_PARTNERSHIP.partners[0]} and {NIPPON_PARTNERSHIP.partners[1]}{" "}
-            have resolved to collaborate with {SITE.name} for{" "}
-            {NIPPON_PARTNERSHIP.activities.join(", ")} of{" "}
-            {NIPPON_PARTNERSHIP.scope}.
+            On {NIPPON_PARTNERSHIP.letter.date}, {NIPPON_PARTNERSHIP.letter.from}{" "}
+            issued a letter of intent to collaborate with {SITE.name} on{" "}
+            {NIPPON_PARTNERSHIP.activitiesText}, and to jointly promote and
+            expand the business of its stainless steel and nickel alloy plates.
           </p>
           <p className="text-sm">
             This partnership covers hot-rolled plates in the stainless steel and

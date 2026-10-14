@@ -60,7 +60,7 @@ export default function QualityPage() {
         <div className="grid gap-8 md:grid-cols-3">
           <QualityPoint
             title="Mill-sourced supply"
-            body={`Material is imported through established mill relationships across ${SOURCING_COUNTRIES.length} countries, including our appointment by Nippon Steel Stainless Corporation, Japan for stainless steel and nickel alloy hot rolled plates.`}
+            body={`Material is imported through established mill relationships across ${SOURCING_COUNTRIES.length} countries, including our collaboration with Nippon Steel Stainless Corporation, Japan on stainless steel and nickel alloy hot rolled plates.`}
           />
           <QualityPoint
             title="Documentation with every order"
