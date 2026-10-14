@@ -518,6 +518,12 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                     {f.plural}
                   </Link>
                 ))}
+                <Link
+                  href="/products/metal-powder"
+                  className="rounded-md border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:border-brand-400"
+                >
+                  Titanium powder
+                </Link>
                 {rows.map(({ slug }) => {
                   const p = byslug.get(slug);
                   return p ? (

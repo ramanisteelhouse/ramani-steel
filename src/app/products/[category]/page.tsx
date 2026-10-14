@@ -195,10 +195,11 @@ export default async function CategoryPage({ params }: Params) {
         <Section tone="subtle" className={gallery.length > 0 ? "" : "pt-0"}>
           <h2 className="text-2xl font-bold text-steel-900">Titanium by form</h2>
           <p className="mt-2 max-w-3xl text-muted">
-            We supply titanium as sheet, plate and round bar. Choose the form for its
-            standard, sizes, weight chart and the grades that come in it.
+            We supply titanium as sheet, plate and round bar, and as titanium powder for
+            additive manufacturing. Choose the form for its standard, sizes, weight
+            chart and the grades that come in it.
           </p>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TITANIUM_FORM_SLUGS.map((slug) => {
               const form = TITANIUM_FORMS[slug];
               return (
@@ -219,6 +220,20 @@ export default async function CategoryPage({ params }: Params) {
                 </li>
               );
             })}
+            <li>
+              <Link
+                href="/products/metal-powder"
+                className="flex h-full flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-brand-400"
+              >
+                <span className="text-lg font-semibold text-steel-900">Titanium powder</span>
+                <span className="mt-1 text-sm text-muted">Additive manufacturing</span>
+                <span className="mt-3 text-sm leading-relaxed text-muted">
+                  Gas-atomised Ti-6Al-4V and CP Titanium Grade 2 powder, stocked in
+                  several particle size cuts.
+                </span>
+                <span className="mt-4 text-sm font-semibold text-brand-700">View titanium powder →</span>
+              </Link>
+            </li>
           </ul>
         </Section>
       )}

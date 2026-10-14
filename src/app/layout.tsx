@@ -6,6 +6,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
+import { EnquiryPopup } from "@/components/enquiry-popup";
 import { SITE } from "@/lib/site";
 import { jsonLdGraph, organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -67,16 +68,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
 
-        {/*
-          The number in the header is the second line, by request. Both numbers
-          reach the same sales desk; the footer, the contact page and the call
-          buttons still list both.
-        */}
+        {/* The header leads with the main number; the footer, contact page and call buttons list both. */}
         <SiteHeader nav={NAV} phone={SITE.phones[0]} />
         <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />
+        <EnquiryPopup />
       </body>
     </html>
   );

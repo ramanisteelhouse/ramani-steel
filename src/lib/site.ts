@@ -205,6 +205,12 @@ export const FAMILY_SALE_FORMS: Record<string, readonly string[]> = {
   titanium: ["Sheet", "Plate", "Round Bar"],
 };
 
+/**
+ * The company brochure. A public file by nature of a static site — see
+ * brochure-gate.tsx — so it is kept out of robots.txt and not linked directly.
+ */
+export const BROCHURE_PATH = "/documents/ramani-steel-company-brochure.pdf";
+
 /** Product forms, from the brochure. */
 export const PRODUCT_FORMS = [
   "Sheets", "Plates", "Coil", "Round Bars", "Flat Bars",

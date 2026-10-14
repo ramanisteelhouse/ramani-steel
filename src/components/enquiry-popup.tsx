@@ -1,0 +1,298 @@
+"use client";
+
+import { useActionState, useCallback, useEffect, useRef, useState } from "react";
+import { useFormStatus } from "react-dom";
+import { usePathname } from "next/navigation";
+
+import { ContactPanel } from "@/components/contact-panel";
+import { submitInquiry } from "@/lib/actions";
+import { FORMS_UNAVAILABLE } from "@/lib/build-mode";
+import { SITE } from "@/lib/site";
+import type { InquiryResult } from "@/lib/validation";
+
+/**
+ * The "Leaving so soon?" enquiry popup.
+ *
+ * When it opens
+ *  - on a desktop, when the pointer leaves through the top of the window (the
+ *    visitor is heading for the tabs or the address bar), or
+ *  - on any device, once the visitor has read past 60% of the page.
+ * Never in the first 10 seconds, never twice in a session, and not again for
+ * three days after it is closed (a month after an enquiry is sent).
+ *
+ * Why not on landing: Google demotes pages that cover the content with a popup
+ * the moment a visitor arrives from search. This waits until the page has been
+ * read, is dismissed with Esc, the close button or a click outside, and on a
+ * phone sits at the bottom of the screen instead of covering it.
+ *
+ * It is left out of the pages where a form is already the page (quote, contact,
+ * brochure) and the legal pages.
+ */
+const SUPPRESSED = /^\/(request-quote|contact|brochure|privacy|terms|cookies)(\/|$)/;
+const STORAGE_KEY = "rsh-enquiry-popup";
+const SESSION_KEY = "rsh-enquiry-popup-shown";
+const ARM_AFTER_MS = 10_000;
+const SCROLL_TRIGGER = 0.6;
+const DAY = 24 * 60 * 60 * 1000;
+
+function snoozed(): boolean {
+  try {
+    if (sessionStorage.getItem(SESSION_KEY)) return true;
+    const until = Number(localStorage.getItem(STORAGE_KEY) ?? 0);
+    return until > Date.now();
+  } catch {
+    // Storage blocked: fall back to once per page load, which the caller enforces.
+    return false;
+  }
+}
+
+function snooze(days: number) {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(Date.now() + days * DAY));
+  } catch {
+    /* private window — the session flag below still limits it */
+  }
+}
+
+export function EnquiryPopup() {
+  const pathname = usePathname() ?? "/";
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const shownRef = useRef(false);
+  const [topic, setTopic] = useState("");
+  // The content is not rendered until the popup first opens, so the words
+  // "Leaving so soon?" and a form are not repeated in the HTML of every page a
+  // crawler reads.
+  const [opened, setOpened] = useState(false);
+
+  const open = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || shownRef.current || dialog.open || snoozed()) return;
+    // The page's own heading is the best guess at what the visitor was after.
+    // Headings read "Titanium Round Bars Supplier & Stockist in Mumbai, India";
+    // the buyer's query is the part before the role.
+    const heading = document
+      .querySelector("h1")
+      ?.textContent?.replace(/\s+/g, " ")
+      .replace(/\s+(Supplier|Stockist)\b.*$/i, "")
+      .trim();
+    setTopic(heading ? heading.slice(0, 120) : "");
+    shownRef.current = true;
+    setOpened(true);
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+    dialog.showModal();
+    // Snoozed from the moment it opens rather than when it closes: a close event
+    // is not guaranteed to fire (a tab left in the background, a crash), and a
+    // popup that returns on every page after being dismissed once is worse than
+    // one that was missed.
+    snooze(3);
+  }, []);
+
+  useEffect(() => {
+    if (SUPPRESSED.test(pathname) || snoozed()) return;
+    let armed = false;
+    const timer = window.setTimeout(() => {
+      armed = true;
+    }, ARM_AFTER_MS);
+
+    const onMouseOut = (event: MouseEvent) => {
+      if (armed && event.clientY <= 0 && !event.relatedTarget) open();
+    };
+    const onScroll = () => {
+      if (!armed) return;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY / scrollable >= SCROLL_TRIGGER) open();
+    };
+
+    document.addEventListener("mouseout", onMouseOut);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("mouseout", onMouseOut);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname, open]);
+
+  const close = () => dialogRef.current?.close();
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="popup-title"
+      onClose={() => snooze(3)}
+      onClick={(event) => {
+        // A click on the backdrop lands on the <dialog> itself, not on its content.
+        if (event.target === dialogRef.current) close();
+      }}
+      className="m-auto w-[min(92vw,30rem)] rounded-xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-steel-900/60 max-sm:m-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
+    >
+      {opened && (
+        <div className="max-h-[88vh] overflow-y-auto p-6">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h2 id="popup-title" className="text-2xl font-bold text-steel-900">
+                Leaving so soon?
+              </h2>
+              <p className="mt-1 text-lg font-semibold text-brand-700">
+                Tell us what you were looking for
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close"
+              className="-mr-2 -mt-2 flex size-10 items-center justify-center rounded-md text-2xl text-muted hover:bg-surface-subtle"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          {FORMS_UNAVAILABLE ? (
+            <ContactPanel productName={topic || undefined} className="mt-5" />
+          ) : (
+            <PopupForm topic={topic} onDone={() => snooze(30)} />
+          )}
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+function PopupForm({ topic, onDone }: { topic: string; onDone: () => void }) {
+  // The checkbox is not a column in the database, so it is folded into the
+  // message the sales team reads.
+  const action = async (previous: InquiryResult | null, formData: FormData) => {
+    if (formData.get("whatsapp")) {
+      const message = String(formData.get("message") ?? "").trim();
+      formData.set("message", `${message}\n\nPlease contact on WhatsApp.`.trim());
+    }
+    return submitInquiry(previous, formData);
+  };
+  const [state, formAction] = useActionState<InquiryResult | null, FormData>(action, null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    const field = formRef.current?.elements.namedItem("renderedAt");
+    if (field instanceof HTMLInputElement) field.value = String(Date.now());
+  }, []);
+
+  useEffect(() => {
+    if (state?.ok) onDone();
+  }, [state?.ok, onDone]);
+
+  if (state?.ok) {
+    return (
+      <div role="status" className="mt-6 rounded-lg border border-success/30 bg-success/5 p-5">
+        <p className="font-semibold text-steel-900">Thank you — enquiry received</p>
+        <p className="mt-1 text-sm text-muted">
+          Our sales team will contact you shortly. For anything urgent, call{" "}
+          <a href={`tel:${SITE.phones[0].replace(/[^+\d]/g, "")}`} className="font-semibold text-brand-700 underline">
+            {SITE.phones[0]}
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
+
+  const errors = state?.fieldErrors ?? {};
+  const kept = (name: string) => (state && !state.ok ? state.values?.[name] : undefined);
+
+  return (
+    <form ref={formRef} action={formAction} className="mt-5 space-y-4" noValidate>
+      <input type="hidden" name="kind" value="quick_enquiry" />
+      <input type="hidden" name="fullName" value="Website visitor (popup)" />
+      <input type="hidden" name="renderedAt" defaultValue="" />
+      {topic && <input type="hidden" name="productName" value={topic} />}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <div>
+        <label htmlFor="popup-message" className="text-sm font-semibold text-steel-700">
+          Share your query for personalised assistance
+        </label>
+        <textarea
+          id="popup-message"
+          name="message"
+          rows={3}
+          key={topic}
+          defaultValue={kept("message") ?? topic}
+          placeholder="Grade, form, size, quantity"
+          className="mt-1.5 w-full rounded-md border border-steel-300 bg-surface-subtle px-3 py-2 text-base"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="popup-phone" className="text-sm font-semibold text-steel-700">
+          Your contact number
+        </label>
+        <input
+          id="popup-phone"
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required
+          defaultValue={kept("phone")}
+          placeholder="+91 81234 56789"
+          aria-invalid={errors.phone ? true : undefined}
+          aria-describedby={errors.phone ? "popup-phone-error" : undefined}
+          className="mt-1.5 min-h-11 w-full rounded-md border border-steel-300 bg-surface-subtle px-3 text-base aria-invalid:border-danger"
+        />
+        {errors.phone && (
+          <p id="popup-phone-error" className="mt-1 text-sm text-danger">
+            {errors.phone}
+          </p>
+        )}
+        <label className="mt-2 flex items-center gap-2 text-sm text-muted">
+          <input type="checkbox" name="whatsapp" className="size-4" />
+          I want to chat over WhatsApp
+        </label>
+      </div>
+
+      <div>
+        <label htmlFor="popup-email" className="sr-only">
+          Email address (optional)
+        </label>
+        <input
+          id="popup-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          defaultValue={kept("email")}
+          placeholder="Email address (optional)"
+          aria-invalid={errors.email ? true : undefined}
+          className="min-h-11 w-full rounded-md border border-steel-300 bg-surface-subtle px-3 text-base aria-invalid:border-danger"
+        />
+        {errors.email && <p className="mt-1 text-sm text-danger">{errors.email}</p>}
+        <p className="mt-1.5 text-xs italic text-muted">
+          Rest assured, your details are secure with us.
+        </p>
+      </div>
+
+      {state && !state.ok && !state.fieldErrors && (
+        <p className="text-sm text-danger">{state.message}</p>
+      )}
+
+      <Submit />
+    </form>
+  );
+}
+
+function Submit() {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="min-h-12 w-full rounded-md bg-brand-700 text-base font-semibold text-white transition-colors hover:bg-brand-800 disabled:opacity-60"
+    >
+      {pending ? "Sending…" : "Submit"}
+    </button>
+  );
+}
