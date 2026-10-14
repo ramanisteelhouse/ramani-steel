@@ -344,12 +344,14 @@ export function speakableSchema(
   path: string,
   abstract: string,
   cssSelector: string[],
+  dateModified?: string,
 ): JsonLd {
   return {
     "@type": "WebPage",
     "@id": `${absoluteUrl(path)}#webpage`,
     url: absoluteUrl(path),
     abstract,
+    ...(dateModified && { dateModified }),
     isPartOf: { "@id": `${SITE.url}#website` },
     publisher: { "@id": ORGANIZATION_ID },
     speakable: { "@type": "SpeakableSpecification", cssSelector },

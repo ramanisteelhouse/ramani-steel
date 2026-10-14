@@ -106,6 +106,10 @@ ${industryLines}
 
 ${gradeLines}
 
+## Full grade data
+
+- [llms-full.txt](${absoluteUrl("/llms-full.txt")}): chemistry limits, minimum properties and designations for every grade with published standard data, in one file
+
 ## Company pages
 
 - [About](${absoluteUrl("/about")})

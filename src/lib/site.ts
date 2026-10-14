@@ -133,6 +133,25 @@ export const SITE = {
 } as const;
 
 /**
+ * When the content of the grade and form pages was last edited. Shown to readers
+ * and sent as `dateModified`, so bump it only when the page content really
+ * changes. It says the page was updated, not that the figures were re-checked
+ * against the current standard editions — see the sourcing note in
+ * material-standards.ts.
+ */
+export const CONTENT_UPDATED = "2026-10-14";
+
+/** The date to show and publish: the later of the content edit and a row's own edit. */
+export function updatedOn(updatedAt?: string | null): { iso: string; label: string } {
+  const row = updatedAt ? updatedAt.slice(0, 10) : "";
+  const iso = row > CONTENT_UPDATED ? row : CONTENT_UPDATED;
+  const label = new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+  return { iso, label };
+}
+
+/**
  * Years in business, computed so it never goes stale in copy.
  *
  * Counted inclusively, with 1974 as year one — the company states 53 years in

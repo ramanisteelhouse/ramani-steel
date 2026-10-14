@@ -11,6 +11,7 @@ import { CtaBand, StickyEnquiryBar } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
 import { DataTable, PageSection } from "@/components/spec-blocks";
 import { QuickEnquiry } from "@/components/quick-enquiry";
+import { Reviewed } from "@/components/reviewed";
 import {
   ButtonLink, Designation, Notice, Section, SectionHeading, SpecTable,
 } from "@/components/ui";
@@ -31,7 +32,7 @@ import {
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { gradeSpec } from "@/lib/specs";
 import {
-  CERTIFICATIONS, FAMILY_SALE_FORMS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES,
+  CERTIFICATIONS, FAMILY_SALE_FORMS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES, updatedOn,
 } from "@/lib/site";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 
@@ -341,7 +342,7 @@ export default async function ProductPage({ params }: Params) {
           // Points a voice assistant at the passage worth reading aloud, and
           // states the page's own summary for engines that read the graph
           // rather than the prose.
-          speakableSchema(productPath(product), answer, ["#quick-answer"]),
+          speakableSchema(productPath(product), answer, ["#quick-answer"], updatedOn(product.updatedAt).iso),
         )}
       />
       <Breadcrumbs trail={trail} />
@@ -382,6 +383,7 @@ export default async function ProductPage({ params }: Params) {
             >
               <p className="text-base leading-relaxed text-steel-900">{answer}</p>
             </div>
+            <Reviewed updatedAt={product.updatedAt} />
 
             {spec && (
               <p className="mt-6 text-lg leading-relaxed text-steel-800">

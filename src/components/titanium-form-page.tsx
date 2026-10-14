@@ -19,7 +19,8 @@ import {
   breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph, speakableSchema,
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
-import { CERTIFICATIONS, PROCESSING, SITE, SUPPLY_ROLES } from "@/lib/site";
+import { Reviewed } from "@/components/reviewed";
+import { CERTIFICATIONS, PROCESSING, SITE, SUPPLY_ROLES, updatedOn } from "@/lib/site";
 import {
   gradesForForm, minTensile, MM_PER_INCH, TITANIUM_FORMS, titaniumFormPath,
   WEIGHT_REFERENCE, WEIGHT_THICKNESSES_MM, type TitaniumForm,
@@ -126,7 +127,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
         json={jsonLdGraph(
           breadcrumbSchema(trail),
           faqSchema(form.faqs),
-          speakableSchema(path, answer, ["#quick-answer"]),
+          speakableSchema(path, answer, ["#quick-answer"], updatedOn().iso),
           itemListSchema({
             name: `Titanium grades supplied as ${form.word}`,
             path,
@@ -146,7 +147,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
               as="h1"
               eyebrow={`${SUPPLY_ROLES.slice(0, 2).join(" & ")} · Titanium`}
               title={`${form.plural} Supplier & Stockist in ${SITE.address.city}, India`}
-              description={`${form.plural} to ${form.astm} / ${form.asme} in commercially pure and alloy grades, cut to size, from ${SITE.name} — importer, stockholder and exporter since ${SITE.foundedYear}.`}
+              description={`${form.plural} to ${form.astm} / ${form.asme} in commercially pure and alloy grades, cut to size, from ${SITE.name} — supplier and stockist since ${SITE.foundedYear}.`}
             />
 
             {/* Answer first: what a snippet or an assistant can lift whole. */}
@@ -156,6 +157,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             >
               <p className="text-base leading-relaxed text-steel-900">{answer}</p>
             </div>
+            <Reviewed />
 
             {photos.length > 0 && (
               <figure className="mt-8 overflow-hidden rounded-lg border border-line bg-surface">
