@@ -101,7 +101,6 @@ export default function QualityPage() {
 
 function CertificateCard({ cert }: { cert: Certification }) {
   const issued = formatDate(cert.issuedOn);
-  const expires = formatDate(cert.expiresOn);
 
   return (
     <div className="flex flex-col rounded-lg border border-line bg-surface p-6">
@@ -119,7 +118,6 @@ function CertificateCard({ cert }: { cert: Certification }) {
         )}
         {cert.issuedBy && <Row label="Issued by" value={cert.issuedBy} />}
         {issued && <Row label="Issued" value={issued} />}
-        {expires && <Row label="Valid until" value={expires} />}
       </dl>
 
       {!cert.certificateNumber && (

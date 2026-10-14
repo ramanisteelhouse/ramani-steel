@@ -190,7 +190,6 @@ export function organizationSchema(): JsonLd {
       certificationIdentification: c.certificateNumber,
       ...(c.issuedBy ? { issuedBy: { "@type": "Organization", name: c.issuedBy } } : {}),
       ...(c.issuedOn ? { datePublished: c.issuedOn } : {}),
-      ...(c.expiresOn ? { expires: c.expiresOn } : {}),
       about: c.scope,
       url: absoluteUrl(c.documentPath),
     })),

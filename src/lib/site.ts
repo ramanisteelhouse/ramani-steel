@@ -267,6 +267,10 @@ export type Certification = {
   certificateNumber: string | null;
   issuedBy: string | null;
   issuedOn: string | null;
+  /**
+   * Kept for our own records only. Deliberately not shown on the site or sent in
+   * schema: a static page would keep printing a lapsed date after renewal.
+   */
   expiresOn: string | null;
   scope: string;
   documentPath: string;
