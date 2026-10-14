@@ -335,6 +335,7 @@ export default async function ProductPage({ params }: Params) {
             standards: spec?.standards ?? null,
             image: photos?.images[0]?.src ?? null,
             extraIdentifiers: std?.werkstoff ? [{ name: "Werkstoff Nr.", value: std.werkstoff }] : null,
+            manufactured: MANUFACTURED_CATEGORIES.has(categorySlug),
           }),
           // Only emitted where real FAQs are rendered on the page. Never
           // fabricated to win the rich result.

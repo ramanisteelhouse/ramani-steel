@@ -264,6 +264,12 @@ export function productSchema(input: {
   image?: string | null;
   /** Further designations, e.g. the DIN Werkstoff number. */
   extraIdentifiers?: { name: string; value: string }[] | null;
+  /**
+   * True only for products the company makes itself (nickel strips, busbars).
+   * Mill products are stocked, not manufactured, and naming the company as the
+   * manufacturer of an Inconel plate would be a false statement in the markup.
+   */
+  manufactured?: boolean;
 }): JsonLd {
   const identifiers = [
     ...(input.uns ? [{ "@type": "PropertyValue", name: "UNS", value: input.uns }] : []),
@@ -288,7 +294,7 @@ export function productSchema(input: {
     ...(input.image && { image: absoluteUrl(input.image) }),
     ...(identifiers.length > 0 && { additionalProperty: identifiers }),
     brand: { "@id": ORGANIZATION_ID },
-    manufacturer: { "@id": ORGANIZATION_ID },
+    ...(input.manufactured && { manufacturer: { "@id": ORGANIZATION_ID } }),
   };
 }
 
