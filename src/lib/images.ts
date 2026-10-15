@@ -247,19 +247,17 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "titanium-grade-7": [grade("titanium-grade-7", 1, "Grade 7 titanium round bar with its end marked Gr 7")],
   // Photographs of our own labelled containers (see scripts/import-powder-photos.mjs).
   // These come first so the Metal Powder category page leads with real packs.
-  "powder-ss316l": [
-    grade("powder-ss316l", 1, "Two 25 kg pails of SS316L-53/15 spherical steel alloy powder with Ramani Steel House labels"),
-    grade("powder-ss316l", 2, "Back label of a 25 kg SS316L-53/15 powder pail, with the handling warning and QR code"),
-    grade("powder-ss316l", 3, "Front label of the SS316L-53/15 powder pail, Fe-Cr-Ni-Mo, 25 kg"),
-  ],
   "powder-cocrmo": [
     grade("powder-cocrmo", 1, "Three 5 kg bottles of CoCrMo-53/15 spherical cobalt alloy powder with Ramani Steel House labels"),
     grade("powder-cocrmo", 2, "A 5 kg bottle of CoCrMo-53/15 spherical cobalt alloy powder, front label"),
     grade("powder-cocrmo", 3, "Back label of a 5 kg CoCrMo-53/15 powder bottle, with the handling warning and QR code"),
+    grade("powder-cocrmo", 4, "A 5 kg bottle of CoCrMo-53/15 powder turned to show its warning label and QR code"),
   ],
   "powder-ti64": [
-    grade("powder-ti64", 1, "A 5 kg container of Ti64-53/15 spherical titanium alloy powder, Ti-6Al-4V, with its Ramani Steel House label"),
+    grade("powder-ti64", 3, "A 5 kg container of Ti64-53/15 spherical titanium alloy powder, Ti-6Al-4V, with its Ramani Steel House label"),
+    grade("powder-ti64", 1, "Ti64-53/15 titanium alloy powder container, front label"),
     grade("powder-ti64", 2, "Back label of a 5 kg Ti64-53/15 powder container, with the handling warning and QR code"),
+    grade("powder-ti64", 4, "A 5 kg Ti64-53/15 powder container with its handle, seen from the back label side"),
   ],
   "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder")],
   "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder")],
@@ -343,7 +341,7 @@ export type PhotoSet = { images: ProductImage[]; scope: PhotoScope };
 const isPowder = (slug: string) => slug.startsWith("powder-");
 
 /** Powders shown as photographs of our own packs; the rest are still styled images. */
-const PACKED_POWDERS = new Set(["powder-ss316l", "powder-cocrmo", "powder-ti64"]);
+const PACKED_POWDERS = new Set(["powder-cocrmo", "powder-ti64"]);
 
 /**
  * Photographs for a product page, most specific first.
@@ -371,13 +369,15 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
 /** Photographs for a category page: its own, its parent's, or general stock. */
 export function categoryPhotos(slug: string): PhotoSet {
   if (slug === "metal-powder") {
-    const powders = Object.entries(GRADE_IMAGES).filter(([key]) => isPowder(key));
-    const shown = powders.slice(0, 3);
-    const allPacked = shown.every(([key]) => PACKED_POWDERS.has(key));
-    return {
-      images: shown.map(([, imgs]) => based(imgs[0])),
-      scope: allPacked ? "packaged" : "illustrative",
-    };
+    // The 5 kg bottle photographs lead, taken in turn from each packed powder
+    // (CoCrMo, Ti64, CoCrMo again). With none, the styled images stand in.
+    const packed = [...PACKED_POWDERS].map((key) => GRADE_IMAGES[key] ?? []);
+    const bottles = [0, 1].flatMap((n) => packed.map((imgs) => imgs[n]).filter(Boolean));
+    if (bottles.length >= 3) return { images: bottles.slice(0, 3).map(based), scope: "packaged" };
+    const styled = Object.entries(GRADE_IMAGES)
+      .filter(([key]) => isPowder(key))
+      .map(([, imgs]) => imgs[0]);
+    return { images: styled.slice(0, 3).map(based), scope: "illustrative" };
   }
   const own = CATEGORY_IMAGES[slug];
   if (own?.length) return { images: own.map(based), scope: "family" };

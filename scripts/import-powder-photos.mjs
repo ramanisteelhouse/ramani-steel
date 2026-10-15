@@ -3,47 +3,54 @@
  *
  *   node scripts/import-powder-photos.mjs
  *
- * These are real photographs of our own labelled containers — SS316L in 25 kg
- * pails, CoCrMo and Ti-6Al-4V in 5 kg bottles — so the product pages can show
- * stock instead of a styled image.
+ * These are real photographs of our own labelled 5 kg containers — CoCrMo and
+ * Ti-6Al-4V — so the product pages can show stock instead of a styled image.
  *
  * Deliberately NOT imported:
  *  - "inconel 625/" — the bottles carry the Aurico label, the sister company's
  *    brand. Only RSH-labelled or unbranded images may appear on ramanisteel.com
  *    (see the note at the top of import-assets.mjs).
- *  - "SS316L/Product Photoshoot/" — composited studio renders, not photographs.
- *  - HEIC and MOV files — the JPEG set covers every pack shown, and video is not
- *    used on the site.
+ *  - "SS316L/" — 25 kg pails, not the 5 kg bottles the powder pages show; removed
+ *    at the owner's direction.
+ *  - "CoCrMo/IMG_9283" — a person is visible behind the bottle.
+ *  - MOV files — video is not used on the site.
  *
- * Only JPEGs are read, so the script needs nothing beyond sharp.
+ * HEIC files are not read by sharp's prebuilt binaries. The two HEIC shots used here
+ * (Titanium/IMG_9292 and IMG_9293) were converted to JPEG with Windows' HEIF image
+ * extension into %TEMP%/heic-all, named <folder>__<name>.jpg; a source that cannot be
+ * found is skipped, and the WebP already in public/ is kept.
  */
+import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
 const SRC = "Z:/Metal Powder Data/images/RSH/Original Product Image";
 const OUT = "public/images/grades";
+const HEIC = `${process.env.TEMP}/heic-all`;
 
 /** slug -> source files, hero first. */
 const PHOTOS = {
-  "powder-ss316l": [
-    `${SRC}/SS316L/IMG_7840.jpeg`, // two pails, front labels
-    `${SRC}/SS316L/IMG_7841.jpeg`, // back label with the warning and 25 kg
-    `${SRC}/SS316L/IMG_7845.jpeg`, // close view of the front label
-  ],
   "powder-cocrmo": [
     `${SRC}/CoCrMo and Titanium/IMG_7836.jpeg`, // three bottles
     `${SRC}/CoCrMo and Titanium/CoCrMo/IMG_7823.jpeg`, // single bottle, front label
     `${SRC}/CoCrMo and Titanium/CoCrMo/IMG_7822.jpeg`, // back label with the warning and 5 kg
+    `${HEIC}/CoCrMo__IMG_9286.jpg`, // back label, 5 kg, upright
   ],
   "powder-ti64": [
     `${SRC}/CoCrMo and Titanium/Titanium/IMG_7819.jpeg`, // front label
     `${SRC}/CoCrMo and Titanium/Titanium/IMG_7820.jpeg`, // back label with the warning and 5 kg
+    `${HEIC}/Titanium__IMG_9292.jpg`, // front label, level and well lit
+    `${HEIC}/Titanium__IMG_9293.jpg`, // 5 kg container, back label and handle
   ],
 };
 
 await mkdir(OUT, { recursive: true });
 for (const [slug, files] of Object.entries(PHOTOS)) {
   for (const [i, file] of files.entries()) {
+    if (!existsSync(file)) {
+      console.log("skipped (source not found)", file);
+      continue;
+    }
     const base = `${OUT}/${slug}-${i + 1}`;
     for (const [suffix, width] of [["", 1200], ["-sm", 600]]) {
       await sharp(file)
