@@ -385,7 +385,7 @@ export default async function CategoryPage({ params }: Params) {
 
       {subcategories.length > 0 && (
         <Section tone="subtle" className="pt-0">
-          <h2 className="text-2xl font-bold text-steel-900">Alloy families</h2>
+          <h2 className="text-2xl font-bold text-steel-900">{category.name} alloy families</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {subcategories.map((sub) => (
               <Card
@@ -402,7 +402,7 @@ export default async function CategoryPage({ params }: Params) {
 
       <Section tone={subcategories.length > 0 ? "default" : "subtle"}>
         <h2 className="text-2xl font-bold text-steel-900">
-          Grades we supply
+          {category.name} grades we supply
         </h2>
         <p className="mt-2 max-w-3xl text-muted">
           Supplied in {PRODUCT_FORMS.join(", ").toLowerCase()}, subject to grade and
