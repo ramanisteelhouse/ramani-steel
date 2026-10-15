@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { assetPath } from "@/lib/build-mode";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import { Section, SectionHeading } from "@/components/ui";
+import { NSSC_IMAGE } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import {
   CERTIFICATIONS, SOURCING_COUNTRIES,
@@ -71,6 +73,22 @@ export default function QualityPage() {
             body="Grade, form, dimensions and surface condition are checked against your order before material leaves us. Where a specific test or third-party inspection is required, tell us at enquiry stage so it can be arranged."
           />
         </div>
+
+        <figure className="mt-10 max-w-3xl overflow-hidden rounded-lg border border-line bg-surface">
+          <div className="relative aspect-4/3">
+            <Image
+              src={NSSC_IMAGE.src}
+              alt={NSSC_IMAGE.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 48rem"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+            Mill marking on a super duplex plate in our Mumbai stock: the grade and the mill are
+            readable on the material itself.
+          </figcaption>
+        </figure>
       </Section>
 
       <Section tone="subtle">

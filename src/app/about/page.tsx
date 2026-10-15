@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
+import { SITE_PHOTOS } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import {
   CERTIFICATIONS, CORE_VALUES, LOCATIONS, MISSION, NIPPON_PARTNERSHIP, SITE,
@@ -41,22 +42,38 @@ export default function AboutPage() {
           description={SITE.tagline}
         />
 
-        <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
-          <p>
-            {SITE.name} is a family-owned partnership firm based in Mumbai. We have
-            worked in metals since {SITE.foundedYear}, importing and stockholding
-            nickel and nickel-based alloys, stainless steel, titanium and titanium
-            alloys, duplex, super duplex and high-performance stainless steel.
-          </p>
-          <p>
-            Alongside stockholding, we manufacture nickel, copper, aluminium,
-            nickel-plated steel, nickel-plated copper, clad and bi-metal busbars,
-            primarily for lithium-ion battery manufacturers serving electric
-            vehicle, solar and energy storage applications. We also produce
-            precision sheet metal components, supporting customers from prototype
-            work on laser and waterjet cutting through to volume production by
-            stamping.
-          </p>
+        <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+          <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
+            <p>
+              {SITE.name} is a family-owned partnership firm based in Mumbai. We have
+              worked in metals since {SITE.foundedYear}, importing and stockholding
+              nickel and nickel-based alloys, stainless steel, titanium and titanium
+              alloys, duplex, super duplex and high-performance stainless steel.
+            </p>
+            <p>
+              Alongside stockholding, we manufacture nickel, copper, aluminium,
+              nickel-plated steel, nickel-plated copper, clad and bi-metal busbars,
+              primarily for lithium-ion battery manufacturers serving electric
+              vehicle, solar and energy storage applications. We also produce
+              precision sheet metal components, supporting customers from prototype
+              work on laser and waterjet cutting through to volume production by
+              stamping.
+            </p>
+          </div>
+          <figure className=" overflow-hidden rounded-lg border border-line bg-surface">
+            <div className="relative aspect-4/5">
+              <Image
+                src={SITE_PHOTOS.storefront.src}
+                alt={SITE_PHOTOS.storefront.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+              Our shop at 65/73, C.P. Tank Road, Mumbai, where the firm has traded since 1974.
+            </figcaption>
+          </figure>
         </div>
       </Section>
 

@@ -11,7 +11,7 @@ import {
   getCategories, getIndustries, getIndustry, getProducts, productPath,
   type Category,
 } from "@/lib/data";
-import { categoryImages, type ProductImage } from "@/lib/images";
+import { categoryImage, categoryImages, type ProductImage } from "@/lib/images";
 import { industryProfile } from "@/lib/industries";
 import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
@@ -206,6 +206,7 @@ export default async function IndustryPage({ params }: Params) {
                 href={`/products/${category.slug}`}
                 title={category.name}
                 description={category.summary}
+                image={categoryImage(category.slug)}
               />
             ))}
           </div>

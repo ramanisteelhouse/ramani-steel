@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { Card, Section, SectionHeading } from "@/components/ui";
 import { getIndustries } from "@/lib/data";
+import { industryCardImage } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 
 const TRAIL = [
@@ -41,6 +42,7 @@ export default async function IndustriesPage() {
               title={industry.name}
               description={industry.summary}
               headingLevel="h2"
+              image={industryCardImage(industry.slug)}
             />
           ))}
         </div>

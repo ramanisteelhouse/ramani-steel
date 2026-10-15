@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -152,11 +153,14 @@ export function Card({
   meta,
   className,
   headingLevel = "h3",
+  image,
 }: {
   href: string;
   title: string;
   description?: string;
   meta?: ReactNode;
+  /** A photograph across the top of the card. Omitted, the card is text only. */
+  image?: { thumb: string; alt: string } | null;
   className?: string;
   /**
    * The heading element for the title. Defaults to h3 because most cards sit
@@ -175,6 +179,17 @@ export function Card({
         className,
       )}
     >
+      {image && (
+        <div className="relative -mx-5 -mt-5 mb-4 aspect-4/3 overflow-hidden rounded-t-lg bg-surface-subtle">
+          <Image
+            src={image.thumb}
+            alt={image.alt}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover"
+          />
+        </div>
+      )}
       <Heading className="text-lg font-semibold text-steel-900 group-hover:text-brand-700">
         {title}
       </Heading>

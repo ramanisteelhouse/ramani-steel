@@ -14,7 +14,7 @@ import {
   getCategories, getCategory, getProductsByCategory, getSubcategories,
   productPath,
 } from "@/lib/data";
-import { categoryPhotos, photoCaption } from "@/lib/images";
+import { categoryImage, categoryPhotos, photoCaption } from "@/lib/images";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
@@ -391,6 +391,7 @@ export default async function CategoryPage({ params }: Params) {
                 href={`/products/${sub.slug}`}
                 title={sub.name}
                 description={sub.summary}
+                image={categoryImage(sub.slug)}
               />
             ))}
           </div>
