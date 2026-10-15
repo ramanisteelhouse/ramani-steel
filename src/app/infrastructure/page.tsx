@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
+import { SITE_PHOTOS } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { EQUIPMENT, PROCESSING, PRODUCT_FORMS, SITE } from "@/lib/site";
 
@@ -32,13 +34,29 @@ export default function InfrastructurePage() {
           description="Beyond stockholding, we cut, stamp and finish material in house. That means a prototype can be produced without tooling, and the same part can move to volume production when the design is settled."
         />
 
-        <div className="mt-8 max-w-3xl space-y-5 leading-relaxed text-muted">
-          <p>
-            We support customers from prototype testing, using laser cutting and
-            waterjet cutting, through to high volume manufacturing using the
-            stamping process. This is the capability behind our busbar and precision
-            sheet metal component work for lithium-ion battery manufacturers.
-          </p>
+        <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+          <div className="max-w-3xl space-y-5 leading-relaxed text-muted">
+            <p>
+              We support customers from prototype testing, using laser cutting and
+              waterjet cutting, through to high volume manufacturing using the
+              stamping process. This is the capability behind our busbar and precision
+              sheet metal component work for lithium-ion battery manufacturers.
+            </p>
+          </div>
+          <figure className=" overflow-hidden rounded-lg border border-line bg-surface">
+            <div className="relative aspect-4/5">
+              <Image
+                src={SITE_PHOTOS.racks.src}
+                alt={SITE_PHOTOS.racks.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+              Round bar, sheet and plate on the racks at our Mumbai stockroom, each marked with grade and size.
+            </figcaption>
+          </figure>
         </div>
       </Section>
 

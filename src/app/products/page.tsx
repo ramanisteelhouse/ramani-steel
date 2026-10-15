@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { Card, Designation, Section, SectionHeading } from "@/components/ui";
 import { getTopCategories, getProductsByCategory, productPath } from "@/lib/data";
+import { categoryImage } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { PRODUCT_FORMS } from "@/lib/site";
 
@@ -56,6 +57,7 @@ export default async function ProductsIndexPage() {
               title={category.name}
               description={category.summary}
               headingLevel="h2"
+              image={categoryImage(category.slug)}
             />
           ))}
         </div>

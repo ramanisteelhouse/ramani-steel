@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -8,6 +9,7 @@ import { Section, SectionHeading } from "@/components/ui";
 import {
   absoluteUrl, breadcrumbSchema, buildMetadata, jsonLdGraph,
 } from "@/lib/seo";
+import { SITE_PHOTOS } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 const TRAIL = [
@@ -163,15 +165,31 @@ export default function ContactPage() {
         <h2 id="map-heading" className="text-xl font-bold text-steel-900">
           Find us
         </h2>
-        <div className="mt-6 overflow-hidden rounded-lg border border-line">
-          <iframe
-            src={SITE.mapEmbedUrl}
-            title={`Map showing ${SITE.name}, ${address.line}, ${address.city}`}
-            className="block h-80 w-full md:h-[28rem]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_2fr]">
+          <figure className="overflow-hidden rounded-lg border border-line bg-surface">
+            <div className="relative aspect-4/5">
+              <Image
+                src={SITE_PHOTOS.storefront.src}
+                alt={SITE_PHOTOS.storefront.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
+              Our shop at 65/73, C.P. Tank Road, Mumbai.
+            </figcaption>
+          </figure>
+          <div className="overflow-hidden rounded-lg border border-line">
+            <iframe
+              src={SITE.mapEmbedUrl}
+              title={`Map showing ${SITE.name}, ${address.line}, ${address.city}`}
+              className="block h-80 w-full lg:h-full lg:min-h-[28rem]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
       </Section>
     </>

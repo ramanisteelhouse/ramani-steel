@@ -89,6 +89,8 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Nickel-plated aluminium busbars" },
     { src: "/images/products/busbars-3.webp", thumb: "/images/products/busbars-3-sm.webp",
       alt: "H-type nickel strips for battery cell interconnection" },
+    { src: "/images/site/nickel-strip-coils.webp", thumb: "/images/site/nickel-strip-coils-sm.webp",
+      alt: "Three coils of nickel strip, bound with steel clips" },
   ],
 };
 
@@ -136,6 +138,12 @@ export function categoryImage(slug: string): ProductImage | null {
   return categoryPhotos(slug).images[0] ?? null;
 }
 
+/** The photo for an industry card: the first of the industry's own image sets. */
+export function industryCardImage(industrySlug: string): ProductImage | null {
+  const set = industryProfile(industrySlug)?.imageSets[0];
+  return set ? (categoryImages(set)[0] ?? null) : null;
+}
+
 /**
  * Image for a product, falling back to its category.
  *
@@ -167,7 +175,16 @@ export function productImage(
 //   illustrative  a styled marketing image, not a photograph of stock
 // ---------------------------------------------------------------------------
 
-export type PhotoScope = "grade" | "family" | "stock" | "illustrative";
+/**
+ * What a photograph shows, which decides its caption:
+ *  - grade: the grade itself, from stock
+ *  - packaged: our own labelled containers of powder
+ *  - family / stock: a stand-in for the material family or the warehouse
+ *  - illustrative: a styled image, not a photograph of stock
+ */
+import { industryProfile } from "@/lib/industries";
+
+export type PhotoScope = "grade" | "packaged" | "family" | "stock" | "illustrative";
 
 /**
  * A grade photograph, as a plain path in public/.
@@ -228,6 +245,22 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "titanium-grade-4": [grade("titanium-grade-4", 1, "Grade 4 titanium sheets stacked, the grade written on each")],
   "titanium-grade-5": [grade("titanium-grade-5", 1, "Grade 5 titanium round bars, ground bright")],
   "titanium-grade-7": [grade("titanium-grade-7", 1, "Grade 7 titanium round bar with its end marked Gr 7")],
+  // Photographs of our own labelled containers (see scripts/import-powder-photos.mjs).
+  // These come first so the Metal Powder category page leads with real packs.
+  "powder-ss316l": [
+    grade("powder-ss316l", 1, "Two 25 kg pails of SS316L-53/15 spherical steel alloy powder with Ramani Steel House labels"),
+    grade("powder-ss316l", 2, "Back label of a 25 kg SS316L-53/15 powder pail, with the handling warning and QR code"),
+    grade("powder-ss316l", 3, "Front label of the SS316L-53/15 powder pail, Fe-Cr-Ni-Mo, 25 kg"),
+  ],
+  "powder-cocrmo": [
+    grade("powder-cocrmo", 1, "Three 5 kg bottles of CoCrMo-53/15 spherical cobalt alloy powder with Ramani Steel House labels"),
+    grade("powder-cocrmo", 2, "A 5 kg bottle of CoCrMo-53/15 spherical cobalt alloy powder, front label"),
+    grade("powder-cocrmo", 3, "Back label of a 5 kg CoCrMo-53/15 powder bottle, with the handling warning and QR code"),
+  ],
+  "powder-ti64": [
+    grade("powder-ti64", 1, "A 5 kg container of Ti64-53/15 spherical titanium alloy powder, Ti-6Al-4V, with its Ramani Steel House label"),
+    grade("powder-ti64", 2, "Back label of a 5 kg Ti64-53/15 powder container, with the handling warning and QR code"),
+  ],
   "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder")],
   "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder")],
   "powder-h13": [grade("powder-h13", 1, "H13 tool steel metal powder")],
@@ -286,9 +319,31 @@ export const STOCK_IMAGE: ProductImage = {
   alt: "Racks of bar, sheet and coil stock in the Ramani Steel House warehouse",
 };
 
+/** Our own premises and stock, for the company pages. */
+export const SITE_PHOTOS = {
+  storefront: {
+    src: assetPath("/images/site/storefront.webp"),
+    thumb: assetPath("/images/site/storefront-sm.webp"),
+    alt: "The Ramani Steel House shop front at 65/73 C.P. Tank Road, Mumbai, with its name board",
+  },
+  racks: {
+    src: assetPath("/images/site/racks.webp"),
+    thumb: assetPath("/images/site/racks-sm.webp"),
+    alt: "Racks of round bar, sheet and plate stock at Ramani Steel House, each bar end marked with its grade and size",
+  },
+  nickelStrip: {
+    src: assetPath("/images/site/nickel-strip-coils.webp"),
+    thumb: assetPath("/images/site/nickel-strip-coils-sm.webp"),
+    alt: "Three coils of nickel strip, bound with steel clips",
+  },
+} satisfies Record<string, ProductImage>;
+
 export type PhotoSet = { images: ProductImage[]; scope: PhotoScope };
 
 const isPowder = (slug: string) => slug.startsWith("powder-");
+
+/** Powders shown as photographs of our own packs; the rest are still styled images. */
+const PACKED_POWDERS = new Set(["powder-ss316l", "powder-cocrmo", "powder-ti64"]);
 
 /**
  * Photographs for a product page, most specific first.
@@ -299,7 +354,8 @@ const isPowder = (slug: string) => slug.startsWith("powder-");
 export function productPhotos(slug: string, categorySlug: string): PhotoSet | null {
   const own = GRADE_IMAGES[slug];
   if (own?.length) {
-    return { images: own.map(based), scope: isPowder(slug) ? "illustrative" : "grade" };
+    const scope: PhotoScope = !isPowder(slug) ? "grade" : PACKED_POWDERS.has(slug) ? "packaged" : "illustrative";
+    return { images: own.map(based), scope };
   }
   if (categorySlug === "metal-powder") return null;
 
@@ -315,10 +371,13 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
 /** Photographs for a category page: its own, its parent's, or general stock. */
 export function categoryPhotos(slug: string): PhotoSet {
   if (slug === "metal-powder") {
-    const powders = Object.entries(GRADE_IMAGES)
-      .filter(([key]) => isPowder(key))
-      .map(([, imgs]) => imgs[0]);
-    return { images: powders.slice(0, 3).map(based), scope: "illustrative" };
+    const powders = Object.entries(GRADE_IMAGES).filter(([key]) => isPowder(key));
+    const shown = powders.slice(0, 3);
+    const allPacked = shown.every(([key]) => PACKED_POWDERS.has(key));
+    return {
+      images: shown.map(([, imgs]) => based(imgs[0])),
+      scope: allPacked ? "packaged" : "illustrative",
+    };
   }
   const own = CATEGORY_IMAGES[slug];
   if (own?.length) return { images: own.map(based), scope: "family" };
@@ -338,6 +397,8 @@ export function photoCaption(scope: PhotoScope, subject: string): string {
       return "From our stock — representative of this material family, not necessarily this exact grade.";
     case "stock":
       return "Bar, sheet and coil in our warehouse. A photograph of this material is not yet available.";
+    case "packaged":
+      return `${subject}, packed and labelled in our own containers.`;
     case "illustrative":
       return "Illustrative image.";
   }
