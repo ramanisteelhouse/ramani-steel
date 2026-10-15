@@ -16,7 +16,7 @@ const TRAIL = [
 export const metadata: Metadata = buildMetadata({
   title: "Manufacturing & Processing Capability",
   description:
-    "Power presses, tool room and cutting at Ramani Steel House: stamping, punching, laser and waterjet cutting, slitting, shearing and band saw cutting for metal components.",
+    "Power presses, tool room and cutting at Ramani Steel House: stamping, punching, laser and waterjet cutting, slitting, shearing and band saw cutting.",
   path: "/infrastructure",
 });
 
