@@ -39,15 +39,15 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
     { src: "/images/products/nickel-alloys-2.webp", thumb: "/images/products/nickel-alloys-2-sm.webp",
       alt: "Nickel alloy round bar ends showing mill markings" },
     { src: "/images/products/nickel-alloys-3.webp", thumb: "/images/products/nickel-alloys-3-sm.webp",
-      alt: "Bundled nickel alloy bar stock" },
+      alt: "Bundled nickel alloy round bars in stock" },
   ],
   inconel: [
     { src: "/images/products/inconel-1.webp", thumb: "/images/products/inconel-1-sm.webp",
-      alt: "Inconel round bars in stock" },
+      alt: "Inconel round bars of several diameters in stock" },
     { src: "/images/products/inconel-2.webp", thumb: "/images/products/inconel-2-sm.webp",
-      alt: "Inconel round bar cross-sections" },
+      alt: "Inconel round bar cut ends showing the cross-section" },
     { src: "/images/products/inconel-3.webp", thumb: "/images/products/inconel-3-sm.webp",
-      alt: "Inconel sheet and plate stock" },
+      alt: "Inconel sheet and plate stacked in stock" },
   ],
   hastelloy: [
     { src: "/images/products/hastelloy-1.webp", thumb: "/images/products/hastelloy-1-sm.webp",
@@ -67,7 +67,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
   ],
   "stainless-steel": [
     { src: "/images/products/stainless-steel-1.webp", thumb: "/images/products/stainless-steel-1-sm.webp",
-      alt: "Stainless steel 304 blocks in stock" },
+      alt: "Stainless steel 304 blocks with sawn faces, in stock" },
     { src: "/images/products/stainless-steel-2.webp", thumb: "/images/products/stainless-steel-2-sm.webp",
       alt: "Stainless steel block, machined face detail" },
     // Deliberately two images, not three. The source folder's third file
@@ -86,7 +86,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
     { src: "/images/products/busbars-1.webp", thumb: "/images/products/busbars-1-sm.webp",
       alt: "Copper busbars manufactured for lithium-ion battery packs" },
     { src: "/images/products/busbars-2.webp", thumb: "/images/products/busbars-2-sm.webp",
-      alt: "Nickel-plated aluminium busbars" },
+      alt: "Nickel-plated aluminium busbars for lithium-ion battery packs" },
     { src: "/images/products/busbars-3.webp", thumb: "/images/products/busbars-3-sm.webp",
       alt: "H-type nickel strips for battery cell interconnection" },
     { src: "/images/site/nickel-strip-coils.webp", thumb: "/images/site/nickel-strip-coils-sm.webp",
@@ -259,12 +259,12 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
     grade("powder-ti64", 2, "Back label of a 5 kg Ti64-53/15 powder container, with the handling warning and QR code"),
     grade("powder-ti64", 4, "A 5 kg Ti64-53/15 powder container with its handle, seen from the back label side"),
   ],
-  "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder")],
-  "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder")],
-  "powder-h13": [grade("powder-h13", 1, "H13 tool steel metal powder")],
-  "powder-inconel-625": [grade("powder-inconel-625", 1, "Inconel 625 nickel alloy metal powder")],
-  "powder-inconel-718": [grade("powder-inconel-718", 1, "Inconel 718 nickel alloy metal powder")],
-  "powder-ms1": [grade("powder-ms1", 1, "MS1 maraging steel metal powder")],
+  "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder for additive manufacturing, illustrative image")],
+  "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder for additive manufacturing, illustrative image")],
+  "powder-h13": [grade("powder-h13", 1, "H13 tool steel metal powder for additive manufacturing, illustrative image")],
+  "powder-inconel-625": [grade("powder-inconel-625", 1, "Inconel 625 nickel alloy metal powder for additive manufacturing, illustrative image")],
+  "powder-inconel-718": [grade("powder-inconel-718", 1, "Inconel 718 nickel alloy metal powder for additive manufacturing, illustrative image")],
+  "powder-ms1": [grade("powder-ms1", 1, "MS1 maraging steel metal powder for additive manufacturing, illustrative image")],
 };
 
 /**
