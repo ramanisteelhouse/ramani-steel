@@ -2,7 +2,6 @@
 
 import { assetPath } from "@/lib/build-mode";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { cx } from "@/components/ui";
@@ -49,21 +48,23 @@ export function SiteHeader({
         <div className="flex h-20 items-center justify-between gap-4 md:h-24">
           <Link href="/" aria-label="Ramani Steel House, home" className="shrink-0">
             {/*
-              The vector logo, at its own intrinsic ratio (4598 × 969).
+              The logo, rendered from the vector master to WebP at two sizes. The SVG
+              is 123 KB because it is a traced outline; these are 7 KB and 13 KB.
+              The master stays in public/images/brand for print and the like.
 
-              `unoptimized` because an SVG is already resolution-independent —
-              putting it through the image optimiser would rasterise it and lose
-              the crispness that is the whole reason for shipping vector.
-
-              priority: the logo is above the fold on every page.
+              fetchPriority: the logo is above the fold on every page.
             */}
-            <Image
-              src={assetPath("/images/brand/logo-horizontal.svg")}
+            {/* eslint-disable-next-line @next/next/no-img-element -- a fixed-size logo in two
+                resolutions; next/image would add nothing here */}
+            <img
+              src={assetPath("/images/brand/logo-horizontal-1x.webp")}
+              srcSet={`${assetPath("/images/brand/logo-horizontal-1x.webp")} 320w, ${assetPath("/images/brand/logo-horizontal-2x.webp")} 640w`}
+              sizes="(min-width: 768px) 304px, 228px"
               alt="Ramani Steel House"
-              width={4598}
-              height={969}
-              priority
-              unoptimized
+              width={640}
+              height={135}
+              fetchPriority="high"
+              decoding="async"
               className="h-12 w-auto md:h-16"
             />
           </Link>

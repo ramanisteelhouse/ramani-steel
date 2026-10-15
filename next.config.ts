@@ -33,8 +33,8 @@ const CSP = [
  * The static export, for the GitHub Pages preview.
  *
  * Pages serves files, not a Node server, so this build drops the enquiry server
- * action, the legacy redirects, the security headers and image optimisation —
- * none of which a static host can run. It is a preview of design and content
+ * action, the legacy redirects and the security headers, and replaces image
+ * optimisation with pre-built sizes — none of which a static host can run. It is a preview of design and content
  * only; the real site needs a host that runs a server, or the enquiry forms stop
  * capturing leads. See src/lib/build-mode.ts.
  */
@@ -57,7 +57,9 @@ const staticExportConfig: NextConfig = {
   // routes 404.
   trailingSlash: true,
   ...(basePath ? { basePath, assetPrefix: basePath } : {}),
-  images: { unoptimized: true },
+  // No server to resize on request, so images are made at build time in two widths
+  // and the loader picks between them. See src/lib/image-loader.ts.
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
   turbopack: {
     // Keeps the "use server" module out of the graph entirely — a static export
     // cannot compile a server action, so excluding it is what makes this build

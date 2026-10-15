@@ -7,7 +7,7 @@ import { ContactPanel } from "@/components/contact-panel";
 import { submitInquiry } from "@/lib/actions";
 import { FORMS_UNAVAILABLE, assetPath } from "@/lib/build-mode";
 import { BROCHURE_PATH } from "@/lib/site";
-import type { InquiryResult } from "@/lib/validation";
+import type { InquiryResult } from "@/lib/inquiry-result";
 
 const UNLOCK_KEY = "rsh-brochure-unlocked";
 

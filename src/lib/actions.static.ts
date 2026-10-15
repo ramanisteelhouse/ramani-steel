@@ -24,7 +24,7 @@
  * Plain fetch rather than supabase-js: one POST does not justify shipping a
  * client library to every product page.
  */
-import { submittedValues, type InquiryResult } from "@/lib/validation";
+import { submittedValues, type InquiryResult } from "@/lib/inquiry-result";
 
 const SUCCESS_MESSAGE =
   "Thank you. Your enquiry has been received and our sales team will contact you shortly.";
