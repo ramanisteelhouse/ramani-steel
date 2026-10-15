@@ -16,11 +16,12 @@ import {
   SOURCING_COUNTRIES, yearsInBusiness,
 } from "@/lib/site";
 import { buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
+import { fitTitle } from "@/lib/seo-title";
+import { HOME_SEO } from "@/lib/seo-pages";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Nickel Alloy, Stainless Steel & Titanium Supplier & Stockist",
-  description:
-    "Supplier and stockist of nickel alloys, stainless steel, titanium and duplex since 1974, and manufacturer of nickel strips and busbars. Mumbai, India.",
+  title: fitTitle(HOME_SEO.titles),
+  description: HOME_SEO.description,
   path: "/",
 });
 
@@ -161,7 +162,7 @@ export default async function HomePage() {
             <h1 className="text-display text-white">
               Nickel Alloys, Titanium and
               <br className="hidden sm:block" />{" "}
-              <span className="brand-gradient-text">Stainless Steel</span>, in stock.
+              <span className="brand-gradient-text">Stainless Steel</span> Stockist in Mumbai
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-steel-200 md:text-xl">
