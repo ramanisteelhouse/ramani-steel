@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { submitInquiry } from "@/lib/actions";
-import type { InquiryResult } from "@/lib/validation";
+import type { InquiryResult } from "@/lib/inquiry-result";
 import { cx } from "@/components/ui";
 import { ContactPanel } from "@/components/contact-panel";
 import { FORMS_UNAVAILABLE } from "@/lib/build-mode";

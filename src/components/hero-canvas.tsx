@@ -10,10 +10,11 @@ import { useEffect, useState } from "react";
  * component. Keeping it separate means the hero itself stays server-rendered, so
  * the <h1> and CTAs never wait on WebGL.
  *
- * The scene mounts on a short timer after hydration rather than immediately, so
- * three.js does not compete with the LCP text. On narrow viewports it is skipped
- * altogether: the canvas would sit behind the headline while still costing a
- * mobile connection ~600KB, and the gradient underneath is the design there.
+ * The scene is ~250 KB of script, so it waits: until the page has loaded, then until
+ * the browser is idle, and never on a narrow screen, a slow or data-saving
+ * connection, or for a visitor who prefers reduced motion. The headline, photos
+ * and links are all usable before it arrives, and the gradient underneath is the
+ * design where it does not.
  */
 const HeroScene = dynamic(() => import("@/components/hero-scene"), {
   ssr: false,
@@ -28,9 +29,30 @@ export function HeroCanvas() {
 
   useEffect(() => {
     if (window.innerWidth < MIN_WIDTH) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
 
-    const handle = window.setTimeout(() => setShow(true), 300);
-    return () => window.clearTimeout(handle);
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      const idle = (window as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
+        .requestIdleCallback;
+      if (idle) idle(() => !cancelled && setShow(true), { timeout: 4000 });
+      else setShow(true);
+    };
+    // After the load event, plus a beat for the page to settle.
+    const handle = window.setTimeout(
+      () => (document.readyState === "complete" ? start() : window.addEventListener("load", start, { once: true })),
+      1200,
+    );
+    return () => {
+      cancelled = true;
+      window.clearTimeout(handle);
+      window.removeEventListener("load", start);
+    };
   }, []);
 
   if (!show) return null;

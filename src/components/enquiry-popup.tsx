@@ -8,17 +8,22 @@ import { ContactPanel } from "@/components/contact-panel";
 import { submitInquiry } from "@/lib/actions";
 import { FORMS_UNAVAILABLE } from "@/lib/build-mode";
 import { SITE } from "@/lib/site";
-import type { InquiryResult } from "@/lib/validation";
+import type { InquiryResult } from "@/lib/inquiry-result";
 
 /**
  * The "Leaving so soon?" enquiry popup.
  *
- * When it opens
+ * When it opens by itself
  *  - on a desktop, when the pointer leaves through the top of the window (the
  *    visitor is heading for the tabs or the address bar), or
- *  - on any device, once the visitor has read past 60% of the page.
+ *  - on any device, once the visitor has read 40% of the page, or has stayed 25
+ *    seconds.
  * Never in the first 10 seconds, never twice in a session, and not again for
  * three days after it is closed (a month after an enquiry is sent).
+ *
+ * A "Get a quote" button stays at the corner of the page and opens the same form
+ * whenever the visitor wants it, so the form is always reachable even once the
+ * popup has been dismissed.
  *
  * Why not on landing: Google demotes pages that cover the content with a popup
  * the moment a visitor arrives from search. This waits until the page has been
@@ -32,7 +37,8 @@ const SUPPRESSED = /^\/(request-quote|contact|brochure|privacy|terms|cookies)(\/
 const STORAGE_KEY = "rsh-enquiry-popup";
 const SESSION_KEY = "rsh-enquiry-popup-shown";
 const ARM_AFTER_MS = 10_000;
-const SCROLL_TRIGGER = 0.6;
+const SCROLL_TRIGGER = 0.4;
+const DWELL_MS = 25_000;
 const DAY = 24 * 60 * 60 * 1000;
 
 function snoozed(): boolean {
@@ -64,9 +70,11 @@ export function EnquiryPopup() {
   // crawler reads.
   const [opened, setOpened] = useState(false);
 
-  const open = useCallback(() => {
+  const open = useCallback((fromButton = false) => {
     const dialog = dialogRef.current;
-    if (!dialog || shownRef.current || dialog.open || snoozed()) return;
+    if (!dialog || dialog.open) return;
+    // The button is the visitor's own choice, so it ignores the once-only rules.
+    if (!fromButton && (shownRef.current || snoozed())) return;
     // The page's own heading is the best guess at what the visitor was after.
     // Headings read "Titanium Round Bars Supplier & Stockist in Mumbai, India";
     // the buyer's query is the part before the role.
@@ -84,6 +92,7 @@ export function EnquiryPopup() {
       /* ignore */
     }
     dialog.showModal();
+    if (fromButton) return;
     // Snoozed from the moment it opens rather than when it closes: a close event
     // is not guaranteed to fire (a tab left in the background, a crash), and a
     // popup that returns on every page after being dismissed once is worse than
@@ -97,6 +106,7 @@ export function EnquiryPopup() {
     const timer = window.setTimeout(() => {
       armed = true;
     }, ARM_AFTER_MS);
+    const dwell = window.setTimeout(() => open(), DWELL_MS);
 
     const onMouseOut = (event: MouseEvent) => {
       if (armed && event.clientY <= 0 && !event.relatedTarget) open();
@@ -112,53 +122,66 @@ export function EnquiryPopup() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(dwell);
       document.removeEventListener("mouseout", onMouseOut);
       window.removeEventListener("scroll", onScroll);
     };
   }, [pathname, open]);
 
   const close = () => dialogRef.current?.close();
+  const suppressed = SUPPRESSED.test(pathname);
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="popup-title"
-      onClose={() => snooze(3)}
-      onClick={(event) => {
-        // A click on the backdrop lands on the <dialog> itself, not on its content.
-        if (event.target === dialogRef.current) close();
-      }}
-      className="m-auto w-[min(92vw,30rem)] rounded-xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-steel-900/60 max-sm:m-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
-    >
-      {opened && (
-        <div className="max-h-[88vh] overflow-y-auto p-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 id="popup-title" className="text-2xl font-bold text-steel-900">
-                Leaving so soon?
-              </h2>
-              <p className="mt-1 text-lg font-semibold text-brand-700">
-                Tell us what you were looking for
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close"
-              className="-mr-2 -mt-2 flex size-10 items-center justify-center rounded-md text-2xl text-muted hover:bg-surface-subtle"
-            >
-              <span aria-hidden="true">×</span>
-            </button>
-          </div>
-
-          {FORMS_UNAVAILABLE ? (
-            <ContactPanel productName={topic || undefined} className="mt-5" />
-          ) : (
-            <PopupForm topic={topic} onDone={() => snooze(30)} />
-          )}
-        </div>
+    <>
+      {!suppressed && (
+        <button
+          type="button"
+          onClick={() => open(true)}
+          className="fixed bottom-4 right-4 z-30 min-h-12 rounded-full bg-brand-700 px-5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-brand-800 print:hidden"
+        >
+          Get a quote
+        </button>
       )}
-    </dialog>
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="popup-title"
+        onClose={() => snooze(3)}
+        onClick={(event) => {
+          // A click on the backdrop lands on the <dialog> itself, not on its content.
+          if (event.target === dialogRef.current) close();
+        }}
+        className="m-auto w-[min(92vw,30rem)] rounded-xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-steel-900/60 max-sm:m-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
+      >
+        {opened && (
+          <div className="max-h-[88vh] overflow-y-auto p-6">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2 id="popup-title" className="text-2xl font-bold text-steel-900">
+                  Leaving so soon?
+                </h2>
+                <p className="mt-1 text-lg font-semibold text-brand-700">
+                  Tell us what you were looking for
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close"
+                className="-mr-2 -mt-2 flex size-10 items-center justify-center rounded-md text-2xl text-muted hover:bg-surface-subtle"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+
+            {FORMS_UNAVAILABLE ? (
+              <ContactPanel productName={topic || undefined} className="mt-5" />
+            ) : (
+              <PopupForm topic={topic} onDone={() => snooze(30)} />
+            )}
+          </div>
+        )}
+      </dialog>
+    </>
   );
 }
 

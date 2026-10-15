@@ -6,7 +6,8 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
-import { EnquiryPopup } from "@/components/enquiry-popup";
+import { EnquiryPopupLoader } from "@/components/enquiry-popup-loader";
+import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { SITE } from "@/lib/site";
 import { jsonLdGraph, organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -74,7 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <EnquiryPopup />
+        <EnquiryPopupLoader />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
