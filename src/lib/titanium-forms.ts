@@ -167,6 +167,11 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
           "Material is supplied with the mill test certificate, which reports the chemistry and mechanical properties of the heat you receive. If you need third-party inspection or a specific certificate type, say so in the enquiry and we confirm what we can arrange before you order.",
       },
       {
+        question: "What decides the price of titanium sheet?",
+        answer:
+          "The grade, the thickness and size, the quantity, whether it is cut to size, the standard and certificate you need, and the current titanium market. We quote against a specific requirement rather than publish a rate: send the grade, thickness, width, length and quantity, and we confirm availability and price.",
+      },
+      {
         question: "Do you supply titanium pipe or tube?",
         answer:
           "No. We supply titanium as sheet, plate and round bar, and as titanium powder for additive manufacturing. If your requirement is pipe or tube we would rather tell you now than waste your time.",
@@ -246,6 +251,11 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
         question: "Do you cut titanium plate to size?",
         answer:
           "Yes — by waterjet, laser or band saw, subject to thickness. Tell us the part dimensions and quantity and we quote cut sizes rather than a full plate, which also cuts the cost of material you would otherwise pay for and discard.",
+      },
+      {
+        question: "What decides the price of titanium plate?",
+        answer:
+          "The grade, the thickness and size, the quantity, whether it is cut to size, the standard and certificate you need, and the current titanium market. We quote against a specific requirement rather than publish a rate: send the grade, thickness, width, length and quantity, and we confirm availability and price.",
       },
       {
         question: "Do you supply titanium pipe or tube?",
@@ -328,6 +338,11 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
         question: "Can I buy titanium bar for medical implants?",
         answer:
           "Surgical implants are specified to ASTM F136 (Grade 23 ELI), which is a different standard from B348 with tighter limits and its own testing. Tell us the standard your part is made to and we confirm what we can supply against it before you order.",
+      },
+      {
+        question: "What decides the price of titanium round bar?",
+        answer:
+          "The grade, the diameter and length, the quantity, whether it is cut to size, the standard and certificate you need, and the current titanium market. We quote against a specific requirement rather than publish a rate: send the grade, diameter and length and quantity, and we confirm availability and price.",
       },
       {
         question: "Do you supply titanium pipe or tube?",

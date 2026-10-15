@@ -14,6 +14,7 @@ import {
 import { categoryImage, categoryImages, type ProductImage } from "@/lib/images";
 import { industryProfile } from "@/lib/industries";
 import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
+import { INDUSTRY_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PROCESSING, PRODUCT_FORMS } from "@/lib/site";
 
@@ -31,9 +32,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const profile = industryProfile(slug);
 
+  const seo = INDUSTRY_SEO[industry.slug];
   return buildMetadata({
-    title: fitTitle(supplierTitles(profile?.titleSubject ?? `${industry.name} Materials`)),
-    description: industry.summary,
+    title: fitTitle(seo?.titles ?? supplierTitles(profile?.titleSubject ?? `${industry.name} Materials`)),
+    description: seo?.description ?? industry.summary,
     path: `/industries/${industry.slug}`,
   });
 }
@@ -108,7 +110,7 @@ export default async function IndustryPage({ params }: Params) {
             <SectionHeading
               as="h1"
               eyebrow="Industries"
-              title={profile?.h1 ?? `${industry.name} materials`}
+              title={INDUSTRY_SEO[industry.slug]?.h1 ?? profile?.h1 ?? `${industry.name} materials`}
               description={industry.summary}
             />
             {profile?.intro && (

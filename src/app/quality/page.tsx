@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/json-ld";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import { Section, SectionHeading } from "@/components/ui";
 import { NSSC_IMAGE } from "@/lib/images";
+import { PAGE_SEO } from "@/lib/seo-pages";
+import { fitTitle } from "@/lib/seo-title";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import {
   CERTIFICATIONS, SOURCING_COUNTRIES,
@@ -19,9 +21,8 @@ const TRAIL = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: "Quality, Certifications & Traceability",
-  description:
-    "Ramani Steel House is certified to AS9120:2018 for aerospace stockist distributors, ISO 9001:2015 and ISO 14001. Download the certificates and see our material documentation policy.",
+  title: fitTitle(PAGE_SEO.quality.titles),
+  description: PAGE_SEO.quality.description,
   path: "/quality",
 });
 
@@ -45,7 +46,7 @@ export default function QualityPage() {
         <SectionHeading
           as="h1"
           eyebrow="Quality"
-          title="Certified, and happy to prove it"
+          title={PAGE_SEO.quality.h1}
           description={`Our management systems are independently assessed, including to AS9120:2018 — the aerospace standard written specifically for stockist distributors. Every certificate below is downloadable in full.`}
         />
       </Section>

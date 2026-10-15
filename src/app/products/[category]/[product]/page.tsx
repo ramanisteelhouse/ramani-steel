@@ -62,9 +62,12 @@ function describe(
   uns: string | null,
   forms: string[],
   standards: string[],
-  made = false,
+  categorySlug: string,
 ): string {
-  const unsPart = uns ? ` (UNS ${uns})` : "";
+  const made = MANUFACTURED_CATEGORIES.has(categorySlug);
+  const powder = categorySlug === "metal-powder";
+  // Not repeated where the name already carries it: "Duplex 2205 (S31803) (UNS S31803)".
+  const unsPart = uns && !name.includes(uns) ? ` (UNS ${uns})` : "";
   // Two forms from a stock-derived list: listing all five produced "in sheet,
   // plate, sheet (2b finish), cold rolled, coil", which reads badly and pushes the
   // useful part of the description past the SERP cutoff. A confirmed list of
@@ -79,7 +82,16 @@ function describe(
         }`.toLowerCase()
       : "";
   const standardPart = standards.length > 0 ? ` to ${standards[0]}` : "";
-  return `${name}${unsPart}${formPart}${standardPart} from ${SITE.name}, ${made ? "manufacturer and supplier" : "supplier and stockist"} in Mumbai since ${SITE.foundedYear}. Request current sizes, stock and pricing.`;
+  // A powder's "forms" are the additive-manufacturing processes it suits, which do
+  // not read as a product form, so it is described by what it is.
+  const kind = powder ? ", gas-atomised powder for 3D printing" : formPart;
+  const base = `${name}${unsPart}${kind}${standardPart} from ${SITE.name}, ${made ? "manufacturer and supplier" : "supplier and stockist"} in Mumbai since ${SITE.foundedYear}.`;
+  // The longest closing line that keeps the description inside the 160 characters
+  // a result shows, rather than letting a long grade name cut it off mid-sentence.
+  const tail = [" Request current sizes, stock and pricing.", " Request sizes and pricing.", " Get a quote."].find(
+    (t) => base.length + t.length <= 160,
+  );
+  return base + (tail ?? "");
 }
 
 /**
@@ -139,6 +151,17 @@ function headlineForms(
 function titleFor(name: string, slug: string, forms: string[], categorySlug: string): string {
   const all = headlineForms(name, slug, forms, categorySlug);
   const [primary] = all;
+  // The governing standard is part of how a buyer searches ("inconel 625 astm
+  // b443"), and it is what the page's spec table is built on, so it earns a place
+  // in the title wherever the budget allows. "ASTM B443 / ASME SB-443" is reduced
+  // to its first half.
+  const standard = gradeSpec(slug)?.standards?.[0]?.split(" / ")[0];
+  const withStandard = standard
+    ? [
+        ...(primary ? [`${name} ${primary} ${standard} Stockist in Mumbai`] : []),
+        `${name} ${standard} Stockist in Mumbai, India`,
+      ]
+    : [];
 
   // Where the family has a confirmed list, lead with every form: the grade page is
   // one buyers reach from "titanium grade 2 round bar" as readily as from "...
@@ -149,8 +172,19 @@ function titleFor(name: string, slug: string, forms: string[], categorySlug: str
       ? [`${name} ${joinForms(all)} Stockist in Mumbai`, `${name} ${joinForms(all)} Stockist India`]
       : [];
 
+  // Nickel strip and busbars are made here, so they are "manufacturer", not "stockist".
+  if (MANUFACTURED_CATEGORIES.has(categorySlug)) {
+    return fitTitle([
+      `${name} Manufacturer & Supplier in Mumbai`,
+      `${name} Manufacturer in Mumbai, India`,
+      `${name} Manufacturer in India`,
+      `${name} Manufacturer`,
+    ]);
+  }
+
   return fitTitle([
     ...multi,
+    ...withStandard,
     ...(primary ? supplierTitles(`${name} ${primary}`) : []),
     ...supplierTitles(name),
   ]);
@@ -173,7 +207,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return buildMetadata({
     title: titleFor(product.name, product.slug, forms, product.categorySlug),
-    description: describe(product.name, product.uns, forms, spec?.standards ?? [], MANUFACTURED_CATEGORIES.has(product.categorySlug)),
+    description: describe(product.name, product.uns, forms, spec?.standards ?? [], product.categorySlug),
     path: productPath(product),
     ogImage: photos?.images[0]?.src ?? null,
   });
@@ -216,7 +250,7 @@ export default async function ProductPage({ params }: Params) {
   const photos = productPhotos(product.slug, product.categorySlug);
   const forms = stockedForms(product.slug, product.categorySlug);
   const h1Forms = headlineForms(product.name, product.slug, forms, product.categorySlug);
-  const description = describe(product.name, product.uns, forms, spec?.standards ?? [], MANUFACTURED_CATEGORIES.has(categorySlug));
+  const description = describe(product.name, product.uns, forms, spec?.standards ?? [], categorySlug);
 
   // Every true name for this material — the names buyers actually type. See
   // designations.ts; nothing here is invented to widen the net.
@@ -354,7 +388,11 @@ export default async function ProductPage({ params }: Params) {
             <SectionHeading
               as="h1"
               eyebrow={`Supplier & stockist · ${categoryName}`}
-              title={h1Forms.length > 0 ? `${product.name} ${joinForms(h1Forms)}` : product.name}
+              title={
+                h1Forms.length > 0
+                  ? `${product.name} ${joinForms(h1Forms)}`
+                  : `${product.name} — ${MANUFACTURED_CATEGORIES.has(categorySlug) ? "Manufacturer & Supplier" : "Supplier & Stockist"} in ${SITE.address.city}`
+              }
               description={description}
             />
 

@@ -7,6 +7,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
 import { SITE_PHOTOS } from "@/lib/images";
+import { PAGE_SEO } from "@/lib/seo-pages";
+import { fitTitle } from "@/lib/seo-title";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import {
   CERTIFICATIONS, CORE_VALUES, LOCATIONS, MISSION, NIPPON_PARTNERSHIP, SITE,
@@ -20,9 +22,8 @@ const TRAIL = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us — Metal Stockholders Since 1974",
-  description:
-    "Ramani Steel House is a family-owned partnership firm in Mumbai, importing and stockholding nickel alloys, stainless steel and titanium since 1974, and working in collaboration with Nippon Steel Stainless Corporation, Japan.",
+  title: fitTitle(PAGE_SEO.about.titles),
+  description: PAGE_SEO.about.description,
   path: "/about",
 });
 

@@ -18,6 +18,7 @@ import {
 import {
   breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph, speakableSchema,
 } from "@/lib/seo";
+import { FORM_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { Reviewed } from "@/components/reviewed";
 import { CERTIFICATIONS, PROCESSING, SITE, SUPPLY_ROLES, updatedOn } from "@/lib/site";
@@ -44,8 +45,8 @@ const fmt = (n: number, dp: number) => n.toFixed(dp);
 
 export function titaniumFormMetadata(form: TitaniumForm): Metadata {
   return buildMetadata({
-    title: fitTitle(supplierTitles(form.plural)),
-    description: form.metaDescription,
+    title: fitTitle(FORM_SEO[form.slug]?.titles ?? supplierTitles(form.plural)),
+    description: FORM_SEO[form.slug]?.description ?? form.metaDescription,
     path: titaniumFormPath(form.slug),
     ogImage: titaniumFormPhotos(form.slug)?.images[0]?.src ?? null,
   });
@@ -146,7 +147,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             <SectionHeading
               as="h1"
               eyebrow={`${SUPPLY_ROLES.slice(0, 2).join(" & ")} · Titanium`}
-              title={`${form.plural} Supplier & Stockist in ${SITE.address.city}, India`}
+              title={FORM_SEO[form.slug]?.h1 ?? `${form.plural} Supplier & Stockist in ${SITE.address.city}, India`}
               description={`${form.plural} to ${form.astm} / ${form.asme} in commercially pure and alloy grades, cut to size, from ${SITE.name} — supplier and stockist since ${SITE.foundedYear}.`}
             />
 

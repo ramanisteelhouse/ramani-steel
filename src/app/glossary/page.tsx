@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: "Metallurgy Glossary — PREN, Sensitisation, H Grades",
   description:
-    "Plain definitions of the terms used when specifying nickel alloys, stainless steel, titanium and duplex: PREN, sensitisation, knife-line attack, H grades, ELI, mill test certificates and more.",
+    "Plain definitions of terms used when specifying nickel alloys, stainless, titanium and duplex: PREN, sensitisation, H grades, ELI, mill test certificates and more.",
   path: "/glossary",
 });
 

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ...(NOINDEX ? { robots: { index: false, follow: false } } : {}),
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Nickel Alloy, Stainless Steel & Titanium Supplier & Stockist`,
+    default: `${SITE.name} | Nickel Alloy, Titanium & Stainless Steel Stockist in Mumbai`,
     template: `%s`, // pages already append the brand via buildMetadata
   },
   description: SITE.tagline,

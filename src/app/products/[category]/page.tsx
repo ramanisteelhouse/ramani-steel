@@ -18,6 +18,7 @@ import { categoryImage, categoryPhotos, photoCaption } from "@/lib/images";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
+import { CATEGORY_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PROCESSING, PRODUCT_FORMS } from "@/lib/site";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
@@ -79,9 +80,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const category = await getCategory(slug);
   if (!category) return {};
 
+  const seo = CATEGORY_SEO[category.slug];
   return buildMetadata({
-    title: fitTitle(supplierTitles(category.name)),
-    description: describeCategory(category.summary),
+    title: fitTitle(seo?.titles ?? supplierTitles(category.name)),
+    description: seo?.description ?? describeCategory(category.summary),
     path: `/products/${category.slug}`,
     ogImage: categoryPhotos(category.slug).images[0]?.src ?? null,
   });
@@ -130,7 +132,7 @@ export default async function CategoryPage({ params }: Params) {
             <SectionHeading
               as="h1"
               eyebrow={parent ? parent.name : "Product range"}
-              title={category.name}
+              title={CATEGORY_SEO[category.slug]?.h1 ?? category.name}
               description={category.summary}
             />
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

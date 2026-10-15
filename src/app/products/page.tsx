@@ -6,6 +6,8 @@ import { JsonLd } from "@/components/json-ld";
 import { Card, Designation, Section, SectionHeading } from "@/components/ui";
 import { getTopCategories, getProductsByCategory, productPath } from "@/lib/data";
 import { categoryImage } from "@/lib/images";
+import { PAGE_SEO } from "@/lib/seo-pages";
+import { fitTitle } from "@/lib/seo-title";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { PRODUCT_FORMS } from "@/lib/site";
 
@@ -15,9 +17,8 @@ const TRAIL = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: "Products — Nickel Alloys, Stainless Steel, Titanium",
-  description:
-    "Full product range: pure nickel, Inconel, Incoloy, Monel, Hastelloy, Nimonic, titanium, stainless steel, duplex, super duplex, 6Mo and busbars, supplied from Mumbai.",
+  title: fitTitle(PAGE_SEO.products.titles),
+  description: PAGE_SEO.products.description,
   path: "/products",
 });
 
@@ -39,7 +40,7 @@ export default async function ProductsIndexPage() {
         <SectionHeading
           as="h1"
           eyebrow="Product range"
-          title="Nickel alloys, stainless steel, titanium and busbars"
+          title={PAGE_SEO.products.h1}
           description="Grades are listed exactly as we supply them, with UNS designations where they apply. Availability changes with the market, so send your requirement and we will confirm current stock, form and size."
         />
 
