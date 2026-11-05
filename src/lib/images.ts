@@ -201,6 +201,17 @@ const grade = (slug: string, n: number, alt: string): ProductImage => ({
   alt,
 });
 
+/**
+ * A photograph filed under a descriptive name rather than slug-and-number. The
+ * file name is read by image search, so "ti64-53-15-titanium-alloy-powder-5kg-
+ * container" says more than "powder-ti64-3". Used for the powder pack photos.
+ */
+const named = (file: string, alt: string): ProductImage => ({
+  src: `/images/grades/${file}.webp`,
+  thumb: `/images/grades/${file}-sm.webp`,
+  alt,
+});
+
 const GRADE_IMAGES: Record<string, ProductImage[]> = {
   // Both reuse photographs already imported for their family. The super duplex
   // plate's mill stamp reads "GRADE 2507"; the stainless blocks come from the
@@ -248,16 +259,16 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   // Photographs of our own labelled containers (see scripts/import-powder-photos.mjs).
   // These come first so the Metal Powder category page leads with real packs.
   "powder-cocrmo": [
-    grade("powder-cocrmo", 1, "Three 5 kg bottles of CoCrMo-53/15 spherical cobalt alloy powder with Ramani Steel House labels"),
-    grade("powder-cocrmo", 2, "A 5 kg bottle of CoCrMo-53/15 spherical cobalt alloy powder, front label"),
-    grade("powder-cocrmo", 3, "Back label of a 5 kg CoCrMo-53/15 powder bottle, with the handling warning and QR code"),
-    grade("powder-cocrmo", 4, "A 5 kg bottle of CoCrMo-53/15 powder turned to show its warning label and QR code"),
+    named("cocrmo-53-15-cobalt-chrome-powder-three-5kg-bottles", "Three 5 kg bottles of CoCrMo-53/15 spherical cobalt alloy powder with Ramani Steel House labels"),
+    named("cocrmo-53-15-cobalt-chrome-powder-5kg-bottle-front-label", "A 5 kg bottle of CoCrMo-53/15 spherical cobalt alloy powder, front label"),
+    named("cocrmo-53-15-cobalt-chrome-powder-bottle-back-label", "Back label of a 5 kg CoCrMo-53/15 powder bottle, with the handling warning and QR code"),
+    named("cocrmo-53-15-cobalt-chrome-powder-bottle-qr-label", "A 5 kg bottle of CoCrMo-53/15 powder turned to show its warning label and QR code"),
   ],
   "powder-ti64": [
-    grade("powder-ti64", 3, "A 5 kg container of Ti64-53/15 spherical titanium alloy powder, Ti-6Al-4V, with its Ramani Steel House label"),
-    grade("powder-ti64", 1, "Ti64-53/15 titanium alloy powder container, front label"),
-    grade("powder-ti64", 2, "Back label of a 5 kg Ti64-53/15 powder container, with the handling warning and QR code"),
-    grade("powder-ti64", 4, "A 5 kg Ti64-53/15 powder container with its handle, seen from the back label side"),
+    named("ti64-53-15-titanium-alloy-powder-5kg-container", "A 5 kg container of Ti64-53/15 spherical titanium alloy powder, Ti-6Al-4V, with its Ramani Steel House label"),
+    named("ti64-53-15-titanium-alloy-powder-container-label", "Ti64-53/15 titanium alloy powder container, front label"),
+    named("ti64-53-15-titanium-alloy-powder-container-back-label", "Back label of a 5 kg Ti64-53/15 powder container, with the handling warning and QR code"),
+    named("ti64-53-15-titanium-alloy-powder-5kg-container-handle", "A 5 kg Ti64-53/15 powder container with its handle, seen from the back label side"),
   ],
   "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder for additive manufacturing, illustrative image")],
   "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder for additive manufacturing, illustrative image")],
