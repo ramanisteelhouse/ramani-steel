@@ -44,6 +44,27 @@ const PHOTOS = {
   ],
 };
 
+/**
+ * Output names, in the same order as PHOTOS. Descriptive rather than numbered,
+ * because image search reads the file name. src/lib/images.ts refers to them by
+ * these names, and the image order there (Ti64's clean front label first) is the
+ * display order, not this one.
+ */
+const FILE_NAMES = {
+  "powder-cocrmo": [
+    "cocrmo-53-15-cobalt-chrome-powder-three-5kg-bottles",
+    "cocrmo-53-15-cobalt-chrome-powder-5kg-bottle-front-label",
+    "cocrmo-53-15-cobalt-chrome-powder-bottle-back-label",
+    "cocrmo-53-15-cobalt-chrome-powder-bottle-qr-label",
+  ],
+  "powder-ti64": [
+    "ti64-53-15-titanium-alloy-powder-container-label",
+    "ti64-53-15-titanium-alloy-powder-container-back-label",
+    "ti64-53-15-titanium-alloy-powder-5kg-container",
+    "ti64-53-15-titanium-alloy-powder-5kg-container-handle",
+  ],
+};
+
 await mkdir(OUT, { recursive: true });
 for (const [slug, files] of Object.entries(PHOTOS)) {
   for (const [i, file] of files.entries()) {
@@ -51,7 +72,7 @@ for (const [slug, files] of Object.entries(PHOTOS)) {
       console.log("skipped (source not found)", file);
       continue;
     }
-    const base = `${OUT}/${slug}-${i + 1}`;
+    const base = `${OUT}/${FILE_NAMES[slug][i]}`;
     for (const [suffix, width] of [["", 1200], ["-sm", 600]]) {
       await sharp(file)
         .rotate()

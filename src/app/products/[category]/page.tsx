@@ -11,19 +11,30 @@ import {
   ButtonLink, Card, Designation, Section, SectionHeading,
 } from "@/components/ui";
 import {
-  getCategories, getCategory, getProductsByCategory, getSubcategories,
+  getCategories, getCategory, getProducts, getProductsByCategory, getSubcategories,
   productPath,
 } from "@/lib/data";
 import { categoryImage, categoryPhotos, photoCaption } from "@/lib/images";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
-import { BATTERY_STRIP_FITMENT } from "@/lib/specs";
-import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
+import { BATTERY_STRIP_FITMENT, POWDER_PSD, gradeSpec } from "@/lib/specs";
+import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PROCESSING, PRODUCT_FORMS } from "@/lib/site";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 
 type Params = { params: Promise<{ category: string }> };
+
+/**
+ * Powders that belong to a metal family, so the family page links to them. A buyer
+ * on the Inconel page may well want 718 as powder, and the powder page should
+ * have links in from the material it is made of, not only from its own category.
+ */
+const POWDER_CROSSLINKS: Record<string, string[]> = {
+  inconel: ["powder-inconel-625", "powder-inconel-718"],
+  "nickel-alloys": ["powder-inconel-625", "powder-inconel-718"],
+  "stainless-steel": ["powder-ss316l"],
+};
 
 /**
  * Meta descriptions under ~110 characters waste the snippet. A short category
@@ -36,6 +47,38 @@ function describeCategory(summary: string): string {
 }
 
 /**
+ * Questions a powder buyer asks, answered from the particle size table and the
+ * pack photographs. The cut-to-process pairing is established additive-
+ * manufacturing convention, so each answer sends the buyer to their machine
+ * maker for the final word.
+ */
+function powderFaqs(): { question: string; answer: string }[] {
+  const cut = (process: RegExp) => POWDER_PSD.find((p) => process.test(p.process))!.cut;
+  return [
+    {
+      question: "Which metal powder particle size is used for laser powder bed fusion?",
+      answer: `The usual cut for laser powder bed fusion (L-PBF, SLM, DMLS) is ${cut(/Laser powder bed/)}. Your machine maker's parameter set is the final word, so confirm the cut before ordering.`,
+    },
+    {
+      question: "Which powder size suits binder jetting and metal injection moulding?",
+      answer: `Binder jetting and fine metal injection moulding use the finest cut, ${cut(/Binder jetting, fine/)}.`,
+    },
+    {
+      question: "Which powder size is used for electron beam melting?",
+      answer: `Electron beam melting uses the coarser ${cut(/Electron beam/)} cut, which also suits coarse binder jetting.`,
+    },
+    {
+      question: "What size is powder for directed energy deposition?",
+      answer: `Directed energy deposition and thermal spray use ${cut(/Directed energy/)}, and blown-powder DED a ${cut(/DED, blown/)} cut.`,
+    },
+    {
+      question: "How is the metal powder packed?",
+      answer: "Our Ti-6Al-4V and CoCrMo powders are packed in labelled 5 kg containers showing the grade, particle size cut and lot. Ask us for the pack size of any other alloy.",
+    },
+  ];
+}
+
+/**
  * Question-and-answer pairs built only from what the catalogue holds: the grades
  * listed, their designations, and the forms and processing the company supplies.
  * Nothing here is invented, so the answers stay true as products are added.
@@ -43,9 +86,10 @@ function describeCategory(summary: string): string {
 function categoryFaqs(
   name: string,
   grades: { name: string }[],
+  slug: string,
 ): { question: string; answer: string }[] {
   const lower = name.toLowerCase();
-  const faqs: { question: string; answer: string }[] = [];
+  const faqs: { question: string; answer: string }[] = slug === "metal-powder" ? powderFaqs() : [];
   if (grades.length > 0) {
     faqs.push({
       question: `Which ${lower} grades does Ramani Steel House supply?`,
@@ -63,7 +107,11 @@ function categoryFaqs(
     },
     {
       question: `Where is ${lower} supplied from?`,
-      answer: "From our warehouse in Mumbai, to buyers across India and for export. Ramani Steel House has traded in specialty metals since 1974.",
+      // The powder line is recent; the founding year belongs to the company, not to it.
+      answer:
+        slug === "metal-powder"
+          ? "From our warehouse in Mumbai, to buyers across India and for export."
+          : "From our warehouse in Mumbai, to buyers across India and for export. Ramani Steel House has traded in specialty metals since 1974.",
     },
   );
   return faqs;
@@ -119,11 +167,31 @@ export default async function CategoryPage({ params }: Params) {
   // Grades with published ASTM data, in catalogue order. Sub-family grades roll up,
   // so the Nickel Alloys page compares Inconel, Incoloy, Monel and Hastelloy.
   const comparedGrades = products.filter((p) => MATERIAL_STANDARDS[p.slug]);
-  const faqs = categoryFaqs(category.name, products);
+  const faqs = categoryFaqs(category.name, products, category.slug);
+  const isPowder = category.slug === "metal-powder";
+  const powderLinks = POWDER_CROSSLINKS[category.slug] ?? [];
+  const linkedPowders =
+    powderLinks.length > 0
+      ? (await getProducts()).filter((p) => powderLinks.includes(p.slug))
+      : [];
 
   return (
     <>
-      <JsonLd json={jsonLdGraph(breadcrumbSchema(trail), faqSchema(faqs))} />
+      <JsonLd
+        json={jsonLdGraph(
+          breadcrumbSchema(trail),
+          faqSchema(faqs),
+          ...(isPowder
+            ? [
+                itemListSchema({
+                  name: "Metal powder for additive manufacturing supplied by Ramani Steel House",
+                  path: `/products/${category.slug}`,
+                  items: products.map((p) => ({ name: p.name, path: productPath(p) })),
+                }),
+              ]
+            : []),
+        )}
+      />
       <Breadcrumbs trail={trail} />
 
       <Section>
@@ -182,6 +250,78 @@ export default async function CategoryPage({ params }: Params) {
                 />
               </figure>
             ))}
+          </div>
+        </Section>
+      )}
+
+      {/*
+        Metal powder: the particle size cuts and the alloys, as tables.
+
+        A powder buyer's first two questions are "which size for my machine" and
+        "which alloy to which standard". Both are answered here as data rather than
+        prose, with each alloy linking to its own page. The cut-to-process pairing
+        is additive-manufacturing convention (see POWDER_PSD in specs.ts), so the
+        table says to confirm with the machine maker.
+      */}
+      {isPowder && (
+        <Section tone="subtle" className={gallery.length > 0 ? "" : "pt-0"}>
+          <h2 className="text-2xl font-bold text-steel-900">
+            Metal powder particle size cuts and the process each suits
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            Gas-atomised, spherical powder in five particle size cuts. The pairing below is
+            common additive-manufacturing practice; confirm the cut against your machine
+            maker&rsquo;s parameters.
+          </p>
+          <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
+            <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+              <caption className="sr-only">Metal powder particle size cuts and the process each suits</caption>
+              <thead>
+                <tr className="border-b border-line bg-surface-subtle">
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Particle size cut</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Typical process</th>
+                </tr>
+              </thead>
+              <tbody>
+                {POWDER_PSD.map((row, i) => (
+                  <tr key={row.cut} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
+                    <th scope="row" className="designation border-b border-line px-4 py-3 text-steel-900">{row.cut}</th>
+                    <td className="border-b border-line px-4 py-3 text-muted">{row.process}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className="mt-12 text-2xl font-bold text-steel-900">
+            Metal powder alloys and the standard each is supplied to
+          </h2>
+          <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
+            <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+              <caption className="sr-only">Metal powder alloys with UNS number and governing standard</caption>
+              <thead>
+                <tr className="border-b border-line bg-surface-subtle">
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Powder</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">UNS</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Standard</th>
+                </tr>
+              </thead>
+              <tbody>
+                {products.map((p, i) => (
+                  <tr key={p.slug} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
+                    <th scope="row" className="border-b border-line px-4 py-3">
+                      <Link href={productPath(p)} className="font-semibold text-brand-700 hover:underline">
+                        {p.name}
+                      </Link>
+                    </th>
+                    <td className="designation border-b border-line px-4 py-3 text-ink">{p.uns ?? "—"}</td>
+                    <td className="designation border-b border-line px-4 py-3 text-ink">
+                      {gradeSpec(p.slug)?.standards?.join(", ") ?? "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </Section>
       )}
@@ -431,6 +571,21 @@ export default async function CategoryPage({ params }: Params) {
               </li>
             ))}
           </ul>
+        )}
+
+        {linkedPowders.length > 0 && (
+          <p className="mt-6 max-w-3xl text-sm text-muted">
+            Also supplied as metal powder for additive manufacturing:{" "}
+            {linkedPowders.map((p, i) => (
+              <span key={p.slug}>
+                {i > 0 && ", "}
+                <Link href={productPath(p)} className="font-semibold text-brand-700 hover:underline">
+                  {p.name}
+                </Link>
+              </span>
+            ))}
+            .
+          </p>
         )}
 
         <CtaBand

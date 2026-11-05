@@ -85,7 +85,10 @@ function describe(
   // A powder's "forms" are the additive-manufacturing processes it suits, which do
   // not read as a product form, so it is described by what it is.
   const kind = powder ? ", gas-atomised powder for 3D printing" : formPart;
-  const base = `${name}${unsPart}${kind}${standardPart} from ${SITE.name}, ${made ? "manufacturer and supplier" : "supplier and stockist"} in Mumbai since ${SITE.foundedYear}.`;
+  // The powder line is recent, so it does not borrow the company's founding year;
+  // see the note above POWDER_PSD in specs.ts.
+  const since = powder ? "" : ` since ${SITE.foundedYear}`;
+  const base = `${name}${unsPart}${kind}${standardPart} from ${SITE.name}, ${made ? "manufacturer and supplier" : "supplier and stockist"} in Mumbai${since}.`;
   // The longest closing line that keeps the description inside the 160 characters
   // a result shows, rather than letting a long grade name cut it off mid-sentence.
   const tail = [" Request current sizes, stock and pricing.", " Request sizes and pricing.", " Get a quote."].find(
@@ -171,6 +174,17 @@ function titleFor(name: string, slug: string, forms: string[], categorySlug: str
     FAMILY_SALE_FORMS[categorySlug] && all.length > 1
       ? [`${name} ${joinForms(all)} Stockist in Mumbai`, `${name} ${joinForms(all)} Stockist India`]
       : [];
+
+  // Powder is searched as "<alloy> powder for 3D printing", with the standard.
+  if (categorySlug === "metal-powder") {
+    const bare = name.replace(/ Metal Powder$/i, "").replace(/ Powder$/i, "");
+    return fitTitle([
+      standard ? `${bare} Powder for 3D Printing | ${standard} | Mumbai` : null,
+      `${bare} Powder for 3D Printing, Mumbai`,
+      standard ? `${name} ${standard} Supplier in India` : null,
+      `${name} Supplier in Mumbai, India`,
+    ]);
+  }
 
   // Nickel strip and busbars are made here, so they are "manufacturer", not "stockist".
   if (MANUFACTURED_CATEGORIES.has(categorySlug)) {
