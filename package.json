@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "audit:seo": "node scripts/audit-seo.mjs out",
+    "audit:links": "node scripts/audit-links.mjs out",
     "build:pages": "node scripts/build-static.mjs production",
     "build:preview": "node scripts/build-static.mjs preview"
   },

@@ -59,13 +59,13 @@ export function SiteHeader({
             <img
               src={assetPath("/images/brand/logo-horizontal-1x.webp")}
               srcSet={`${assetPath("/images/brand/logo-horizontal-1x.webp")} 320w, ${assetPath("/images/brand/logo-horizontal-2x.webp")} 640w`}
-              sizes="(min-width: 768px) 304px, 228px"
+              sizes="(min-width: 1280px) 304px, (min-width: 1024px) 228px, (min-width: 768px) 304px, 228px"
               alt="Ramani Steel House"
               width={640}
               height={135}
               fetchPriority="high"
               decoding="async"
-              className="h-12 w-auto md:h-16"
+              className="h-12 w-auto md:h-16 lg:h-12 xl:h-16"
             />
           </Link>
 
@@ -95,14 +95,14 @@ export function SiteHeader({
               <a
                 href={`tel:${phone.replace(/[^+\d]/g, "")}`}
                 data-analytics="phone_click"
-                className="hidden rounded-md px-3 py-2 text-sm font-semibold text-steel-700 hover:text-brand-700 md:inline-flex"
+                className="hidden whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-steel-700 hover:text-brand-700 md:inline-flex lg:hidden xl:inline-flex"
               >
                 {phone}
               </a>
             )}
             <Link
               href="/request-quote"
-              className="hidden rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 sm:inline-flex"
             >
               Request a Quote
             </Link>
@@ -111,7 +111,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              aria-controls={menuId}
+              aria-controls={open ? menuId : undefined}
               className="inline-flex size-11 items-center justify-center rounded-md border border-line text-steel-700 lg:hidden"
             >
               <span className="sr-only">

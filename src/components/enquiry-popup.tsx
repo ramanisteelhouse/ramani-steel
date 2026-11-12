@@ -65,6 +65,8 @@ export function EnquiryPopup() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const shownRef = useRef(false);
   const [topic, setTopic] = useState("");
+  // Opened by the visitor's own click, not by leaving: the heading must not say "Leaving so soon?".
+  const [requested, setRequested] = useState(false);
   // The content is not rendered until the popup first opens, so the words
   // "Leaving so soon?" and a form are not repeated in the HTML of every page a
   // crawler reads.
@@ -78,12 +80,17 @@ export function EnquiryPopup() {
     // The page's own heading is the best guess at what the visitor was after.
     // Headings read "Titanium Round Bars Supplier & Stockist in Mumbai, India";
     // the buyer's query is the part before the role.
+    // Headings read "Titanium Round Bar Stockist in Mumbai", "Nickel Strip & Busbar
+    // Manufacturer in Mumbai" or "Metal Powder for Additive Manufacturing — Titanium,
+    // Inconel & More"; the query is the part before the role or the dash.
     const heading = document
       .querySelector("h1")
       ?.textContent?.replace(/\s+/g, " ")
-      .replace(/\s+(Supplier|Stockist)\b.*$/i, "")
+      .replace(/\s+(Supplier|Stockist|Manufacturer)\b.*$/i, "")
+      .replace(/\s+[—–-]\s+.*$/, "")
       .trim();
     setTopic(heading ? heading.slice(0, 120) : "");
+    setRequested(fromButton);
     shownRef.current = true;
     setOpened(true);
     try {
@@ -157,10 +164,10 @@ export function EnquiryPopup() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="popup-title" className="text-2xl font-bold text-steel-900">
-                  Leaving so soon?
+                  {requested ? "Get a quote" : "Leaving so soon?"}
                 </h2>
                 <p className="mt-1 text-lg font-semibold text-brand-700">
-                  Tell us what you were looking for
+                  {requested ? "Tell us what you need" : "Tell us what you were looking for"}
                 </p>
               </div>
               <button

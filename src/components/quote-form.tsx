@@ -21,9 +21,12 @@ const UTM_KEYS = [
 /**
  * Quote / enquiry form.
  *
- * Nine fields, four of them required. Every additional required field on a B2B quote
- * form costs conversions, so quantity, specification and application are optional
- * prompts that help the sales team rather than gates on the buyer.
+ * Nine fields, two of them required: name and phone, the only two the server checks
+ * (see inquirySchema). Every additional required field on a B2B quote form costs
+ * conversions, so email, quantity, specification and the message are optional
+ * prompts that help the sales team rather than gates on the buyer. They were once
+ * marked required here while the server accepted them empty, so the asterisks
+ * promised a check that never happened.
  *
  * UTM parameters are read from the URL and passed through as hidden fields so the
  * sales team can see which campaign produced a lead.
@@ -140,7 +143,7 @@ function QuoteFormFields({
       <div className={cx("grid gap-4", !compact && "sm:grid-cols-2")}>
         <Field id={`${baseId}-name`} name="fullName" defaultValue={kept("fullName")} label="Your name" required error={errors.fullName} autoComplete="name" />
         <Field id={`${baseId}-company`} name="company" defaultValue={kept("company")} label="Company" error={errors.company} autoComplete="organization" />
-        <Field id={`${baseId}-email`} name="email" defaultValue={kept("email")} label="Work email" type="email" required error={errors.email} autoComplete="email" inputMode="email" />
+        <Field id={`${baseId}-email`} name="email" defaultValue={kept("email")} label="Work email" type="email" error={errors.email} autoComplete="email" inputMode="email" />
         <Field id={`${baseId}-phone`} name="phone" defaultValue={kept("phone")} label="Phone" type="tel" required error={errors.phone} autoComplete="tel" inputMode="tel" />
       </div>
 
@@ -160,14 +163,13 @@ function QuoteFormFields({
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${baseId}-message`} className="text-sm font-semibold text-steel-800">
-          Your requirement <span className="text-danger">*</span>
+          Your requirement
         </label>
         <textarea
           id={`${baseId}-message`}
           name="message"
           defaultValue={kept("message")}
           rows={4}
-          required
           aria-describedby={errors.message ? `${baseId}-message-error` : undefined}
           aria-invalid={errors.message ? true : undefined}
           className={cx(
