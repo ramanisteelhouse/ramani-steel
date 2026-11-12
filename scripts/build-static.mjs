@@ -19,7 +19,7 @@
  * same command behaves identically on Windows, on a Mac and on GitHub's servers.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -69,6 +69,44 @@ if (!existsSync(join(out, "index.html"))) {
 }
 
 writeFileSync(join(out, ".nojekyll"), "");
+
+/**
+ * Route payloads for client-side navigation.
+ *
+ * Next's router prefetches each page's data as <route>/__next.<segments>.__PAGE__.txt,
+ * a flat file name. The export writes the same payload one directory deeper:
+ * <route>/__next.<segment>/__PAGE__.txt (and ./$d$category/__PAGE__.txt for dynamic
+ * segments). A static host serves files by path, so the router's request is a 404
+ * for every link on every page: a console error per link, a failed prefetch, and a
+ * full page load instead of a client-side navigation. Copy each nested file to the
+ * flat name the router asks for. The originals are left in place.
+ */
+function addFlatRouterPayloads(dir) {
+  let added = 0;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (!entry.isDirectory()) continue;
+    if (entry.name.startsWith("__next.")) {
+      const walk = (d, prefix) => {
+        for (const e of readdirSync(d, { withFileTypes: true })) {
+          if (e.isDirectory()) walk(join(d, e.name), `${prefix}.${e.name}`);
+          else {
+            const flat = join(dir, `${prefix}.${e.name}`);
+            if (!existsSync(flat)) {
+              cpSync(join(d, e.name), flat);
+              added++;
+            }
+          }
+        }
+      };
+      walk(full, entry.name);
+    } else {
+      added += addFlatRouterPayloads(full);
+    }
+  }
+  return added;
+}
+console.log(`  added ${addFlatRouterPayloads(out)} flat router payload files`);
 
 // The published repository is generated output only; say so where a visitor to
 // the repository will see it, so nobody edits it by hand and loses the change at
