@@ -59,7 +59,7 @@ for (const { rel, html } of pages) {
   if (!title) err(name, "missing <title>");
   else {
     const bare = title.endsWith(BRAND_SUFFIX) ? title.slice(0, -BRAND_SUFFIX.length) : title;
-    if (bare.length > 60) warn(name, `title is ${bare.length} chars before the brand (60 shown in results): "${bare}"`);
+    if (title.length > 60) warn(name, `title is ${title.length} chars (about 60 shown in results): "${title}"`);
     if (bare.length < 20) warn(name, `title is short (${bare.length}): "${bare}"`);
     add(titles, title, name);
   }

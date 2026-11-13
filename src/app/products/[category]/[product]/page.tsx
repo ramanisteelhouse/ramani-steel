@@ -297,9 +297,15 @@ export default async function ProductPage({ params }: Params) {
     character: spec?.character,
   });
 
-  const related = siblings
-    .filter((p) => p.slug !== product.slug)
-    .slice(0, 6);
+  // The six grades that follow this one in the category, wrapping round at the end.
+  // The list used to be the first six for every page, so the same six grades collected
+  // all the links and later ones (Inconel 725, 317L, the nickel-plated busbars) were
+  // linked from the category page alone. Walking the list gives every grade the same
+  // number of links from its neighbours, which is also what a buyer comparing
+  // neighbouring grades wants to see.
+  const others = siblings.filter((p) => p.slug !== product.slug);
+  const at = Math.max(0, siblings.findIndex((p) => p.slug === product.slug));
+  const related = [...others.slice(at), ...others.slice(0, at)].slice(0, 6);
 
   const specs = [
     { label: "Grade", value: product.grade ?? product.name },

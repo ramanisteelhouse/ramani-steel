@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy and Enquiry Data",
   description:
     "How Ramani Steel House collects, uses and stores the information you send through this website.",
   path: "/privacy",

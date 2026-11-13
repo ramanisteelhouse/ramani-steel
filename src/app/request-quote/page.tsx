@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteForm } from "@/components/quote-form";
 import { Section, SectionHeading } from "@/components/ui";
-import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { getCategories } from "@/lib/data";
+import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
+import { PROCESSING, SITE } from "@/lib/site";
 
 const TRAIL = [
   { name: "Home", path: "/" },
@@ -19,10 +21,34 @@ export const metadata: Metadata = buildMetadata({
   path: "/request-quote",
 });
 
-export default function RequestQuotePage() {
+const FAQS = [
+  {
+    question: "What should I send to get a quote?",
+    answer:
+      "The grade or UNS number, the form (sheet, plate, coil, round bar, pipe, tube, wire or strip), the dimensions, the quantity in kg or pieces, and the standard or certification you are buying to. If you are not sure of the grade, describe where the material will be used and the conditions it will see, and we will suggest options.",
+  },
+  {
+    question: "Can you cut material to size?",
+    answer: `Yes. We offer ${PROCESSING.slice(0, -1).join(", ").toLowerCase()} and ${PROCESSING.at(-1)?.toLowerCase()}. Give the finished dimensions in your request and we will quote the cutting with the material.`,
+  },
+  {
+    question: "Does the material come with test certificates?",
+    answer:
+      "Yes. Stocked mill products are supplied with the mill test certificate for the heat they were cut from. If you need a particular standard or a third-party inspection, say so in your request.",
+  },
+  {
+    question: "Do you quote for export?",
+    answer:
+      "We are a registered importer and exporter, and exporting is within the scope of our ISO 9001 and AS9120 certificates. Give the destination country in your request so freight can be included.",
+  },
+];
+
+export default async function RequestQuotePage() {
+  const categories = (await getCategories()).filter((c) => !c.parentSlug);
+
   return (
     <>
-      <JsonLd json={jsonLdGraph(breadcrumbSchema(TRAIL))} />
+      <JsonLd json={jsonLdGraph(breadcrumbSchema(TRAIL), faqSchema(FAQS))} />
       <Breadcrumbs trail={TRAIL} />
 
       <Section>
@@ -81,6 +107,34 @@ export default function RequestQuotePage() {
             <QuoteForm />
           </div>
         </div>
+      </Section>
+
+      <Section tone="subtle" aria-labelledby="quote-faq">
+        <h2 id="quote-faq" className="text-2xl font-bold text-steel-900">
+          Before you send your request
+        </h2>
+        <dl className="mt-6 max-w-3xl">
+          {FAQS.map((faq) => (
+            <div key={faq.question} className="border-b border-line py-5 first:border-t">
+              <dt className="font-semibold text-steel-900">{faq.question}</dt>
+              <dd className="mt-2 leading-relaxed text-muted">{faq.answer}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h2 className="mt-12 text-xl font-bold text-steel-900">What you can ask us to quote</h2>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/products/${c.slug}`}
+                className="block rounded-md border border-line bg-surface px-4 py-3 text-sm font-medium text-steel-900 transition-colors hover:border-brand-300"
+              >
+                {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );

@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Cookie Policy",
+  title: "Cookie Policy: What This Site Stores",
   description:
     "What this website stores in your browser, and why. Ramani Steel House does not use advertising or cross-site tracking cookies.",
   path: "/cookies",

@@ -106,6 +106,14 @@ export const SITE = {
   whatsapp: null as string | null,
 
   /**
+   * [CONTENT REQUIRED] — the Google review link (Business Profile → "Ask for reviews",
+   * a g.page/r/…/review address). The "Review us on Google" link on the Contact page
+   * stays hidden until this is supplied. Not the same as mapUrl, which opens the
+   * profile rather than the review box.
+   */
+  reviewUrl: null as string | null,
+
+  /**
    * Statutory registrations.
    *
    * Read from the government certificates on the company share, not from a

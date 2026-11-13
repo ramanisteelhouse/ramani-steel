@@ -75,10 +75,13 @@ export function buildMetadata({
 }: BuildMetadataInput): Metadata {
   const url = absoluteUrl(path);
   const pageTitle = clamp(title, MAX_TITLE);
-  // A title that already names the company ("About Ramani Steel House | …") does not
-  // get the suffix as well: it printed the brand twice, and the repeat was the part
-  // search results cut off.
-  const fullTitle = pageTitle.includes(SITE.name) ? pageTitle : `${pageTitle}${TITLE_SUFFIX}`;
+  // Search results cut a title at about 60 characters, and the brand is the end of it,
+  // so it is added only when the whole title still fits. Otherwise the keywords are
+  // kept and the brand is left to the site name Google shows above the result. A title
+  // that already names the company ("About Ramani Steel House | …") never gets it twice.
+  const withBrand = `${pageTitle}${TITLE_SUFFIX}`;
+  const fullTitle =
+    pageTitle.includes(SITE.name) || withBrand.length > MAX_TITLE ? pageTitle : withBrand;
   const desc = clamp(description, MAX_DESCRIPTION);
   // Every page gets a share image: the page's own where one was passed, the
   // generated brand card otherwise — see app/og-default.png/route.tsx for why that

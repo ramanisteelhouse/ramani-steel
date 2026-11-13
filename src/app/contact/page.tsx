@@ -10,7 +10,7 @@ import {
   absoluteUrl, breadcrumbSchema, buildMetadata, jsonLdGraph,
 } from "@/lib/seo";
 import { SITE_PHOTOS } from "@/lib/images";
-import { SITE } from "@/lib/site";
+import { LOCATIONS, SITE, yearsInBusiness } from "@/lib/site";
 
 const TRAIL = [
   { name: "Home", path: "/" },
@@ -159,6 +159,62 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+      </Section>
+
+      <Section aria-labelledby="locations-heading">
+        <h2 id="locations-heading" className="text-2xl font-bold text-steel-900">
+          Our offices and works
+        </h2>
+        <p className="mt-3 max-w-3xl text-muted">
+          {SITE.name} has traded from C.P. Tank Road, Mumbai since {SITE.foundedYear}, and has
+          imported and supplied nickel alloys, stainless steel and titanium for {yearsInBusiness()}
+          years. Write to the head office for quotations and documents; both addresses below
+          appear on our ISO 9001:2015 certificate.
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {LOCATIONS.map((location) => (
+            <div key={location.label} className="rounded-lg border border-line p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-600">
+                {location.label}
+              </h3>
+              <address className="mt-3 not-italic leading-relaxed text-steel-800">
+                {location.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-muted">
+          {SITE.gstNumber && <>GST {SITE.gstNumber}. </>}
+          {SITE.iecCode && <>Importer-exporter code {SITE.iecCode}. </>}
+          Looking for certificates or a printed company profile? See our{" "}
+          <Link href="/quality" className="font-semibold text-brand-700 hover:underline">
+            quality certificates
+          </Link>{" "}
+          or{" "}
+          <Link href="/brochure" className="font-semibold text-brand-700 hover:underline">
+            download the brochure
+          </Link>
+          .
+        </p>
+        {SITE.reviewUrl && (
+          <p className="mt-3 text-sm text-muted">
+            Bought from us before?{" "}
+            <a
+              href={SITE.reviewUrl}
+              target="_blank"
+              rel="noopener"
+              data-analytics="review_click"
+              className="font-semibold text-brand-700 hover:underline"
+            >
+              Review us on Google
+            </a>
+            .
+          </p>
+        )}
       </Section>
 
       <Section tone="subtle" aria-labelledby="map-heading">

@@ -6,11 +6,22 @@ import { BrochureGate } from "@/components/brochure-gate";
 import { JsonLd } from "@/components/json-ld";
 import { Section, SectionHeading } from "@/components/ui";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { NIPPON_PARTNERSHIP, PROCESSING, SITE } from "@/lib/site";
 
 const TRAIL = [
   { name: "Home", path: "/" },
   { name: "Brochure", path: "/brochure" },
+];
+
+/**
+ * What the leaflet itself lists, read from the PDF (public/documents). Keep in step with
+ * it: this page must not promise sections the file does not have.
+ */
+const CONTENTS: [string, string][] = [
+  ["Range", "Pure nickel; Inconel, Incoloy, Monel, Hastelloy and Nimonic; stainless steel and 6Mo stainless; special stainless alloys; titanium and titanium alloys (grades 1, 2, 3, 4, 5, 6, 7, 9, 12 and 23); duplex and super duplex; busbars; and metal alloy powder."],
+  ["Forms", "Sheets, plates, coils, round bars, flat bars, pipes, tubes, precision strip coils and powder."],
+  ["Processing", PROCESSING.join(", ") + "."],
+  ["Mill collaboration", `${NIPPON_PARTNERSHIP.partners.join(" and ")}, ${NIPPON_PARTNERSHIP.country}, have resolved to collaborate with ${SITE.name} on ${NIPPON_PARTNERSHIP.activitiesText} of ${NIPPON_PARTNERSHIP.scope.toLowerCase()}.`],
 ];
 
 export const metadata: Metadata = buildMetadata({
@@ -41,6 +52,35 @@ export default function BrochurePage() {
             send a quote request
           </Link>
           .
+        </p>
+      </Section>
+
+      <Section tone="subtle" aria-labelledby="inside-brochure">
+        <h2 id="inside-brochure" className="text-2xl font-bold text-steel-900">
+          What is in the brochure
+        </h2>
+        <p className="mt-3 max-w-3xl text-muted">
+          A short leaflet for a purchase or quality team: the range we stock, the forms it comes
+          in and how we can process it, with our contact details.
+        </p>
+        <dl className="mt-8 grid gap-4 md:grid-cols-2">
+          {CONTENTS.map(([term, text]) => (
+            <div key={term} className="rounded-lg border border-line bg-surface p-5">
+              <dt className="font-semibold text-steel-900">{term}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 text-sm text-muted">
+          Looking for a specific grade? Browse the{" "}
+          <Link href="/products" className="font-semibold text-brand-700 hover:underline">
+            full product range
+          </Link>
+          , or see our{" "}
+          <Link href="/quality" className="font-semibold text-brand-700 hover:underline">
+            certificates
+          </Link>
+          , which can be downloaded without leaving details.
         </p>
       </Section>
     </>
