@@ -139,7 +139,7 @@ export const SITE = {
  * against the current standard editions — see the sourcing note in
  * material-standards.ts.
  */
-export const CONTENT_UPDATED = "2026-10-14";
+export const CONTENT_UPDATED = "2026-11-05";
 
 /** The date to show and publish: the later of the content edit and a row's own edit. */
 export function updatedOn(updatedAt?: string | null): { iso: string; label: string } {

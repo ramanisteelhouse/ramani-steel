@@ -5,6 +5,7 @@ import {
 import { categoryPhotos, productPhotos, titaniumFormPhotos } from "@/lib/images";
 import { TITANIUM_FORM_SLUGS, titaniumFormPath } from "@/lib/titanium-forms";
 import { absoluteUrl } from "@/lib/seo";
+import { updatedOn } from "@/lib/site";
 
 // Static export needs this stated explicitly: the route is generated at build
 // time, never per request.
@@ -17,12 +18,9 @@ export const dynamic = "force-static";
  * does not exist or miss one that does. Noindex routes (search, filtered listings,
  * admin) are never included.
  *
- * `lastModified` uses each row's real `updated_at` where the live database
- * supplied one, and only falls back to build time for the static pages below and
- * for fallback-catalogue rows (the dev-only build without a database, which have
- * no real edit history to report). Giving every URL the same build timestamp on
- * every deploy — the previous behaviour — is indistinguishable from lying: it
- * tells a crawler content changed when it may not have.
+ * `lastModified` is the later of CONTENT_UPDATED and the row's real `updated_at`,
+ * which is also the date the page shows. It is never the build time: that would
+ * tell a crawler content changed on every deploy whether it had or not.
  *
  * `images` uses the same photographs the page itself renders — see
  * productPhotos()/categoryPhotos() in images.ts — so Image Search can index the
@@ -35,8 +33,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getIndustries(),
   ]);
 
-  const now = new Date();
-  const dateOf = (updatedAt: string | null) => (updatedAt ? new Date(updatedAt) : now);
+  // The same date each page prints and sends as dateModified (the later of the content
+  // edit and the row's own edit), never the build time: stamping every fixed page with
+  // the moment of the deploy told crawlers it had all changed on every publish.
+  const dateOf = (updatedAt?: string | null) => new Date(updatedOn(updatedAt).iso);
+  const now = dateOf();
 
   const staticRoutes: MetadataRoute.Sitemap = (
     [
@@ -75,8 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...(photos ? { images: photos.images.map((img) => absoluteUrl(img.src)) } : {}),
       };
     }),
-    // Fixed pages, so no database timestamp — they take build time like the
-    // other static routes above.
+    // Fixed pages, so no database timestamp — they take the content date.
     ...TITANIUM_FORM_SLUGS.map((slug) => ({
       url: absoluteUrl(titaniumFormPath(slug)),
       lastModified: now,

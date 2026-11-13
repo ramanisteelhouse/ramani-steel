@@ -75,7 +75,10 @@ export function buildMetadata({
 }: BuildMetadataInput): Metadata {
   const url = absoluteUrl(path);
   const pageTitle = clamp(title, MAX_TITLE);
-  const fullTitle = `${pageTitle}${TITLE_SUFFIX}`;
+  // A title that already names the company ("About Ramani Steel House | …") does not
+  // get the suffix as well: it printed the brand twice, and the repeat was the part
+  // search results cut off.
+  const fullTitle = pageTitle.includes(SITE.name) ? pageTitle : `${pageTitle}${TITLE_SUFFIX}`;
   const desc = clamp(description, MAX_DESCRIPTION);
   // Every page gets a share image: the page's own where one was passed, the
   // generated brand card otherwise — see app/og-default.png/route.tsx for why that
