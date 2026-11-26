@@ -21,6 +21,8 @@
  * standard is not established for this company, it is omitted rather than assumed.
  */
 
+import { powderSheet } from "@/lib/powder-datasheets";
+
 export type SizeRow = {
   form: string;
   thicknessMm: string | null;
@@ -1007,11 +1009,13 @@ for (const fit of BATTERY_STRIP_FITMENT) {
 /**
  * Metal powder for additive manufacturing.
  *
- * SOURCE: the company's own metal-powder line — nine alloys in five particle size
- * cuts, documented in the marketing research on the Z: share. The PSD-to-process
- * mapping below is established AM-industry convention (cross-referenced against
- * metal-am.com, ScienceDirect and MDPI in that research), not a claim unique to
- * this company. Standards are public ASTM/DIN designations.
+ * SOURCE: the company's own metal-powder line. Seventeen grades have a technical
+ * datasheet (RSH-DS-…, Rev 1) whose figures are held in powder-datasheets.ts; their
+ * particle-size cuts come from it. H13 and MS1 have no datasheet yet and keep the
+ * general PSD-to-process mapping below, which is established AM-industry convention
+ * (cross-referenced against metal-am.com, ScienceDirect and MDPI in the marketing
+ * research on the Z: share), not a claim unique to this company. Standards are
+ * public ASTM/DIN/ISO designations.
  *
  * ⚠️ The powder line is a RECENT addition. Do not attach the years-in-business heritage claim to it, and do
  * not attribute it to the Nippon Steel partnership — that covers hot-rolled plate
@@ -1027,85 +1031,193 @@ export const POWDER_PSD: PsdCut[] = [
   { cut: "53 – 150 µm", process: "Electron beam melting, coarse binder jetting" },
 ];
 
-const POWDERS: Record<string, { family: string; standards: string[]; character: string; uses: [string, string][] }> = {
+type PowderInfo = {
+  /** The alloy as a buyer names it, used in the FAQ question. */
+  label: string;
+  family: string;
+  /** AM and material standards named on the datasheet; shown on the page and used in titles. */
+  standards: string[];
+  character: string;
+  uses: [string, string][];
+  faqs?: { question: string; answer: string }[];
+};
+
+const POWDERS: Record<string, PowderInfo> = {
   "powder-ss316l": {
+    label: "316L",
     family: "Iron",
     standards: ["ASTM F3184"],
     character: "Austenitic stainless powder and the most widely printed metal in additive manufacturing. Corrosion resistant, readily weldable and forgiving of parameter variation, which makes it the usual starting point for a new process.",
     uses: [["Chemical processing", "Corrosion-resistant printed parts and fluid handling components."], ["Medical", "Surgical instruments and non-implant devices."], ["General engineering", "Jigs, fixtures and functional prototypes."]],
   },
+  "powder-17-4ph": {
+    label: "17-4PH",
+    family: "Iron",
+    standards: ["ASTM F899"],
+    character: "Precipitation-hardening martensitic stainless powder. Printed parts reach high strength through a simple age-hardening step, with good corrosion resistance. Supplied in four cuts from the finest MIM and binder-jet grade to laser powder bed fusion.",
+    uses: [["Aerospace", "Brackets, fittings and structural parts."], ["Tooling", "Strong printed inserts and fixtures."], ["Chemical processing", "Components that need strength and corrosion resistance together."]],
+  },
+  "powder-15-5ph": {
+    label: "15-5PH",
+    family: "Iron",
+    standards: [],
+    character: "Precipitation-hardening martensitic stainless powder, close in chemistry to 17-4PH. Printed parts reach high strength after an age-hardening heat treatment, with good corrosion resistance.",
+    uses: [["Aerospace", "Brackets, fittings and structural parts."], ["Tooling", "Strong printed inserts and fixtures."], ["Chemical processing", "Components that need strength and corrosion resistance together."]],
+  },
   "powder-h13": {
+    label: "H13",
     family: "Iron",
     standards: ["AISI H13", "DIN 1.2344"],
     character: "Hot-work tool steel powder. Retains hardness at temperature, which is what makes it the grade for printed tooling that has to survive repeated thermal cycling.",
     uses: [["Tooling", "Conformal-cooling inserts and die repair, where printed channels follow the part geometry."], ["Die casting", "Cores and inserts running hot cycle after cycle."]],
   },
   "powder-ms1": {
+    label: "MS1",
     family: "Iron",
     standards: ["DIN 1.2709"],
     character: "Maraging steel powder. Prints in a soft condition and reaches very high strength through a simple low-temperature age-hardening step, with little distortion.",
     uses: [["Tooling", "High-strength inserts and moulds age-hardened after printing."], ["Aerospace", "Load-bearing brackets and fixtures."], ["Motorsport", "Highly stressed components needing strength after a simple heat treatment."]],
   },
   "powder-inconel-718": {
+    label: "Inconel 718",
     family: "Nickel",
-    standards: ["ASTM F3055"],
+    standards: ["ASTM F3055", "AMS 5662", "AMS 5664"],
     character: "Precipitation-hardening nickel superalloy powder, and the most printed superalloy. Holds strength and creep resistance at high temperature while remaining weldable enough to print reliably.",
     uses: [["Aerospace", "Turbine components, brackets and ducting in hot sections."], ["Oil & gas", "Downhole and subsea hardware."], ["Energy", "Combustion and hot-gas-path parts."]],
   },
   "powder-inconel-625": {
+    label: "Inconel 625",
     family: "Nickel",
-    standards: ["ASTM F3056"],
+    standards: ["ASTM F3056", "AMS 5666", "AMS 5837"],
     character: "Solid-solution-strengthened nickel-chromium-molybdenum powder. Chosen over 718 where corrosion resistance across a wide range of media matters more than peak strength.",
     uses: [["Chemical processing", "Printed components in aggressive acid and chloride service."], ["Marine & subsea", "Seawater-exposed hardware."], ["Aerospace", "Exhaust and hot-section parts where corrosion governs."]],
   },
+  "powder-inconel-939": {
+    label: "Inconel 939",
+    family: "Nickel",
+    standards: [],
+    character: "Gamma-prime strengthened nickel-base superalloy powder with high chromium and cobalt. No UNS number has been assigned to this alloy; it is specified by its composition, which is the table below.",
+    uses: [["Aerospace", "Hot-section turbine components."], ["Energy", "Gas-turbine parts under sustained heat and load."]],
+  },
   "powder-ti64": {
+    label: "Ti-6Al-4V Grade 5",
     family: "Titanium",
-    standards: ["ASTM F2924", "ASTM F3001"],
-    character: "The workhorse titanium alloy in powder form, supplied to F2924 for general use and F3001 for the Extra Low Interstitial grade used in implants. Strength-to-weight is the reason it is specified.",
-    uses: [["Aerospace", "Structural brackets, mounts and lightweighted assemblies."], ["Medical", "Orthopaedic implants, printed to the ELI specification."], ["Motorsport", "Lightweight highly stressed components."]],
+    standards: ["ASTM F2924", "ASTM F1472"],
+    character: "The workhorse titanium alloy in powder form, supplied to ASTM F2924. Strength-to-weight is the reason it is specified. For implants, see the Grade 23 ELI powder, which has tighter interstitial limits.",
+    uses: [["Aerospace", "Structural brackets, mounts and lightweighted assemblies."], ["Motorsport", "Lightweight highly stressed components."], ["Industrial", "Light, strong tooling and functional parts."]],
+  },
+  "powder-ti64-eli": {
+    label: "Ti-6Al-4V Grade 23 ELI",
+    family: "Titanium",
+    standards: ["ASTM F3001", "ASTM F136"],
+    character: "Ti-6Al-4V Extra Low Interstitial powder, supplied to ASTM F3001. Lower oxygen and iron than Grade 5, which gives better ductility and fracture toughness and is why it is the grade specified for implants.",
+    uses: [["Medical", "Orthopaedic implants, printed to the ELI specification."], ["Aerospace", "Damage-tolerant structural parts."]],
   },
   "powder-cpti-gr2": {
+    label: "CP titanium",
     family: "Titanium",
-    standards: ["ASTM F2924"],
-    character: "Commercially pure titanium powder. Lower strength than Ti-6Al-4V, but better corrosion resistance and biocompatibility with no alloying additions.",
+    standards: ["ASTM F67", "ISO 5832-2"],
+    character: "Commercially pure titanium powder in Grade 1 and Grade 2. Lower strength than Ti-6Al-4V, but better corrosion resistance and biocompatibility with no alloying additions. Grade 1 is the softer, more ductile of the two.",
     uses: [["Medical", "Dental and implant components where an unalloyed surface is wanted."], ["Chemical processing", "Corrosion-resistant printed parts."]],
   },
   "powder-cocrmo": {
+    label: "CoCrMo",
     family: "Cobalt",
-    standards: ["ASTM F3213"],
-    character: "Cobalt-chrome-molybdenum powder. Very high wear resistance and biocompatibility, which is why it dominates printed dental and joint-bearing surfaces.",
+    standards: ["ASTM F3213", "ASTM F75"],
+    character: "Cobalt-chrome-molybdenum powder to ASTM F75. Very high wear resistance and biocompatibility, which is why it dominates printed dental and joint-bearing surfaces.",
     uses: [["Medical & dental", "Crowns, bridges, and joint-bearing surfaces."], ["Aerospace", "Wear-resistant hot-section components."]],
   },
+  "powder-cocrwmo": {
+    label: "CoCrWMo dental alloy",
+    family: "Cobalt",
+    standards: ["ISO 22674"],
+    character: "Cobalt-chrome-tungsten-molybdenum dental alloy powder, classified ISO 22674 Type 5, with nickel held to 0.10 % maximum.",
+    uses: [["Dental", "Crowns, bridges and partial denture frameworks."]],
+  },
+  "powder-cocrw": {
+    label: "CoCrW dental alloy",
+    family: "Cobalt",
+    standards: ["ISO 22674"],
+    character: "Cobalt-chrome-tungsten dental alloy powder, classified ISO 22674 Type 5, with nickel held to 0.10 % maximum and beryllium to 0.0001 %. Supplied in two fine laser powder bed fusion cuts.",
+    uses: [["Dental", "Dental restorations."]],
+  },
   "powder-alsi10mg": {
+    label: "AlSi10Mg",
     family: "Aluminium",
-    standards: ["ASTM F3318", "DIN EN 1706"],
-    character: "Near-eutectic aluminium-silicon casting alloy in powder form. The standard printed aluminium: light, thermally conductive and dimensionally stable. Normally supplied in a 20 – 63 µm cut rather than the standard L-PBF range.",
+    standards: ["ASTM F3318", "AMS 7018"],
+    character: "Near-eutectic aluminium-silicon casting alloy in powder form, specified as EN AC-43000. The standard printed aluminium: light, thermally conductive and dimensionally stable. Supplied in four cuts from 15 – 45 µm for laser powder bed fusion to 32 – 80 µm for directed energy deposition.",
     uses: [["Automotive & EV", "Lightweight housings, heat exchangers and cooling channels."], ["Aerospace", "Weight-critical brackets and ducting."], ["Electronics", "Heat sinks exploiting printed internal geometry."]],
+  },
+  "powder-al-7075": {
+    label: "Aluminium 7075",
+    family: "Aluminium",
+    standards: [],
+    character: "High-strength aluminium-zinc-magnesium-copper powder, supplied in a 45 – 106 µm cut. 7075 is prone to hot cracking in laser powder bed fusion, so confirm the process and parameters with us before ordering.",
+    uses: [["Aerospace", "Lightweight structural parts."], ["Motorsport", "Strong, light components."]],
+  },
+  "powder-al-995": {
+    label: "Aluminium 99.5",
+    family: "Aluminium",
+    standards: [],
+    character: "Commercially pure aluminium powder, 99.5 % minimum, supplied in a 15 – 53 µm cut. Soft and ductile, with the highest thermal and electrical conductivity of the aluminium powders.",
+    uses: [["Thermal management", "Printed heat-transfer parts where conductivity matters more than strength."], ["Electrical", "Conductive printed components."]],
+  },
+  "powder-tungsten": {
+    label: "Tungsten",
+    family: "Refractory",
+    standards: [],
+    character: "Pure tungsten powder, 99.0 % minimum, supplied in a 15 – 45 µm cut. The highest melting point of any metal and very dense, which suits parts that have to withstand extreme heat or absorb radiation.",
+    uses: [["High-temperature parts", "Components in extreme heat."], ["Radiation shielding", "Dense collimators and shields."]],
+  },
+  "powder-al2o3-nano": {
+    label: "alumina nanopowder",
+    family: "Ceramic",
+    standards: [],
+    character: "Aluminium oxide (alumina) nanopowder below 100 nm, 99 % pure, with Mohs hardness 9. A ceramic powder, not a powder-bed feedstock: it is used in composites and coatings.",
+    uses: [["Composites", "A hard reinforcing phase."], ["Coatings", "Hard, wear-resistant coating formulations."]],
+    faqs: [
+      {
+        question: "Can this alumina nanopowder be used in a powder bed fusion machine?",
+        answer:
+          "No. It is a ceramic nanopowder supplied for composites and coatings, not a spherical feedstock for laser or electron-beam machines. Tell us what you are making and we will say whether it suits.",
+      },
+      {
+        question: "Is a Certificate of Analysis supplied?",
+        answer: "Yes, batch-wise with every lot, reporting the chemistry for the batch supplied.",
+      },
+    ],
   },
 };
 
 for (const [slug, p] of Object.entries(POWDERS)) {
-  const psd = slug === "powder-alsi10mg"
-    ? [{ cut: "20 – 63 µm", process: "Laser powder bed fusion (L-PBF, SLM, DMLS)" }, ...POWDER_PSD.filter((c) => !c.cut.startsWith("15"))]
-    : POWDER_PSD;
+  const sheet = powderSheet(slug);
+
+  // Where the company has a datasheet, the real cuts for this grade; otherwise
+  // the general guidance, which is a convention of the process, not a spec.
+  const sizes: SizeRow[] = sheet
+    ? sheet.psd.cuts.map((c) => ({
+        form: c.application ?? "Supplied cut",
+        thicknessMm: c.cut,
+        widthMm: slug === "powder-al2o3-nano" ? "Nanopowder" : "Gas atomised, spherical",
+        lengthMm: "Certificate of Analysis with every lot",
+      }))
+    : POWDER_PSD.map((c) => ({
+        form: c.process,
+        thicknessMm: c.cut,
+        widthMm: "Gas atomised, spherical",
+        lengthMm: "Certificate of Analysis with every lot",
+      }));
 
   GRADE_SPECS[slug] = {
     // `form` here is the AM process, not a product form.
     seoForm: null,
     character: p.character,
     standards: p.standards,
-    // Powder is specified by particle size, not by thickness and width — the
-    // size table reuses the same columns with an honest relabelling.
-    sizes: psd.map((c) => ({
-      form: c.process,
-      thicknessMm: c.cut,
-      widthMm: "Gas atomised, spherical",
-      lengthMm: "Batch Certificate of Analysis",
-    })),
+    sizes,
     applications: p.uses.map(([sector, detail]) => ({ sector, detail })),
-    faqs: [
+    faqs: p.faqs ?? [
       {
-        question: `Which particle size cut of ${slug.replace("powder-", "").toUpperCase()} do I need?`,
+        question: `Which particle size cut of ${p.label} powder do I need?`,
         answer:
           "The micron cut, not the chemistry, decides which machine can run the powder. Binder jetting and fine MIM take the finest cut; laser powder bed fusion runs the mid range; directed energy deposition and electron beam melting need coarser, more flowable powder that will feed through a nozzle or resist scatter under the beam. Tell us your machine and process and we will match the cut.",
       },

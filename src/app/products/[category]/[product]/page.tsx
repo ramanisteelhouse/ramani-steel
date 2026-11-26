@@ -30,6 +30,8 @@ import {
   speakableSchema,
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
+import { PowderSections } from "@/components/powder-sections";
+import { powderSheet } from "@/lib/powder-datasheets";
 import { gradeSpec } from "@/lib/specs";
 import {
   CERTIFICATIONS, FAMILY_SALE_FORMS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES, updatedOn,
@@ -84,7 +86,11 @@ function describe(
   const standardPart = standards.length > 0 ? ` to ${standards[0]}` : "";
   // A powder's "forms" are the additive-manufacturing processes it suits, which do
   // not read as a product form, so it is described by what it is.
-  const kind = powder ? ", gas-atomised powder for 3D printing" : formPart;
+  const kind = powder
+    ? /nanopowder/i.test(name)
+      ? ", ceramic nanopowder for composites and coatings"
+      : ", gas-atomised powder for 3D printing"
+    : formPart;
   // The powder line is recent, so it does not borrow the company's founding year;
   // see the note above POWDER_PSD in specs.ts.
   const since = powder ? "" : ` since ${SITE.foundedYear}`;
@@ -177,6 +183,10 @@ function titleFor(name: string, slug: string, forms: string[], categorySlug: str
 
   // Powder is searched as "<alloy> powder for 3D printing", with the standard.
   if (categorySlug === "metal-powder") {
+    // A ceramic nanopowder is not searched as 3D-printing powder.
+    if (/nanopowder/i.test(name)) {
+      return fitTitle([`${name} Supplier in Mumbai, India`, `${name}, Mumbai`]);
+    }
     const bare = name.replace(/ Metal Powder$/i, "").replace(/ Powder$/i, "");
     return fitTitle([
       standard ? `${bare} Powder for 3D Printing | ${standard} | Mumbai` : null,
@@ -261,6 +271,12 @@ export default async function ProductPage({ params }: Params) {
 
   const spec = gradeSpec(product.slug);
   const std = materialStandard(product.slug);
+  const isPowder = product.categorySlug === "metal-powder";
+  // The company's own datasheet for a powder grade, where there is one. Powder is
+  // sold by particle size and checked by a Certificate of Analysis, so it takes the
+  // datasheet tables rather than the wrought-product tables (weight charts, mill
+  // test certificates, cut-to-size) that do not describe it.
+  const sheet = isPowder ? powderSheet(product.slug) : null;
   const photos = productPhotos(product.slug, product.categorySlug);
   const forms = stockedForms(product.slug, product.categorySlug);
   const h1Forms = headlineForms(product.name, product.slug, forms, product.categorySlug);
@@ -270,7 +286,8 @@ export default async function ProductPage({ params }: Params) {
   // designations.ts; nothing here is invented to widen the net.
   const alsoCalled = searchNames({
     name: product.name,
-    forms,
+    // A powder's "forms" are the AM processes it suits, which are not product forms.
+    forms: isPowder ? [] : forms,
     uns: product.uns,
     werkstoff: std?.werkstoff ?? null,
     type: std?.type ?? null,
@@ -293,8 +310,9 @@ export default async function ProductPage({ params }: Params) {
     uns: product.uns,
     standard: std,
     standards: spec?.standards ?? [],
-    forms: forms.length > 0 ? forms : standardForms,
+    forms: isPowder ? [] : forms.length > 0 ? forms : standardForms,
     character: spec?.character,
+    powder: isPowder,
   });
 
   // The six grades that follow this one in the category, wrapping round at the end.
@@ -333,15 +351,27 @@ export default async function ProductPage({ params }: Params) {
         }]
       : []),
     { label: "Material family", value: categoryName },
-    {
-      label: "Forms",
-      value:
-        forms.length > 0
-          ? forms.join(" · ")
-          : (standardForms.join(" · ") || PRODUCT_FORMS.join(" · ")),
-    },
-    { label: "Processing", value: PROCESSING.join(" · ") },
-    { label: "Traceability", value: "Mill test certificate with every order · AS9120:2018 certified" },
+    ...(isPowder
+      ? [
+          {
+            label: "Particle size cuts",
+            value: sheet
+              ? [...new Set(sheet.psd.cuts.map((c) => c.cut.replace(/ \*$/, "")))].join(" · ")
+              : "Cut chosen to suit your process",
+          },
+          { label: "Traceability", value: "Batch Certificate of Analysis with every lot" },
+        ]
+      : [
+          {
+            label: "Forms",
+            value:
+              forms.length > 0
+                ? forms.join(" · ")
+                : (standardForms.join(" · ") || PRODUCT_FORMS.join(" · ")),
+          },
+          { label: "Processing", value: PROCESSING.join(" · ") },
+          { label: "Traceability", value: "Mill test certificate with every order · AS9120:2018 certified" },
+        ]),
     {
       label: "Supplied as",
       // Certified vocabulary, not marketing: every role here sits inside the
@@ -351,7 +381,9 @@ export default async function ProductPage({ params }: Params) {
       value: `${SUPPLY_ROLES.join(" · ")} — ${SITE.address.city}, ${SITE.address.country}`,
     },
     { label: "Availability", value: "Ex-stock and against order — confirmed on enquiry" },
-    { label: "Cut to size", value: PROCESSING.slice(0, 4).join(" · ") + " — no minimum length" },
+    ...(isPowder
+      ? []
+      : [{ label: "Cut to size", value: PROCESSING.slice(0, 4).join(" · ") + " — no minimum length" }]),
   ];
 
   /**
@@ -363,9 +395,12 @@ export default async function ProductPage({ params }: Params) {
    */
   const toc = [
     { id: "supply", label: "Supply information", show: true },
-    { id: "sizes", label: "Sizes", show: Boolean(spec?.sizes.length) },
+    { id: "sizes", label: isPowder ? "Particle size cuts" : "Sizes", show: Boolean(spec?.sizes.length) && !sheet },
+    { id: "designations", label: "Designations", show: Boolean(sheet) },
     { id: "equivalents", label: "Equivalent grades", show: Boolean(std) },
-    { id: "composition", label: "Chemical composition", show: Boolean(std) },
+    { id: "composition", label: "Chemical composition", show: Boolean(std) || Boolean(sheet) },
+    { id: "particle-size", label: "Particle size distribution", show: Boolean(sheet) },
+    { id: "powder-properties", label: "Powder properties", show: Boolean(sheet) },
     { id: "mechanical", label: "Mechanical properties", show: Boolean(std?.mechanical) },
     { id: "weight", label: "Weight chart", show: Boolean(std) },
     { id: "finishes", label: "Bar surface finishes", show: showBarFinishes },
@@ -503,7 +538,9 @@ export default async function ProductPage({ params }: Params) {
             <PageSection id="supply" title={`${product.name} supply information`}>
               <SpecTable rows={specs} />
               <p className="mt-4 text-sm text-muted">
-                {std
+                {sheet
+                  ? `The tables below come from our technical datasheet ${sheet.docId}. The chemistry of the lot supplied is reported on its Certificate of Analysis.`
+                  : std
                   ? "The specification tables below give the limits and minimums set by the standard. The chemistry and properties of the actual heat supplied are reported on its mill test certificate."
                   : "Chemical composition, mechanical properties and dimensional tolerances are supplied against the applicable standard with each order. Ask us for the datasheet and test certificate for the exact form and size you need."}
               </p>
@@ -560,24 +597,29 @@ export default async function ProductPage({ params }: Params) {
                 </div>
               )}
 
-              <CtaBand heading={`Need ${product.name} in a specific size?`}>
-                Send the form, dimensions and quantity — we confirm what is in
-                stock, what we can cut, and the price.
+              <CtaBand heading={isPowder ? `Need ${product.name} in a particular cut?` : `Need ${product.name} in a specific size?`}>
+                {isPowder
+                  ? "Send the particle size cut or your machine and process, and the quantity — we confirm what is in stock and the price."
+                  : "Send the form, dimensions and quantity — we confirm what is in stock, what we can cut, and the price."}
               </CtaBand>
             </PageSection>
 
+            {/* Powder with a datasheet: designations, chemistry, particle size and
+                properties, from powder-datasheets.ts. */}
+            {sheet && <PowderSections name={product.name} sheet={sheet} />}
+
             {/* Size ranges — from the company's own product file, see specs.ts */}
-            {spec && spec.sizes.length > 0 && (
-              <PageSection id="sizes" title={`${product.name} sizes`}>
+            {spec && spec.sizes.length > 0 && !sheet && (
+              <PageSection id="sizes" title={isPowder ? `${product.name} particle size cuts` : `${product.name} sizes`}>
                 <p className="-mt-2 mb-4 text-sm text-muted">
-                  Size ranges recorded in our own product listings. Availability
-                  changes constantly — send your requirement and we will confirm
-                  what is in stock against it.
+                  {isPowder
+                    ? "General guidance on which particle size cut suits which process. Send us your machine and process and we will match the cut."
+                    : "Size ranges recorded in our own product listings. Availability changes constantly — send your requirement and we will confirm what is in stock against it."}
                 </p>
                 <DataTable
-                  caption={`${product.name} size ranges by product form, in millimetres`}
+                  caption={isPowder ? `${product.name} particle size cuts by process` : `${product.name} size ranges by product form, in millimetres`}
                   minWidth="34rem"
-                  head={["Form", "Thickness (mm)", "Width (mm)", "Length (mm)"]}
+                  head={isPowder ? ["Process", "Particle size cut", "Form", "Supplied with"] : ["Form", "Thickness (mm)", "Width (mm)", "Length (mm)"]}
                   rows={spec.sizes.map((s) => [
                     s.form,
                     s.thicknessMm ?? "—",
@@ -799,9 +841,9 @@ export default async function ProductPage({ params }: Params) {
                 ))}
               </ul>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                Material is supplied with its mill test certificate, reporting the
-                chemistry and mechanical properties of the heat you receive —
-                which is what the limits in the tables above are checked against.
+                {isPowder
+                  ? "Powder is supplied with a batch Certificate of Analysis reporting the chemistry for the lot you receive. "
+                  : "Material is supplied with its mill test certificate, reporting the chemistry and mechanical properties of the heat you receive — which is what the limits in the tables above are checked against. "}
                 If your order needs third-party inspection, additional testing or a
                 specific certificate type, say so with the enquiry and we will
                 confirm what we can arrange before you order.

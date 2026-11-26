@@ -26,8 +26,10 @@ export function gradeAnswer(input: {
   forms: readonly string[];
   /** The grade's own description, used for its first clause only. */
   character?: string;
+  /** Powder is sold by particle size with a Certificate of Analysis, not cut to size with a mill test certificate. */
+  powder?: boolean;
 }): string {
-  const { name, uns, standard, standards, forms, character } = input;
+  const { name, uns, standard, standards, forms, character, powder } = input;
 
   // What it is: the alloy type from the standards data reads as a definition
   // ("a duplex stainless steel"); failing that, the first clause of the grade's
@@ -78,7 +80,9 @@ export function gradeAnswer(input: {
   }
 
   sentences.push(
-    `${SITE.name} supplies it from ${SITE.address.city}, India — from stock and against order, cut to size, with the mill test certificate for the heat supplied.`,
+    powder
+      ? `${SITE.name} supplies it from ${SITE.address.city}, India — from stock and against order, in the particle size cut your process needs, with a batch Certificate of Analysis.`
+      : `${SITE.name} supplies it from ${SITE.address.city}, India — from stock and against order, cut to size, with the mill test certificate for the heat supplied.`,
   );
 
   return sentences.join(" ");

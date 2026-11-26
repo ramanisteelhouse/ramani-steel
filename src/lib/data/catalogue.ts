@@ -66,7 +66,7 @@ export const CATEGORIES: CategorySeed[] = [
   { slug: "busbars", name: "Busbars & Nickel Strip", parentSlug: null, sortOrder: 80,
     summary: "Nickel strip punched to your cell layout, plus copper, aluminium, nickel-plated and clad busbars for lithium-ion packs in EV, solar and energy storage." },
   { slug: "metal-powder", name: "Metal Powder for AM", parentSlug: null, sortOrder: 90,
-    summary: "Gas-atomised, spherical metal powder for additive manufacturing — nine alloys across iron, nickel, titanium, cobalt and aluminium, stocked in five particle size cuts." },
+    summary: "Gas-atomised, spherical metal powder for additive manufacturing: stainless and tool steel, nickel, titanium, cobalt, aluminium and tungsten grades, seventeen with technical datasheets, plus an alumina nanopowder for composites and coatings." },
 
   { slug: "inconel", name: "Inconel", parentSlug: "nickel-alloys", sortOrder: 10,
     summary: "Nickel-chromium alloys for high-temperature strength and oxidation resistance." },
@@ -191,18 +191,30 @@ const ROWS: [string, string, string, string | null, string | null, string | null
   ["busbars", "Nickel Plated Steel Busbar", "nickel-plated-steel-busbar", null, null, null, 110],
   ["busbars", "Nickel-Copper Sandwich Busbar", "nickel-copper-sandwich-busbar", null, null, null, 120],
 
-  // Metal powder for additive manufacturing. UNS numbers apply to the wrought
-  // equivalents; powder is specified by its own ASTM F-series standard, which
-  // lives in specs.ts rather than being forced into the UNS column.
+  // Metal powder for additive manufacturing. UNS numbers are the ones printed on
+  // the company datasheets (see powder-datasheets.ts); where a datasheet gives
+  // none (Inconel 939, the dental cobalt-chromes, tungsten, alumina, AlSi10Mg,
+  // MS1) the column is null rather than a near-match. Each grade is specified by
+  // its own ASTM F-series standard, which lives in specs.ts.
   ["metal-powder", "SS 316L Metal Powder", "powder-ss316l", "316L", "S31603", null, 10],
-  ["metal-powder", "H13 Tool Steel Powder", "powder-h13", "H13", "T20813", null, 20],
-  ["metal-powder", "MS1 Maraging Steel Powder", "powder-ms1", "MS1", null, null, 30],
-  ["metal-powder", "Inconel 718 Metal Powder", "powder-inconel-718", "718", "N07718", "Special Metals Corporation", 40],
-  ["metal-powder", "Inconel 625 Metal Powder", "powder-inconel-625", "625", "N06625", "Special Metals Corporation", 50],
-  ["metal-powder", "Ti-6Al-4V Metal Powder", "powder-ti64", "Grade 5 / 23", "R56400", null, 60],
-  ["metal-powder", "CP Titanium Grade 2 Powder", "powder-cpti-gr2", "Grade 2", "R50400", null, 70],
-  ["metal-powder", "CoCrMo Metal Powder", "powder-cocrmo", "CoCrMo", "R31538", null, 80],
-  ["metal-powder", "AlSi10Mg Metal Powder", "powder-alsi10mg", "AlSi10Mg", null, null, 90],
+  ["metal-powder", "17-4PH Stainless Steel Powder", "powder-17-4ph", "17-4PH", "S17400", null, 20],
+  ["metal-powder", "15-5PH Stainless Steel Powder", "powder-15-5ph", "15-5PH", "S15500", null, 30],
+  ["metal-powder", "H13 Tool Steel Powder", "powder-h13", "H13", "T20813", null, 40],
+  ["metal-powder", "MS1 Maraging Steel Powder", "powder-ms1", "MS1", null, null, 50],
+  ["metal-powder", "Inconel 718 Metal Powder", "powder-inconel-718", "718", "N07718", "Special Metals Corporation", 60],
+  ["metal-powder", "Inconel 625 Metal Powder", "powder-inconel-625", "625", "N06625", "Special Metals Corporation", 70],
+  ["metal-powder", "Inconel 939 Metal Powder", "powder-inconel-939", "939", null, "Special Metals Corporation", 80],
+  ["metal-powder", "Ti-6Al-4V Grade 5 Metal Powder", "powder-ti64", "Grade 5", "R56400", null, 90],
+  ["metal-powder", "Ti-6Al-4V Grade 23 ELI Metal Powder", "powder-ti64-eli", "Grade 23 ELI", "R56401, R56407", null, 100],
+  ["metal-powder", "CP Titanium Grade 1 and 2 Powder", "powder-cpti-gr2", "Grade 1 / Grade 2", "R50250 / R50400", null, 110],
+  ["metal-powder", "CoCrMo Metal Powder", "powder-cocrmo", "CoCrMo (F75)", "R30075", null, 120],
+  ["metal-powder", "CoCrWMo Dental Alloy Powder", "powder-cocrwmo", "CoCrWMo", null, null, 130],
+  ["metal-powder", "CoCrW Dental Alloy Powder", "powder-cocrw", "CoCrW", null, null, 140],
+  ["metal-powder", "AlSi10Mg Metal Powder", "powder-alsi10mg", "AlSi10Mg", null, null, 150],
+  ["metal-powder", "Aluminium 7075 Powder", "powder-al-7075", "7075", "A97075", null, 160],
+  ["metal-powder", "Aluminium 99.5 Powder", "powder-al-995", "99.5", "A91050", null, 170],
+  ["metal-powder", "Tungsten Powder", "powder-tungsten", "W", null, null, 180],
+  ["metal-powder", "Aluminium Oxide Nanopowder", "powder-al2o3-nano", "Al2O3", null, null, 190],
 ];
 
 export const PRODUCTS: ProductSeed[] = ROWS.map(

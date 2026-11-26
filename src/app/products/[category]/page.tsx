@@ -269,9 +269,10 @@ export default async function CategoryPage({ params }: Params) {
             Metal powder particle size cuts and the process each suits
           </h2>
           <p className="mt-2 max-w-3xl text-muted">
-            Gas-atomised, spherical powder in five particle size cuts. The pairing below is
-            common additive-manufacturing practice; confirm the cut against your machine
-            maker&rsquo;s parameters.
+            Gas-atomised, spherical powder supplied in particle size cuts matched to the
+            process. The pairing below is common additive-manufacturing practice; each
+            grade&rsquo;s page gives the cuts on its own datasheet. Confirm the cut against
+            your machine maker&rsquo;s parameters.
           </p>
           <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
             <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
