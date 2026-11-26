@@ -24,7 +24,8 @@
  * Plain fetch rather than supabase-js: one POST does not justify shipping a
  * client library to every product page.
  */
-import { submittedValues, type InquiryResult } from "@/lib/inquiry-result";
+import { enquiryMailto, submittedValues, type InquiryResult } from "@/lib/inquiry-result";
+import { SITE } from "@/lib/site";
 
 const SUCCESS_MESSAGE =
   "Thank you. Your enquiry has been received and our sales team will contact you shortly.";
@@ -102,9 +103,18 @@ export async function submitInquiry(
     return { ok: true, message: SUCCESS_MESSAGE };
   }
 
+  // Whatever goes wrong from here on, keep the buyer's text in the form and hand
+  // them a ready-made email, so the enquiry is never lost to an outage.
+  const failed = (message = GENERIC_FAILURE): InquiryResult => ({
+    ok: false,
+    message,
+    values: submittedValues(formData),
+    emailHref: enquiryMailto(SITE.email, formData),
+  });
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return { ok: false, message: GENERIC_FAILURE };
+  if (!url || !key) return failed();
 
   const kindValue = text(formData, "kind");
   const search = new URLSearchParams(window.location.search);
@@ -153,12 +163,12 @@ export async function submitInquiry(
       body: JSON.stringify({ payload }),
     });
 
-    if (!response.ok) return { ok: false, message: GENERIC_FAILURE };
+    if (!response.ok) return failed();
 
     const result = (await response.json()) as { ok?: boolean; error?: string; field?: string };
 
     if (result.ok) return { ok: true, message: SUCCESS_MESSAGE };
-    if (result.error === "rate_limited") return { ok: false, message: RATE_LIMITED };
+    if (result.error === "rate_limited") return failed(RATE_LIMITED);
     if (result.error === "invalid" && result.field) {
       return {
         ok: false,
@@ -166,10 +176,10 @@ export async function submitInquiry(
         fieldErrors: { [result.field]: "Please check this field." },
       };
     }
-    return { ok: false, message: GENERIC_FAILURE };
+    return failed();
   } catch {
     // Offline, blocked, or the database is unreachable. Never show the buyer a
-    // technical error — give them the phone number, which always works.
-    return { ok: false, message: GENERIC_FAILURE };
+    // technical error — give them the phone number and an email that always work.
+    return failed();
   }
 }

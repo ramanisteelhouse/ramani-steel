@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
-import { SITE_PHOTOS } from "@/lib/images";
+import { SITE_PHOTOS, VISIT_IMAGES } from "@/lib/images";
 import { PAGE_SEO } from "@/lib/seo-pages";
 import { fitTitle } from "@/lib/seo-title";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
@@ -102,10 +102,10 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <figure className="overflow-hidden rounded-lg border border-line bg-surface">
             <Image
-              src={assetPath("/images/about/nssc-visit-2.webp")}
+              src={VISIT_IMAGES.plaque.src}
               alt="Nippon Steel Stainless Corporation delegation presenting a commemorative plate to the Ramani Steel House partners marking 50 years"
-              width={1200}
-              height={900}
+              width={VISIT_IMAGES.plaque.width}
+              height={VISIT_IMAGES.plaque.height}
               sizes="(max-width: 768px) 100vw, 50vw"
               className="h-auto w-full object-cover"
             />

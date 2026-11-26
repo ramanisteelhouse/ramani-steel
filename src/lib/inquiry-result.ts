@@ -22,7 +22,37 @@ export type InquiryResult =
        * lost enquiry. The forms feed these back in as each field's defaultValue.
        */
       values?: Record<string, string>;
+      /**
+       * A mailto: link carrying the enquiry, offered when the database could not be
+       * reached. The static site has no server to retry from, so the buyer's own
+       * mail app is the one route that cannot be down.
+       */
+      emailHref?: string;
     };
+
+/** A mailto: link that carries what the buyer typed, for when sending fails. */
+export function enquiryMailto(to: string, formData: FormData): string {
+  const get = (key: string) => {
+    const value = formData.get(key);
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const field = (label: string, key: string) => (get(key) ? `${label}: ${get(key)}` : null);
+  const lines = [
+    get("message") || "Please quote for the material below.",
+    "",
+    field("Product", "productName"),
+    field("Quantity", "quantity"),
+    field("Specification", "specification"),
+    "",
+    field("Name", "fullName"),
+    field("Company", "company"),
+    field("Phone", "phone"),
+    field("Email", "email"),
+    field("Country", "country"),
+  ].filter((line): line is string => line !== null);
+  const subject = get("productName") ? `Enquiry: ${get("productName")}` : "Enquiry from ramanisteel.com";
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 /** The text fields of a submitted form, minus the honeypot, for echoing back. */
 export function submittedValues(formData: FormData): Record<string, string> {

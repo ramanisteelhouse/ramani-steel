@@ -159,7 +159,18 @@ function GateForm() {
       </div>
 
       {state && !state.ok && !state.fieldErrors && (
-        <p className="text-sm text-danger">{state.message}</p>
+        <p className="text-sm text-danger">
+          {state.message}
+          {state.emailHref && (
+            <>
+              {" "}
+              <a href={state.emailHref} className="font-semibold underline">
+                Email this enquiry instead
+              </a>
+              .
+            </>
+          )}
+        </p>
       )}
 
       <Submit />

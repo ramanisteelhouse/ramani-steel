@@ -137,7 +137,18 @@ function QuoteFormFields({
       </div>
 
       {state && !state.ok && !state.fieldErrors && (
-        <Notice tone="warning">{state.message}</Notice>
+        <Notice tone="warning">
+          {state.message}
+          {state.emailHref && (
+            <>
+              {" "}
+              <a href={state.emailHref} className="font-semibold underline">
+                Email this enquiry instead
+              </a>
+              .
+            </>
+          )}
+        </Notice>
       )}
 
       <div className={cx("grid gap-4", !compact && "sm:grid-cols-2")}>

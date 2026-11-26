@@ -106,6 +106,28 @@ export const NSSC_IMAGE: ProductImage = {
   alt: "Super duplex plate stamped with Nippon Steel Stainless Corporation mill markings",
 };
 
+/**
+ * Client-visit photographs (scripts/import-visit-photos.mjs). Both are our own,
+ * with no other company's branding in frame. Sizes are the real pixel sizes of
+ * the files so the page reserves the right space and does not shift on load.
+ */
+export const VISIT_IMAGES = {
+  plaque: {
+    src: assetPath("/images/visits/nssc-plaque-visit.webp"),
+    thumb: assetPath("/images/visits/nssc-plaque-visit-sm.webp"),
+    alt: "Nippon Steel Stainless Corporation representatives with the Ramani Steel House team, holding a commemorative plate marking 50 years of the company",
+    width: 1400,
+    height: 1283,
+  },
+  stockroom: {
+    src: assetPath("/images/visits/stockroom-client-visit.webp"),
+    thumb: assetPath("/images/visits/stockroom-client-visit-sm.webp"),
+    alt: "Visitors standing in front of the stock racks at Ramani Steel House, with round bar and plate stored behind them",
+    width: 1400,
+    height: 1050,
+  },
+} satisfies Record<string, ProductImage & { width: number; height: number }>;
+
 
 /**
  * Apply the deployment base path to an image.

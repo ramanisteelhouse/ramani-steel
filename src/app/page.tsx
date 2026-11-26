@@ -10,7 +10,7 @@ import { ButtonLink, Designation, Section, SectionHeading } from "@/components/u
 import {
   getCategories, getTopCategories, getIndustries, getProducts, productPath,
 } from "@/lib/data";
-import { categoryImage, NSSC_IMAGE } from "@/lib/images";
+import { categoryImage, VISIT_IMAGES } from "@/lib/images";
 import {
   NIPPON_PARTNERSHIP, PROCESSING, PRODUCT_FORMS, SITE,
   SOURCING_COUNTRIES, yearsInBusiness,
@@ -254,20 +254,38 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* The mill stamp itself. Evidence beats a claim. */}
-          <figure className="reveal relative overflow-hidden rounded-lg border border-line">
-            <Image
-              src={NSSC_IMAGE.src}
-              alt={NSSC_IMAGE.alt}
-              width={1200}
-              height={900}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="h-auto w-full object-cover"
-            />
-            <figcaption className="border-t border-line bg-surface-subtle px-4 py-3 text-sm text-muted">
-              NSSC mill marking on super duplex plate held in our Mumbai stock.
-            </figcaption>
-          </figure>
+          {/* The visit itself. Photographs of the people and the commemorative plate
+              say more than the sentence beside them. */}
+          <div className="reveal grid gap-5">
+            <figure className="overflow-hidden rounded-lg border border-line">
+              <Image
+                src={VISIT_IMAGES.plaque.src}
+                alt={VISIT_IMAGES.plaque.alt}
+                width={VISIT_IMAGES.plaque.width}
+                height={VISIT_IMAGES.plaque.height}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-line bg-surface-subtle px-4 py-3 text-sm text-muted">
+                The NSSC team with ours at our Mumbai office, with the commemorative
+                plate marking {SITE.name}&rsquo;s 50 years in metals.
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-lg border border-line">
+              <Image
+                src={VISIT_IMAGES.stockroom.src}
+                alt={VISIT_IMAGES.stockroom.alt}
+                width={VISIT_IMAGES.stockroom.width}
+                height={VISIT_IMAGES.stockroom.height}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="h-auto w-full"
+                loading="lazy"
+              />
+              <figcaption className="border-t border-line bg-surface-subtle px-4 py-3 text-sm text-muted">
+                A client visit to our stockroom, in front of the bar and plate racks.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </Section>
 
