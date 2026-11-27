@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
 import { EnquiryPopupLoader } from "@/components/enquiry-popup-loader";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
+import { buildMenu } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { jsonLdGraph, organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -42,17 +43,11 @@ export const metadata: Metadata = {
   }),
 };
 
-/** Primary navigation. Mirrors the `navigation` table seeded in migration 0003. */
-const NAV = [
-  { label: "Products", href: "/products" },
-  { label: "Industries", href: "/industries" },
-  { label: "About", href: "/about" },
-  { label: "Quality", href: "/quality" },
-  { label: "Capability", href: "/infrastructure" },
-  { label: "Contact", href: "/contact" },
-];
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The menu is built from the catalogue, so a grade added or withdrawn in the
+  // database appears or disappears here on the next build.
+  const menu = await buildMenu();
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
@@ -70,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
 
         {/* The header leads with the main number; the footer, contact page and call buttons list both. */}
-        <SiteHeader nav={NAV} phone={SITE.phones[0]} />
+        <SiteHeader menu={menu} phone={SITE.phones[0]} />
         <main id="main" className="flex-1">
           {children}
         </main>

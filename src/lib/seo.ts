@@ -141,6 +141,10 @@ export function organizationSchema(): JsonLd {
     "@id": ORGANIZATION_ID,
     name: SITE.name,
     url: SITE.url,
+    // The square mark Google can show beside a result; it must be a crawlable image of
+    // at least 112 px. See scripts/make-favicons.mjs.
+    logo: { "@type": "ImageObject", url: `${SITE.url}/icon.png`, width: 512, height: 512 },
+    image: `${SITE.url}/icon.png`,
     description: SITE.tagline,
     foundingDate: String(SITE.foundedYear),
     address: {
