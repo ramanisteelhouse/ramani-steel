@@ -4,11 +4,13 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/json-ld";
 import { QuoteForm } from "@/components/quote-form";
-import { HeroCanvas } from "@/components/hero-canvas";
+import { HeroSlider, HeroSlides, HeroSlideTabs } from "@/components/hero-slider";
 import { CountUp } from "@/components/count-up";
 import { ButtonLink, Card, Designation, Section, SectionHeading } from "@/components/ui";
 import { getIndustries, getProducts, productPath } from "@/lib/data";
-import { industryCardImage, PROCESSING_PHOTOS, rangeImage, VISIT_IMAGES } from "@/lib/images";
+import {
+  FORM_PHOTOS, HERO_SLIDES, industryCardImage, PROCESSING_PHOTOS, rangeImage, VISIT_IMAGES,
+} from "@/lib/images";
 import {
   NIPPON_PARTNERSHIP, PROCESSING, PRODUCT_FORMS, SITE,
   SOURCING_COUNTRIES, yearsInBusiness,
@@ -141,13 +143,17 @@ export default async function HomePage() {
       <JsonLd json={jsonLdGraph(faqSchema(FAQS))} />
 
       {/* ---------------------------------------------------------------- Hero */}
+      <HeroSlider slides={HERO_SLIDES}>
       <section className="relative isolate overflow-hidden bg-carbon">
         {/* Depth behind the 3D: a wash of the logo gradient, never a flat fill. */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_15%,rgba(62,92,102,0.55),transparent_60%)]"
         />
-        <HeroCanvas />
+        {/* Four photographs cross-fade here (hero-slider.tsx). A flat wash over them keeps
+            the headline legible whichever slide is showing. */}
+        <HeroSlides />
+        <div aria-hidden="true" className="absolute inset-0 bg-carbon/50 md:bg-carbon/25" />
 
         {/*
           Contrast scrim. The bars rotate continuously, so no fixed composition can
@@ -230,6 +236,8 @@ export default async function HomePage() {
                 See what we supply
               </ButtonLink>
             </div>
+
+            <HeroSlideTabs className="mt-10" />
           </div>
         </div>
 
@@ -243,6 +251,7 @@ export default async function HomePage() {
           </dl>
         </div>
       </section>
+      </HeroSlider>
 
       {/* ------------------------------------------------------ What we supply */}
       <Section id="range">
@@ -363,52 +372,39 @@ export default async function HomePage() {
       </Section>
 
       {/* ------------------------------------------------ Forms and processing */}
-      <Section tone="dark" className="bg-carbon">
-        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-          <div>
-            <h2 className="text-display-sm text-white">Available forms</h2>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {PRODUCT_FORMS.map((form) => (
-                <Chip key={form}>{form}</Chip>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-display-sm text-white">In-house processing</h2>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {PROCESSING.map((process) => (
-                <Chip key={process}>{process}</Chip>
-              ))}
-            </ul>
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              {[PROCESSING_PHOTOS.slitting, PROCESSING_PHOTOS.laser].map((photo) => (
-                <figure key={photo.src} className="relative overflow-hidden rounded-md border border-white/10">
-                  <Image
-                    src={photo.thumb}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="aspect-3/2 h-auto w-full object-cover"
-                  />
-                  <figcaption className="absolute bottom-1.5 left-1.5 rounded bg-black/55 px-2 py-0.5 text-[11px] text-white/90">
-                    Illustrative image
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <p className="mt-7 text-steel-300">
-              Prototypes on laser and waterjet, volume production by stamping.{" "}
-              <Link
-                href="/infrastructure"
-                className="font-semibold text-white underline-offset-4 hover:underline"
-              >
-                See the production equipment
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+      <Section tone="dark" className="bg-carbon" id="forms">
+        <SectionHeading
+          tone="dark"
+          eyebrow="Forms and processing"
+          title="Every form, cut to your size"
+          description="Send the form, size and quantity. We confirm what is in stock and cut it to your dimensions."
+        />
+
+        <h3 className="mt-12 text-lg font-semibold text-white">Available forms</h3>
+        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {FORM_PHOTOS.map((form) => (
+            <li key={form.label}>
+              <PhotoTile photo={form} ratio="aspect-square" sizes="(max-width: 640px) 50vw, 25vw" />
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="mt-14 text-lg font-semibold text-white">In-house processing</h3>
+        <ul className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {PROCESSING_PHOTOS.map((step) => (
+            <li key={step.label}>
+              <PhotoTile photo={step} ratio="aspect-2/1" sizes="(max-width: 1024px) 50vw, 25vw" />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-steel-300">
+          Also punching and band saw cutting, with prototypes on laser and waterjet and volume
+          production by stamping. Pictures are illustrative.{" "}
+          <Link href="/infrastructure" className="font-semibold text-white underline-offset-4 hover:underline">
+            See the production equipment
+          </Link>
+          .
+        </p>
       </Section>
 
       {/* ----------------------------------------------------- Popular grades */}
@@ -513,11 +509,22 @@ function Stat({
   );
 }
 
-function Chip({ children }: { children: React.ReactNode }) {
+/** A labelled photograph tile for the forms and processing grids. */
+function PhotoTile({
+  photo, ratio, sizes,
+}: {
+  photo: { label: string; thumb: string; alt: string; width: number; height: number };
+  ratio: string;
+  sizes: string;
+}) {
   return (
-    <li className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-steel-200">
-      {children}
-    </li>
+    <figure className={`relative overflow-hidden rounded-lg border border-white/10 ${ratio}`}>
+      <Image src={photo.thumb} alt={photo.alt} fill sizes={sizes} className="object-cover transition-transform duration-500 hover:scale-105" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/75 to-transparent" />
+      <figcaption className="absolute inset-x-0 bottom-0 px-3 pb-2.5 text-sm font-semibold text-white">
+        {photo.label}
+      </figcaption>
+    </figure>
   );
 }
 

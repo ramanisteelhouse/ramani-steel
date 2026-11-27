@@ -192,11 +192,45 @@ export const industryPhoto = (slug: string) => {
     : null;
 };
 
-/** The brochure's two processing photographs, for the home page. */
-export const PROCESSING_PHOTOS = {
-  slitting: { src: assetPath("/images/processing/slitting.webp"), thumb: assetPath("/images/processing/slitting-sm.webp"), width: 968, height: 645, alt: "A slitting line cutting a wide steel coil into strips" },
-  laser: { src: assetPath("/images/processing/laser-cutting.webp"), thumb: assetPath("/images/processing/laser-cutting-sm.webp"), width: 602, height: 401, alt: "A laser head cutting holes in sheet metal" },
-} satisfies Record<string, ProductImage & { width: number; height: number }>;
+/**
+ * Photographs from the group's other site (scripts/import-reference-photos.mjs):
+ * the home hero slider, the product-forms tiles and the processing tiles. Stock
+ * imagery of the form or process, not of our material, so every use is labelled
+ * "Illustrative image".
+ */
+const ref = (dir: string, name: string, alt: string, width: number, height: number, small = false) => ({
+  src: assetPath(`/images/${dir}/${name}.webp`),
+  thumb: assetPath(`/images/${dir}/${name}${small ? "-sm" : ""}.webp`),
+  alt, width, height,
+});
+
+/** Hero slides: 1600 x 750, with an 800 px copy for phones. */
+export const HERO_SLIDES = [
+  { label: "Coil", ...ref("hero", "coils", "Rolled steel coils stored in a warehouse", 1600, 750, true) },
+  { label: "Round bar", ...ref("hero", "round-bar", "Round bars racked in a warehouse", 1600, 750, true) },
+  { label: "Sheet & plate", ...ref("hero", "sheets", "A stack of metal sheets", 1600, 750, true) },
+  { label: "Wire", ...ref("hero", "wire", "A coil of metal wire", 1600, 750, true) },
+];
+
+/** Product-form tiles, 360 x 360. Titles follow the brochure's product forms. */
+export const FORM_PHOTOS = [
+  { label: "Sheets", ...ref("forms", "sheets", "Stacked metal sheets", 360, 360) },
+  { label: "Coils", ...ref("forms", "coils", "Rolled steel coils", 360, 360) },
+  { label: "Precision strip coils", ...ref("forms", "precision-strip-coils", "Precision metal strip in coils", 360, 360) },
+  { label: "Round bars", ...ref("forms", "round-bar", "Bundled round bars", 360, 360) },
+  { label: "Flat bars", ...ref("forms", "flat-bar", "Stacked flat bars", 360, 360) },
+  { label: "Pipes", ...ref("forms", "pipe", "Metal pipes of several diameters", 360, 360) },
+  { label: "Tubes", ...ref("forms", "tubes", "A bundle of small-bore tubes seen end on", 360, 360) },
+  { label: "Wires", ...ref("forms", "wires", "A coil of metal wire", 360, 360) },
+];
+
+/** Processing tiles, 848 x 424. */
+export const PROCESSING_PHOTOS = [
+  { label: "Shearing", ...ref("processing", "shearing", "A sheet being fed through a shearing machine", 848, 424) },
+  { label: "Slitting", ...ref("processing", "slitting", "A slitting line cutting a steel coil into strips", 848, 424) },
+  { label: "Laser cutting", ...ref("processing", "laser-cutting", "A laser head cutting holes in sheet metal", 848, 424) },
+  { label: "Waterjet cutting", ...ref("processing", "waterjet-cutting", "A waterjet nozzle cutting a metal plate", 848, 424) },
+];
 
 export const rangeImage = (slug: string) => {
   const image = RANGE_IMAGES[slug];
