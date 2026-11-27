@@ -7,10 +7,8 @@ import { QuoteForm } from "@/components/quote-form";
 import { HeroCanvas } from "@/components/hero-canvas";
 import { CountUp } from "@/components/count-up";
 import { ButtonLink, Designation, Section, SectionHeading } from "@/components/ui";
-import {
-  getCategories, getTopCategories, getIndustries, getProducts, productPath,
-} from "@/lib/data";
-import { categoryImage, VISIT_IMAGES } from "@/lib/images";
+import { getIndustries, getProducts, productPath } from "@/lib/data";
+import { rangeImage, VISIT_IMAGES } from "@/lib/images";
 import {
   NIPPON_PARTNERSHIP, PROCESSING, PRODUCT_FORMS, SITE,
   SOURCING_COUNTRIES, yearsInBusiness,
@@ -79,39 +77,62 @@ const HERO_RANGE = [
   { name: "Metal Powder", slug: "metal-powder" },
 ];
 
+/**
+ * The nine material families, worded as the company's own brochure lists them.
+ *
+ * This is what a first-time visitor needs from the page: what is supplied, in the
+ * names they search by. Every slug is a category page on this site. The grades are
+ * a representative selection from the brochure, not the full list, which the
+ * category page gives.
+ */
+const RANGE: { slug: string; name: string; grades: string; mark?: string }[] = [
+  { slug: "pure-nickel", name: "Pure Nickel", grades: "Nickel 200 · 201 · N6 · 270" },
+  {
+    slug: "nickel-alloys",
+    name: "Nickel Alloys & Super Alloys",
+    grades: "Inconel 600, 625, 718, 725, X750 · Incoloy 800H, 825 · Monel K400, K500 · Hastelloy C276, C22, X · Nimonic 75, 80A, 90",
+  },
+  {
+    slug: "titanium",
+    name: "Titanium & Titanium Alloys",
+    grades: "Grade 1, 2, 3, 4, 5 (Ti-6Al-4V), 6, 7, 9, 12, 23 (Ti-6Al-4V ELI)",
+  },
+  {
+    slug: "stainless-steel",
+    name: "Stainless Steel",
+    grades: "303 · 304, 304H, 304L · 309S · 310, 310S · 316, 316L · 317L · 321H · 347H",
+  },
+  {
+    slug: "duplex-super-duplex",
+    name: "Duplex & Super Duplex",
+    grades: "Duplex 31803 · Super duplex 32750, 32760 · 17-4PH · 15-5PH · XM19",
+  },
+  { slug: "6mo-stainless", name: "6Mo Stainless Steel", grades: "904L · SMO 254 · SMO 654 · AL6XN · Alloy 926", mark: "6Mo" },
+  {
+    slug: "special-stainless",
+    name: "Special Stainless Steel",
+    grades: "Alloy 330 · Alloy 20 · Alloy 28 · Alloy 31 · Alloy 59 · Alloy 253MA",
+    mark: "Special",
+  },
+  {
+    slug: "busbars",
+    name: "Busbars & Nickel Strip",
+    grades: "Nickel strip and busbar · copper · aluminium · nickel-plated copper and steel · nickel-copper sandwich",
+  },
+  {
+    slug: "metal-powder",
+    name: "Metal Powder for 3D Printing",
+    grades: "Inconel 625, 718 · Ti-6Al-4V Grade 5 and 23 ELI · CoCrMo · AlSi10Mg · 316L, 17-4PH, 15-5PH · H13 · MS1",
+  },
+];
+
 const POPULAR_SLUGS = [
   "inconel-625", "hastelloy-c276", "titanium-grade-5",
   "stainless-steel-316l", "duplex-2205", "904l",
 ];
 
 export default async function HomePage() {
-  const [categories, allCategories, industries, products] = await Promise.all([
-    getTopCategories(),
-    getCategories(),
-    getIndustries(),
-    getProducts(),
-  ]);
-
-  /*
-    Grades held under each top-level family, for the range cards.
-
-    Nickel alloys hang off Inconel, Incoloy, Monel, Hastelloy and Nimonic rather
-    than off the parent, so a direct match would leave that card empty. Rolling
-    the children up is what lets the card name real grades — which is what a
-    buyer scans for, and the only version of this list the catalogue can back.
-  */
-  const gradesByCategory = new Map<string, string[]>(
-    categories.map((category) => {
-      const family = new Set([
-        category.slug,
-        ...allCategories.filter((c) => c.parentSlug === category.slug).map((c) => c.slug),
-      ]);
-      return [
-        category.slug,
-        products.filter((p) => family.has(p.categorySlug)).map((p) => p.name),
-      ];
-    }),
-  );
+  const [industries, products] = await Promise.all([getIndustries(), getProducts()]);
 
   const years = yearsInBusiness();
 
@@ -202,11 +223,11 @@ export default async function HomePage() {
                 Request a quote
               </ButtonLink>
               <ButtonLink
-                href="/products"
+                href="#range"
                 variant="secondary"
                 className="border-white/25 bg-white/5 px-7 text-white backdrop-blur-sm hover:border-white/40 hover:bg-white/10"
               >
-                View the range
+                See what we supply
               </ButtonLink>
             </div>
           </div>
@@ -222,6 +243,36 @@ export default async function HomePage() {
           </dl>
         </div>
       </section>
+
+      {/* ------------------------------------------------------ What we supply */}
+      <Section id="range">
+        <SectionHeading
+          eyebrow="What we supply"
+          title="Nickel alloys, titanium, stainless steel, busbars and powder"
+          description="Nine material families, held in Mumbai. Each tile names the grades we supply; open one for sizes, specifications and a quote."
+        />
+
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {RANGE.map((family) => (
+            <li key={family.slug}>
+              <RangeTile {...family} />
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-col gap-4 rounded-lg border border-line bg-surface-subtle p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-steel-800">
+            <strong>Grade not listed?</strong> Send the grade, form and quantity and we
+            will confirm what is in stock.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/request-quote">Request a quote</ButtonLink>
+            <ButtonLink href="/products" variant="secondary">
+              Browse all {products.length} grades
+            </ButtonLink>
+          </div>
+        </div>
+      </Section>
 
       {/* ------------------------------------------------- Nippon partnership */}
       <Section>
@@ -286,27 +337,6 @@ export default async function HomePage() {
               </figcaption>
             </figure>
           </div>
-        </div>
-      </Section>
-
-      {/* ------------------------------------------------------- Product range */}
-      <Section tone="subtle">
-        <SectionHeading
-          eyebrow="Product range"
-          title="What we hold"
-          description="Send a requirement and we will confirm current stock, form and size."
-        />
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category) => (
-            <CategoryCard
-              key={category.slug}
-              slug={category.slug}
-              name={category.name}
-              summary={category.summary}
-              grades={gradesByCategory.get(category.slug) ?? []}
-            />
-          ))}
         </div>
       </Section>
 
@@ -477,24 +507,24 @@ function Chip({ children }: { children: React.ReactNode }) {
   );
 }
 
-function CategoryCard({
+function RangeTile({
   slug,
   name,
-  summary,
   grades,
+  mark,
 }: {
   slug: string;
   name: string;
-  summary: string;
-  /** Grades held in this family, named on the card the way the flyer names them. */
-  grades: string[];
+  grades: string;
+  /** Shown large on the typographic tile, for a family with no photograph. */
+  mark?: string;
 }) {
-  const image = categoryImage(slug);
+  const image = rangeImage(slug);
 
   return (
     <Link
       href={`/products/${slug}`}
-      className="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-all hover:border-brand-400 hover:shadow-lg"
+      className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-all hover:border-brand-400 hover:shadow-lg"
     >
       {image ? (
         <div className="relative aspect-4/3 overflow-hidden bg-steel-100">
@@ -502,49 +532,25 @@ function CategoryCard({
             src={image.thumb}
             alt={image.alt}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
       ) : (
-        // categoryImage() now always resolves to something — a dedicated photo,
-        // a parent family's, or the warehouse stock shot — for every category
-        // getTopCategories() can return, so this branch is defensive rather
-        // than expected. It stays as the fallback for a category slug with no
-        // catalogue entry at all, which categoryPhotos() cannot photograph.
-        <div className="flex aspect-4/3 items-center justify-center brand-gradient">
-          <span className="px-4 text-center text-lg font-bold text-white/90">
-            {name}
+        // No photograph of this family yet. A typographic tile says so honestly; a
+        // borrowed picture of another family would not.
+        <div className="flex aspect-4/3 flex-col items-center justify-center brand-gradient p-6 text-center">
+          <span className="text-5xl font-bold tracking-tight text-white">{mark ?? name}</span>
+          <span className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
+            Stainless grades
           </span>
         </div>
       )}
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-semibold text-steel-900 group-hover:text-brand-700">
-          {name}
-        </h3>
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
-          {summary}
-        </p>
-
-        {/*
-          The grades themselves.
-
-          A buyer scans for "Inconel 625", not for a family description, and an
-          answer engine has the same problem — the names have to be on the page.
-          Six, then a count: the full list is one click away and a card that
-          names forty grades stops being scannable.
-        */}
-        {grades.length > 0 && (
-          <p className="mt-3 text-xs leading-relaxed text-steel-600">
-            {grades.slice(0, 6).join(" · ")}
-            {grades.length > 6 && ` · +${grades.length - 6} more`}
-          </p>
-        )}
-
-        <span aria-hidden="true" className="mt-4 text-sm font-semibold text-brand-700">
-          View range →
-        </span>
+        <h3 className="text-lg font-semibold text-steel-900 group-hover:text-brand-700">{name}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-steel-700">{grades}</p>
+        <span className="mt-auto pt-4 text-sm font-semibold text-brand-700">View grades →</span>
       </div>
     </Link>
   );

@@ -128,6 +128,48 @@ export const VISIT_IMAGES = {
   },
 } satisfies Record<string, ProductImage & { width: number; height: number }>;
 
+/**
+ * One photograph per material family for the home page's range grid
+ * (scripts/import-range-photos.mjs). All 4:3, cleaned from the unwatermarked
+ * originals. 6Mo and Special stainless have no photograph, so they are absent here
+ * and the page draws a typographic tile for them.
+ */
+export const RANGE_IMAGES: Record<string, ProductImage & { width: number; height: number }> = {
+  "pure-nickel": {
+    src: "/images/range/pure-nickel.webp", thumb: "/images/range/pure-nickel-sm.webp", width: 1200, height: 900,
+    alt: "Pure nickel strip in coils of several widths, from Ramani Steel House stock",
+  },
+  "nickel-alloys": {
+    src: "/images/range/nickel-alloys.webp", thumb: "/images/range/nickel-alloys-sm.webp", width: 1200, height: 900,
+    alt: "Nickel alloy round bars with grade and size hand-marked on each painted end, including Inconel 625 and 718 and Hastelloy C22",
+  },
+  titanium: {
+    src: "/images/range/titanium.webp", thumb: "/images/range/titanium-sm.webp", width: 1200, height: 900,
+    alt: "Round bar stock racked by grade in the Ramani Steel House godown, each bundle colour-coded at the end",
+  },
+  "stainless-steel": {
+    src: "/images/range/stainless-steel.webp", thumb: "/images/range/stainless-steel-sm.webp", width: 1200, height: 900,
+    alt: "Stainless steel 304 blocks with sawn faces, one carrying the Ramani Steel House 50-years label",
+  },
+  "duplex-super-duplex": {
+    src: "/images/range/duplex-super-duplex.webp", thumb: "/images/range/duplex-super-duplex-sm.webp", width: 1200, height: 900,
+    alt: "Super duplex plate edges with mill labels reading grade 2507, 10 x 2000 x 6000 mm",
+  },
+  busbars: {
+    src: "/images/range/busbars.webp", thumb: "/images/range/busbars-sm.webp", width: 1200, height: 900,
+    alt: "Copper and nickel busbars and a punched cell-holder plate for a lithium-ion battery pack",
+  },
+  "metal-powder": {
+    src: "/images/range/metal-powder.webp", thumb: "/images/range/metal-powder-sm.webp", width: 900, height: 675,
+    alt: "Labelled 5 kg bottles of CoCrMo and Ti64 spherical metal powder with Ramani Steel House labels",
+  },
+};
+
+export const rangeImage = (slug: string) => {
+  const image = RANGE_IMAGES[slug];
+  return image ? { ...image, src: assetPath(image.src), thumb: assetPath(image.thumb) } : null;
+};
+
 
 /**
  * Apply the deployment base path to an image.
