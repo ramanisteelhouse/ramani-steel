@@ -31,10 +31,11 @@ import {
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PowderSections } from "@/components/powder-sections";
+import { TrademarkNotice } from "@/components/trademark-notice";
 import { powderSheet } from "@/lib/powder-datasheets";
 import { gradeSpec } from "@/lib/specs";
 import {
-  CERTIFICATIONS, FAMILY_SALE_FORMS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES, updatedOn,
+  CERTIFICATIONS, FAMILY_SALE_FORMS, PRODUCT_FORMS, PROCESSING, SITE, SUPPLY_ROLES, trademarkMarks, updatedOn,
 } from "@/lib/site";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 
@@ -453,13 +454,10 @@ export default async function ProductPage({ params }: Params) {
 
             {product.trademarkOwner && (
               <div className="mt-6">
-                <Notice tone="warning">
-                  {product.name.split(" ")[0]}® is a registered trademark of{" "}
-                  {product.trademarkOwner}. {SITE.name} is an independent stockholder
-                  and is not affiliated with, endorsed by or sponsored by the
-                  trademark owner. The grade name identifies the material
-                  specification supplied.
-                </Notice>
+                <TrademarkNotice
+                  marks={trademarkMarks(product.trademarkOwner, product.name)}
+                  owner={product.trademarkOwner}
+                />
               </div>
             )}
 

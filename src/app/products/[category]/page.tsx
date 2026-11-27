@@ -20,7 +20,8 @@ import { BATTERY_STRIP_FITMENT, POWDER_PSD, gradeSpec } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
-import { PROCESSING, PRODUCT_FORMS } from "@/lib/site";
+import { FAMILY_TRADEMARKS, PROCESSING, PRODUCT_FORMS } from "@/lib/site";
+import { TrademarkNotice } from "@/components/trademark-notice";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 
 type Params = { params: Promise<{ category: string }> };
@@ -203,6 +204,11 @@ export default async function CategoryPage({ params }: Params) {
               title={CATEGORY_SEO[category.slug]?.h1 ?? category.name}
               description={category.summary}
             />
+            {FAMILY_TRADEMARKS[category.slug] && (
+              <div className="mt-6">
+                <TrademarkNotice {...FAMILY_TRADEMARKS[category.slug]} />
+              </div>
+            )}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/request-quote">Request a quote</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">Talk to sales</ButtonLink>

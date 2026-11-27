@@ -372,5 +372,32 @@ export const LOCATIONS = [
  * Standing rule since 2026-07-27: mark on first use and carry a disclaimer.
  * See BUSINESS_REQUIREMENTS.md §3.6.
  */
+/**
+ * The registered marks a product page uses, by trademark owner and product name.
+ *
+ * Haynes International owns both HASTELLOY® and HAYNES®, so a Hastelloy page names
+ * both. Other owners' pages name the one mark in the product's own name; the few
+ * names that do not start with the mark (254 SMO, 253 MA) are matched explicitly,
+ * because the first word of "254 SMO" is a number, not the mark.
+ */
+export function trademarkMarks(owner: string, productName: string): string[] {
+  if (/haynes/i.test(owner)) return ["HASTELLOY®", "HAYNES®"];
+  const name = productName.toUpperCase();
+  const known = ["254 SMO", "253 MA", "AL-6XN", "INCONEL", "INCOLOY", "MONEL", "NIMONIC"];
+  const hit = known.find((mark) => name.startsWith(mark));
+  if (hit) return [`${hit}®`];
+  if (/^ALLOY 253\s?MA/.test(name)) return ["253 MA®"];
+  return [`${name.split(" ")[0]}®`];
+}
+
+/** Families whose category page carries the attribution, with the marks it names. */
+export const FAMILY_TRADEMARKS: Record<string, { marks: string[]; owner: string }> = {
+  hastelloy: { marks: ["HASTELLOY®", "HAYNES®"], owner: "Haynes International, Inc." },
+  inconel: { marks: ["INCONEL®"], owner: "Special Metals Corporation" },
+  incoloy: { marks: ["INCOLOY®"], owner: "Special Metals Corporation" },
+  monel: { marks: ["MONEL®"], owner: "Special Metals Corporation" },
+  nimonic: { marks: ["NIMONIC®"], owner: "Special Metals Corporation" },
+};
+
 export const TRADEMARK_DISCLAIMER =
-  "INCONEL®, INCOLOY®, MONEL® and NIMONIC® are registered trademarks of Special Metals Corporation. HASTELLOY® is a registered trademark of Haynes International, Inc. AL-6XN® is a registered trademark of ATI Properties, Inc. 254 SMO® and 253 MA® are registered trademarks of Outokumpu. Ramani Steel House is an independent stockholder and is not affiliated with, endorsed by, or sponsored by these trademark owners. Grade names are used solely to identify the material specification supplied.";
+  "INCONEL®, INCOLOY®, MONEL® and NIMONIC® are registered trademarks of Special Metals Corporation. HASTELLOY® and HAYNES® are registered trademarks of Haynes International, Inc. AL-6XN® is a registered trademark of ATI Properties, Inc. 254 SMO® and 253 MA® are registered trademarks of Outokumpu. Ramani Steel House is an independent stockholder and is not affiliated with, endorsed by, or sponsored by these trademark owners. Grade names are used solely to identify the material specification supplied.";
