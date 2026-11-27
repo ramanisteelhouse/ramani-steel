@@ -45,7 +45,10 @@ function fail(message) {
 if (!target || !/^[\w.-]+\/[\w.-]+$/.test(target)) {
   fail('usage: node scripts/publish-pages.mjs <owner/repo>   e.g. "ramanisteelhouse/ramani-steel-preview"');
 }
-if (!token) fail("PAGES_DEPLOY_TOKEN is not set.");
+// With no token, fall back to the git credential helper (the stored login for the
+// owner account), which is how the source repository is pushed too. The safety
+// behaviour below is identical either way.
+const owner = target?.split("/")[0];
 if (!existsSync(join(sourceDir, "index.html"))) {
   fail(`${sourceDir}/index.html not found — run the build first.`);
 }
@@ -66,7 +69,7 @@ if (offenders.length) {
 
 // --- Assemble the commit in a directory that has no parent repository -------
 const work = mkdtempSync(join(tmpdir(), "rsh-pages-"));
-const scrub = (text) => String(text).split(token).join("***");
+const scrub = (text) => (token ? String(text).split(token).join("***") : String(text));
 
 function git(args, { allowFail = false } = {}) {
   if (!existsSync(join(work, ".git"))) {
@@ -101,10 +104,12 @@ try {
 
   // Force-push: this repository is output only, and each deploy replaces the last
   // in full, so there is no history worth merging and no one else commits to it.
-  const url = `https://x-access-token:${token}@github.com/${target}.git`;
+  const url = token
+    ? `https://x-access-token:${token}@github.com/${target}.git`
+    : `https://${owner}@github.com/${target}.git`;
   const push = git(["push", "--force", url, "HEAD:main"], { allowFail: true });
   if (push.status !== 0) {
-    fail(`push to ${target} failed:\n${scrub(push.stderr)}\n(Check the token has "Contents: write" on that repository.)`);
+    fail(`push to ${target} failed:\n${scrub(push.stderr)}\n(Check the token, or the stored GitHub login, has write access to that repository.)`);
   }
 
   console.log(`\nPublished ${staged.length} files to https://github.com/${target}`);

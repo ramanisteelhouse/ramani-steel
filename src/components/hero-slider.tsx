@@ -94,7 +94,7 @@ export function HeroSlides() {
         >
           <Image
             src={slide.src}
-            alt=""
+            alt={slide.alt}
             fill
             sizes="100vw"
             priority={i === 0}
