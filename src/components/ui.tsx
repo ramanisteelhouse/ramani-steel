@@ -160,7 +160,7 @@ export function Card({
   description?: string;
   meta?: ReactNode;
   /** A photograph across the top of the card. Omitted, the card is text only. */
-  image?: { thumb: string; alt: string } | null;
+  image?: { thumb: string; alt: string; illustrative?: boolean } | null;
   className?: string;
   /**
    * The heading element for the title. Defaults to h3 because most cards sit
@@ -188,6 +188,11 @@ export function Card({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover"
           />
+          {image.illustrative && (
+            <span className="absolute bottom-2 left-2 rounded bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm">
+              Illustrative image
+            </span>
+          )}
         </div>
       )}
       <Heading className="text-lg font-semibold text-steel-900 group-hover:text-brand-700">

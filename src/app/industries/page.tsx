@@ -19,7 +19,7 @@ const TRAIL = [
 export const metadata: Metadata = buildMetadata({
   title: "Industries We Supply",
   description:
-    "Materials for aerospace, oil & gas, chemical, pharmaceutical, automobile, EV battery, construction and electrical industries, supplied from Mumbai since 1974.",
+    "Materials for aerospace, oil & gas, chemical, pharmaceutical, medical implant, automobile, lithium-ion battery, construction and electrical industries, supplied from Mumbai since 1974.",
   path: "/industries",
 });
 

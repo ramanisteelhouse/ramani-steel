@@ -134,36 +134,69 @@ export const VISIT_IMAGES = {
  * originals. 6Mo and Special stainless have no photograph, so they are absent here
  * and the page draws a typographic tile for them.
  */
-export const RANGE_IMAGES: Record<string, ProductImage & { width: number; height: number }> = {
+export const RANGE_IMAGES: Record<string, ProductImage & { width: number; height: number; illustrative?: boolean }> = {
   "pure-nickel": {
     src: "/images/range/pure-nickel.webp", thumb: "/images/range/pure-nickel-sm.webp", width: 1200, height: 900,
     alt: "Pure nickel strip in coils of several widths, from Ramani Steel House stock",
   },
+  // The brochure's clean photograph of racked round bar: generic, so it is labelled
+  // illustrative. Our own marked-bar-end photograph is on the Inconel category page.
   "nickel-alloys": {
-    src: "/images/range/nickel-alloys.webp", thumb: "/images/range/nickel-alloys-sm.webp", width: 1200, height: 900,
-    alt: "Nickel alloy round bars with grade and size hand-marked on each painted end, including Inconel 625 and 718 and Hastelloy C22",
+    src: "/images/range/brochure-bars.webp", thumb: "/images/range/brochure-bars-sm.webp", width: 1200, height: 900, illustrative: true,
+    alt: "Round bars racked in a warehouse",
   },
   titanium: {
     src: "/images/range/titanium.webp", thumb: "/images/range/titanium-sm.webp", width: 1200, height: 900,
     alt: "Round bar stock racked by grade in the Ramani Steel House godown, each bundle colour-coded at the end",
   },
   "stainless-steel": {
-    src: "/images/range/stainless-steel.webp", thumb: "/images/range/stainless-steel-sm.webp", width: 1200, height: 900,
-    alt: "Stainless steel 304 blocks with sawn faces, one carrying the Ramani Steel House 50-years label",
+    src: "/images/range/brochure-coils.webp", thumb: "/images/range/brochure-coils-sm.webp", width: 1200, height: 900, illustrative: true,
+    alt: "Rolled steel coils stored in a warehouse",
   },
   "duplex-super-duplex": {
     src: "/images/range/duplex-super-duplex.webp", thumb: "/images/range/duplex-super-duplex-sm.webp", width: 1200, height: 900,
     alt: "Super duplex plate edges with mill labels reading grade 2507, 10 x 2000 x 6000 mm",
   },
   busbars: {
-    src: "/images/range/busbars.webp", thumb: "/images/range/busbars-sm.webp", width: 1200, height: 900,
-    alt: "Copper and nickel busbars and a punched cell-holder plate for a lithium-ion battery pack",
+    src: "/images/range/brochure-strip.webp", thumb: "/images/range/brochure-strip-sm.webp", width: 1200, height: 900, illustrative: true,
+    alt: "A coil of punched nickel strip of the kind used to connect lithium-ion battery cells",
   },
   "metal-powder": {
     src: "/images/range/metal-powder.webp", thumb: "/images/range/metal-powder-sm.webp", width: 900, height: 675,
     alt: "Labelled 5 kg bottles of CoCrMo and Ti64 spherical metal powder with Ramani Steel House labels",
   },
 };
+
+/**
+ * Photographs for the industry cards and pages, from the company brochure
+ * (scripts/import-brochure-photos.mjs). Stock imagery of the industry, not of our
+ * material, so every use is labelled "Illustrative image". A pharmaceutical photo
+ * is absent: the brochure has none, and that card falls back to our own stainless
+ * stock photograph.
+ */
+export const INDUSTRY_PHOTOS: Record<string, ProductImage & { width: number; height: number }> = {
+  aerospace: { src: "/images/industries/aerospace.webp", thumb: "/images/industries/aerospace-sm.webp", width: 648, height: 486, alt: "An aircraft being worked on in a maintenance hangar" },
+  "oil-and-gas": { src: "/images/industries/oil-and-gas.webp", thumb: "/images/industries/oil-and-gas-sm.webp", width: 880, height: 660, alt: "A refinery and process plant at dusk" },
+  chemical: { src: "/images/industries/chemical.webp", thumb: "/images/industries/chemical-sm.webp", width: 1005, height: 754, alt: "Stainless steel storage tanks at a chemical plant" },
+  medical: { src: "/images/industries/medical.webp", thumb: "/images/industries/medical-sm.webp", width: 827, height: 620, alt: "A surgical team operating, with instruments laid out in the foreground" },
+  automobile: { src: "/images/industries/automobile.webp", thumb: "/images/industries/automobile-sm.webp", width: 625, height: 469, alt: "Robots welding car bodies on an automotive assembly line" },
+  "ev-battery": { src: "/images/industries/ev-battery.webp", thumb: "/images/industries/ev-battery-sm.webp", width: 1000, height: 750, alt: "An electric vehicle chassis with its lithium-ion battery pack shown" },
+  construction: { src: "/images/industries/construction.webp", thumb: "/images/industries/construction-sm.webp", width: 1024, height: 768, alt: "Workers on construction scaffolding at sunset" },
+  electrical: { src: "/images/industries/electrical.webp", thumb: "/images/industries/electrical-sm.webp", width: 810, height: 608, alt: "A technician working on a circuit board with a finned heat sink" },
+};
+
+export const industryPhoto = (slug: string) => {
+  const image = INDUSTRY_PHOTOS[slug];
+  return image
+    ? { ...image, src: assetPath(image.src), thumb: assetPath(image.thumb), illustrative: true as const }
+    : null;
+};
+
+/** The brochure's two processing photographs, for the home page. */
+export const PROCESSING_PHOTOS = {
+  slitting: { src: assetPath("/images/processing/slitting.webp"), thumb: assetPath("/images/processing/slitting-sm.webp"), width: 968, height: 645, alt: "A slitting line cutting a wide steel coil into strips" },
+  laser: { src: assetPath("/images/processing/laser-cutting.webp"), thumb: assetPath("/images/processing/laser-cutting-sm.webp"), width: 602, height: 401, alt: "A laser head cutting holes in sheet metal" },
+} satisfies Record<string, ProductImage & { width: number; height: number }>;
 
 export const rangeImage = (slug: string) => {
   const image = RANGE_IMAGES[slug];
@@ -203,7 +236,13 @@ export function categoryImage(slug: string): ProductImage | null {
 }
 
 /** The photo for an industry card: the first of the industry's own image sets. */
-export function industryCardImage(industrySlug: string): ProductImage | null {
+export function industryCardImage(
+  industrySlug: string,
+): (ProductImage & { illustrative?: boolean }) | null {
+  // The brochure's photograph of the industry where there is one (labelled
+  // illustrative); otherwise the first of our own stock photographs for it.
+  const photo = industryPhoto(industrySlug);
+  if (photo) return photo;
   const set = industryProfile(industrySlug)?.imageSets[0];
   return set ? (categoryImages(set)[0] ?? null) : null;
 }

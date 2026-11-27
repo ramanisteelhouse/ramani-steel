@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/json-ld";
 import { QuoteForm } from "@/components/quote-form";
 import { HeroCanvas } from "@/components/hero-canvas";
 import { CountUp } from "@/components/count-up";
-import { ButtonLink, Designation, Section, SectionHeading } from "@/components/ui";
+import { ButtonLink, Card, Designation, Section, SectionHeading } from "@/components/ui";
 import { getIndustries, getProducts, productPath } from "@/lib/data";
-import { rangeImage, VISIT_IMAGES } from "@/lib/images";
+import { industryCardImage, PROCESSING_PHOTOS, rangeImage, VISIT_IMAGES } from "@/lib/images";
 import {
   NIPPON_PARTNERSHIP, PROCESSING, PRODUCT_FORMS, SITE,
   SOURCING_COUNTRIES, yearsInBusiness,
@@ -43,7 +43,7 @@ const FAQS = [
   {
     question: "Which industries does Ramani Steel House supply?",
     answer:
-      "Aerospace, oil and gas, chemical, pharmaceutical, automobile, EV battery, construction and electrical industries.",
+      "Aerospace, oil and gas, chemical, pharmaceutical, medical implant, automobile, lithium-ion and EV battery, construction and electrical industries.",
   },
   {
     question: "Where is Ramani Steel House located?",
@@ -190,8 +190,8 @@ export default async function HomePage() {
               India&rsquo;s leading supplier and stockist of Nickel &amp;
               Nickel Alloys, Stainless Steel, Titanium &amp; Titanium Alloys,
               Duplex, Super Duplex and High-Performance Stainless Steel —
-              supplying aerospace, oil &amp; gas, chemical, pharmaceutical and EV
-              battery manufacturers from Mumbai. We also manufacture nickel
+              supplying aerospace, oil &amp; gas, chemical, pharmaceutical,
+              medical implant and lithium-ion battery manufacturers from Mumbai. We also manufacture nickel
               strips and busbars.
             </p>
 
@@ -272,6 +272,28 @@ export default async function HomePage() {
             </ButtonLink>
           </div>
         </div>
+      </Section>
+
+      {/* ----------------------------------------------------------- Industries */}
+      <Section tone="subtle" id="industries">
+        <SectionHeading
+          eyebrow="Industries we serve"
+          title="Aerospace, oil & gas, medical implants, lithium-ion batteries and more"
+          description="Material selection changes with the service environment. These are the sectors we supply most often; open one to see the grades each tends to use."
+        />
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {industries.map((industry) => (
+            <li key={industry.slug} className="flex">
+              <Card
+                className="w-full"
+                href={`/industries/${industry.slug}`}
+                title={industry.name}
+                description={industry.summary}
+                image={industryCardImage(industry.slug)}
+              />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* ------------------------------------------------- Nippon partnership */}
@@ -358,6 +380,23 @@ export default async function HomePage() {
                 <Chip key={process}>{process}</Chip>
               ))}
             </ul>
+            <div className="mt-7 grid grid-cols-2 gap-3">
+              {[PROCESSING_PHOTOS.slitting, PROCESSING_PHOTOS.laser].map((photo) => (
+                <figure key={photo.src} className="relative overflow-hidden rounded-md border border-white/10">
+                  <Image
+                    src={photo.thumb}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="aspect-3/2 h-auto w-full object-cover"
+                  />
+                  <figcaption className="absolute bottom-1.5 left-1.5 rounded bg-black/55 px-2 py-0.5 text-[11px] text-white/90">
+                    Illustrative image
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
             <p className="mt-7 text-steel-300">
               Prototypes on laser and waterjet, volume production by stamping.{" "}
               <Link
@@ -369,31 +408,6 @@ export default async function HomePage() {
               .
             </p>
           </div>
-        </div>
-      </Section>
-
-      {/* ----------------------------------------------------------- Industries */}
-      <Section>
-        <SectionHeading
-          eyebrow="Industries"
-          title="Who we supply"
-          description="Material selection changes entirely with the service environment. These are the sectors we supply most often."
-        />
-        <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((industry) => (
-            <Link
-              key={industry.slug}
-              href={`/industries/${industry.slug}`}
-              className="group bg-surface p-6 transition-colors hover:bg-brand-50"
-            >
-              <h3 className="font-semibold text-steel-900 group-hover:text-brand-700">
-                {industry.name}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {industry.summary}
-              </p>
-            </Link>
-          ))}
         </div>
       </Section>
 
@@ -507,6 +521,15 @@ function Chip({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Marks a picture that shows the kind of thing, not our own material. */
+function IllustrativeTag() {
+  return (
+    <span className="absolute bottom-2 left-2 rounded bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm">
+      Illustrative image
+    </span>
+  );
+}
+
 function RangeTile({
   slug,
   name,
@@ -535,6 +558,7 @@ function RangeTile({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
+          {image.illustrative && <IllustrativeTag />}
         </div>
       ) : (
         // No photograph of this family yet. A typographic tile says so honestly; a

@@ -11,7 +11,7 @@ import {
   getCategories, getIndustries, getIndustry, getProducts, productPath,
   type Category,
 } from "@/lib/data";
-import { categoryImage, categoryImages, type ProductImage } from "@/lib/images";
+import { categoryImage, categoryImages, industryPhoto, type ProductImage } from "@/lib/images";
 import { industryProfile } from "@/lib/industries";
 import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
 import { INDUSTRY_SEO } from "@/lib/seo-pages";
@@ -84,7 +84,12 @@ export default async function IndustryPage({ params }: Params) {
         .map((img) => [img.src, img]),
     ).values(),
   ];
-  const [hero, ...gallery] = images;
+  // The brochure's photograph of the industry leads where there is one; our own
+  // stock photographs then follow as the gallery. Without it, our own lead.
+  const brochureHero = industryPhoto(slug);
+  const [ownHero, ...ownRest] = images;
+  const hero = brochureHero ?? ownHero;
+  const gallery = brochureHero ? images : ownRest;
 
   const others = industries.filter((i) => i.slug !== slug);
 
@@ -137,7 +142,9 @@ export default async function IndustryPage({ params }: Params) {
                 />
               </div>
               <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
-                From our own stock — material we supply to {industry.name.toLowerCase()} buyers.
+                {brochureHero
+                  ? "Illustrative image."
+                  : `From our own stock — material we supply to ${industry.name.toLowerCase()} buyers.`}
               </figcaption>
             </figure>
           )}

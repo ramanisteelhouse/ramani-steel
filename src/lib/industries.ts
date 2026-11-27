@@ -128,6 +128,35 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
     ],
   },
 
+  medical: {
+    titleSubject: "Medical Implant Titanium & Cobalt-Chrome",
+    h1: "Titanium and cobalt-chrome for medical implants",
+    intro:
+      "Implants are made from a short list of metals: Ti-6Al-4V ELI, commercially pure titanium and cobalt-chrome-molybdenum, with stainless steel for instruments. Ramani Steel House supplies Grade 23 ELI and commercially pure titanium as bar, sheet and plate, and these alloys as spherical powder for additive manufacturing. Tell us the standard and the certificates you need, and we will confirm what we can supply before you order.",
+    keyGrades: [
+      { slug: "titanium-grade-23", why: "Ti-6Al-4V ELI, the extra-low-interstitial grade specified for orthopaedic and dental implants (ASTM F136)." },
+      { slug: "powder-ti64-eli", why: "Spherical Grade 23 ELI powder to ASTM F3001 for printed implants, with a 15 – 45 µm laser powder bed fusion cut." },
+      { slug: "titanium-grade-2", why: "Commercially pure titanium for dental and other lower-strength implant components." },
+      { slug: "powder-cpti-gr2", why: "Grade 1 and Grade 2 commercially pure titanium powder (ASTM F67) where an unalloyed surface is wanted." },
+      { slug: "powder-cocrmo", why: "Cobalt-chrome-molybdenum powder to ASTM F75, for joint-bearing surfaces and dental frameworks." },
+      { slug: "powder-cocrwmo", why: "Dental cobalt-chrome alloy powder, ISO 22674 Type 5, for crowns, bridges and partial denture frameworks." },
+      { slug: "stainless-steel-316l", why: "Surgical instruments and non-implant devices." },
+    ],
+    imageSets: ["titanium", "stainless-steel"],
+    faqs: [
+      {
+        question: "Which titanium grade is used for medical implants?",
+        answer:
+          "The usual implant alloy is Ti-6Al-4V ELI, Grade 23, specified for surgical implants in ASTM F136 and, as powder for additive manufacturing, in ASTM F3001. Commercially pure titanium (ASTM F67) is used where the strength demand is lower, and cobalt-chrome-molybdenum (ASTM F75) is the usual choice for wear surfaces.",
+      },
+      {
+        question: "Can you supply implant material with a certificate?",
+        answer:
+          "Tell us the standard you are working to, for example ASTM F136, and the certificates you need when you send the enquiry. We will confirm what we can supply before you order.",
+      },
+    ],
+  },
+
   automobile: {
     titleSubject: "Automotive Alloys & Busbars",
     h1: "Materials for automotive and EV manufacturing",
@@ -144,10 +173,10 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
   },
 
   "ev-battery": {
-    titleSubject: "EV Battery Nickel Strip & Busbars",
-    h1: "Nickel strip and busbars for EV battery packs",
+    titleSubject: "Lithium-Ion Battery Nickel Strip & Busbars",
+    h1: "Nickel strip and busbars for lithium-ion battery manufacturers",
     intro:
-      "Battery packs need two kinds of conductor: nickel strip, spot welded cell to cell and punched to the pack's centre distance, and copper or aluminium busbar carrying the combined current at pack level. Ramani Steel House manufactures both.",
+      "Lithium-ion battery packs for EV, solar and energy storage need two kinds of conductor: nickel strip, spot welded cell to cell and punched to the pack's centre distance, and copper or aluminium busbar carrying the combined current at pack level. Ramani Steel House manufactures both.",
     keyGrades: [
       { slug: "nickel-strip-18650", why: "Interconnection for 18650 cells in 2P, 3P and 4P layouts." },
       { slug: "nickel-strip-21700", why: "Interconnection for 21700 cells in 2P, 3P and 4P layouts." },

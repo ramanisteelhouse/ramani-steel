@@ -262,12 +262,21 @@ export const INDUSTRY_SEO: Record<string, PageSeo> = {
   },
   "ev-battery": {
     titles: [
-      "EV Battery Nickel Strip & Busbar Manufacturer | Mumbai",
-      "EV Battery Nickel Strip & Busbars, Mumbai",
+      "Lithium-Ion Battery Nickel Strip & Busbar Maker | Mumbai",
+      "Lithium-Ion & EV Battery Nickel Strip, Mumbai",
     ],
     description:
-      "Nickel strip and busbars for lithium-ion packs in EV, solar and energy storage, made to your cell layout for 18650, 21700, 26650, 32650 and 32700 formats.",
-    h1: "Nickel Strip and Busbars for EV Battery Packs",
+      "Nickel strip and busbars for lithium-ion battery manufacturers in EV, solar and energy storage, made to your cell layout for 18650, 21700, 26650, 32650 and 32700 formats.",
+    h1: "Nickel Strip and Busbars for Lithium-Ion Battery Manufacturers",
+  },
+  medical: {
+    titles: [
+      "Medical Implant Titanium & Cobalt-Chrome | Mumbai",
+      "Titanium Grade 23 ELI & CoCrMo for Implants, Mumbai",
+    ],
+    description:
+      "Ti-6Al-4V ELI, commercially pure titanium and cobalt-chrome for medical implants, as bar, sheet and plate or as spherical powder for 3D printing. Supplied from Mumbai.",
+    h1: "Titanium and Cobalt-Chrome for Medical Implants",
   },
   construction: {
     titles: [
