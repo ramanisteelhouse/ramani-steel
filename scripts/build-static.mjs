@@ -19,11 +19,12 @@
  * same command behaves identically on Windows, on a Mac and on GitHub's servers.
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { LEGACY_REDIRECTS } from "../src/lib/redirects.ts";
+import { cloudflareHeadersFile } from "../src/lib/security-headers.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const mode = process.argv[2] ?? "production";
@@ -163,5 +164,35 @@ if (mode === "production") {
   }
   console.log(`  wrote CNAME (${siteUrl.hostname}) and ${stubs} legacy redirect pages`);
 }
+
+/**
+ * Security headers for Cloudflare Pages (_headers).
+ *
+ * GitHub Pages ignores this file (it is only served as a plain file there); Cloudflare
+ * Pages reads it and adds the headers to every response. The Content-Security-Policy
+ * must allow the database the enquiry form posts to, so the address is read from the
+ * built JavaScript itself — what the form really calls — rather than from a setting
+ * that could drift from it.
+ */
+function findSupabaseOrigins(dir, found = new Set()) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) findSupabaseOrigins(full, found);
+    else if (entry.name.endsWith(".js")) {
+      for (const m of readFileSync(full, "utf8").matchAll(/https:\/\/[a-z0-9-]+\.supabase\.co/g)) found.add(m[0]);
+    }
+  }
+  return found;
+}
+const supabaseOrigins = [...findSupabaseOrigins(join(out, "_next", "static"))];
+if (supabaseOrigins.length > 1) {
+  console.error(`\nThe built JavaScript names more than one database: ${supabaseOrigins.join(", ")}. Refusing to guess which the CSP should allow.`);
+  process.exit(1);
+}
+if (supabaseOrigins.length === 0) {
+  console.warn("\n  WARNING: no database address found in the build; _headers will allow any *.supabase.co. The enquiry forms are probably not wired up.");
+}
+writeFileSync(join(out, "_headers"), cloudflareHeadersFile({ supabaseOrigin: supabaseOrigins[0] }));
+console.log(`  wrote _headers (connect-src: ${supabaseOrigins[0] ?? "https://*.supabase.co"})`);
 
 console.log("\nDone. The folder to publish is: out/\n");

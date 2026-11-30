@@ -145,7 +145,7 @@ export function EnquiryPopup() {
         <button
           type="button"
           onClick={() => open(true)}
-          className="fixed bottom-4 right-4 z-30 min-h-12 rounded-full bg-brand-700 px-5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-brand-800 print:hidden"
+          className="fab-quote fixed bottom-4 right-4 z-30 min-h-12 rounded-full bg-brand-700 px-5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-brand-800 print:hidden"
         >
           Get a quote
         </button>

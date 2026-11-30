@@ -1,33 +1,8 @@
 import type { NextConfig } from "next";
 import { LEGACY_REDIRECTS } from "./src/lib/redirects";
+import { securityHeaders } from "./src/lib/security-headers";
 
-/**
- * Security headers.
- *
- * The CSP allows Google Fonts (stylesheet plus font files) because `next/font`
- * self-hosts at build time but the preconnect remains, and `'unsafe-inline'` for
- * styles because Tailwind and Next inject style tags. Scripts stay restricted to
- * self; add explicit hosts here when GA4 is wired up rather than loosening to '*'.
- */
 const isDev = process.env.NODE_ENV === "development";
-
-const CSP = [
-  "default-src 'self'",
-  // React's dev build uses eval() for stack reconstruction and fast refresh. It never
-  // does in production, so the allowance is scoped to development only.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
-  "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://*.supabase.co",
-  // The office map on /contact is a Google Maps embed.
-  "frame-src https://www.google.com https://maps.google.com",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "object-src 'none'",
-  "upgrade-insecure-requests",
-].join("; ");
 
 /**
  * The static export, for the GitHub Pages preview.
@@ -101,12 +76,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          { key: "Content-Security-Policy", value: CSP },
-          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+          ...securityHeaders({ isDev }),
         ],
       },
     ];
