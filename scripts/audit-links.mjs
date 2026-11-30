@@ -88,6 +88,7 @@ if (fs.existsSync(sitemapFile)) {
   for (const f of pages.filter((p) => p.endsWith("index.html"))) {
     const p = "/" + rel(f).replace(/index\.html$/, "");
     if (/404|_not-found/.test(p)) continue;
+    if (p === "/search/") continue; // noindex on purpose, so kept out of the sitemap
     const html = fs.readFileSync(f, "utf8");
     if (html.includes('http-equiv="refresh"')) continue; // redirect stubs
     if (!inMap.has(p === "//" ? "/" : p)) add("page missing from sitemap", p);

@@ -34,6 +34,8 @@ const attr = (tag, name) => (tag.match(new RegExp(name + '="([^"]*)"', "i")) || 
 const pages = walk(root)
   // The 404 pages are noindex by design and carry no canonical or share tags.
   .filter((f) => !/[\\/](404|_not-found)[\\/]|[\\/]404\.html$/.test(f))
+  // The search page is noindex by design: every query is a duplicate view of the same content.
+  .filter((f) => !/[\\/]search[\\/]index\.html$/.test(f))
   .filter((f) => f.endsWith("index.html") || f.endsWith(".html"))
   .map((file) => ({ file, rel: path.relative(root, file).replace(/\\/g, "/"), html: fs.readFileSync(file, "utf8") }))
   // Redirect stubs for old URLs are not content pages.
