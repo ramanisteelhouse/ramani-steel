@@ -18,9 +18,12 @@ const TRAIL = [
  * it: this page must not promise sections the file does not have.
  */
 const CONTENTS: [string, string][] = [
+  ["What we do", "Who we are and what we supply: an importer and stockholder of nickel and nickel alloys, stainless steel, titanium, duplex and high-performance stainless, and a manufacturer of busbars and precision sheet metal components."],
   ["Range", "Pure nickel; Inconel, Incoloy, Monel, Hastelloy and Nimonic; stainless steel and 6Mo stainless; special stainless alloys; titanium and titanium alloys (grades 1, 2, 3, 4, 5, 6, 7, 9, 12 and 23); duplex and super duplex; busbars; and metal alloy powder."],
   ["Forms", "Sheets, plates, coils, round bars, flat bars, pipes, tubes, precision strip coils and powder."],
   ["Processing", PROCESSING.join(", ") + "."],
+  ["Industries", "Aerospace, oil and gas, pharmaceutical, automobile, construction, EV battery, electrical and chemical."],
+  ["Contacts", "The sales team and the head office address and numbers."],
   ["Mill collaboration", `${NIPPON_PARTNERSHIP.partners.join(" and ")}, ${NIPPON_PARTNERSHIP.country}, have resolved to collaborate with ${SITE.name} on ${NIPPON_PARTNERSHIP.activitiesText} of ${NIPPON_PARTNERSHIP.scope.toLowerCase()}.`],
 ];
 
@@ -41,7 +44,7 @@ export default function BrochurePage() {
           as="h1"
           eyebrow="Brochure"
           title="Download our company brochure"
-          description={`The ${SITE.name} company brochure, a short PDF you can keep or forward to your purchase team. Leave your mobile number and the download opens straight away.`}
+          description={`The ${SITE.name} company brochure, a four-page PDF you can keep or forward to your purchase team. Leave your mobile number and the download opens straight away.`}
         />
         <div className="mt-8">
           <BrochureGate />

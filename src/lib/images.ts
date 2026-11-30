@@ -86,9 +86,9 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
     { src: "/images/products/busbars-1.webp", thumb: "/images/products/busbars-1-sm.webp",
       alt: "Copper busbars manufactured for lithium-ion battery packs" },
     { src: "/images/products/busbars-2.webp", thumb: "/images/products/busbars-2-sm.webp",
-      alt: "Nickel-plated aluminium busbars for lithium-ion battery packs" },
+      alt: "Copper busbars with a bolted right-angle bend, for lithium-ion battery packs" },
     { src: "/images/products/busbars-3.webp", thumb: "/images/products/busbars-3-sm.webp",
-      alt: "H-type nickel strips for battery cell interconnection" },
+      alt: "Insulated and bare busbars for lithium-ion battery packs" },
     { src: "/images/site/nickel-strip-coils.webp", thumb: "/images/site/nickel-strip-coils-sm.webp",
       alt: "Three coils of nickel strip, bound with steel clips" },
   ],
@@ -360,6 +360,25 @@ const named = (file: string, alt: string): ProductImage => ({
 });
 
 const GRADE_IMAGES: Record<string, ProductImage[]> = {
+  // Busbar pages show their own product, not the family's copper photographs
+  // (scripts/import-busbar-photos.mjs).
+  "aluminium-busbar": [
+    named("aluminium-busbar-set-on-blue-surface", "A set of aluminium busbars of different shapes laid on a blue surface"),
+    named("aluminium-busbar-bent-and-flat-plate", "A bent aluminium busbar and a flat aluminium busbar plate, each with pressed threaded studs"),
+    named("aluminium-busbar-flat-plate-with-studs", "A flat aluminium busbar plate with three pressed threaded studs"),
+    named("aluminium-busbar-bent-section", "A bent aluminium busbar section with two pressed threaded studs"),
+  ],
+  "nickel-plated-copper-busbar": [
+    named("nickel-plated-copper-busbar-heat-shrink-sleeved", "Nickel-plated copper busbars with red heat-shrink sleeving over the length and bare punched ends"),
+    named("nickel-plated-copper-busbar-sleeved-set", "A set of five heat-shrink sleeved nickel-plated copper busbars"),
+    named("nickel-plated-copper-busbar-punched-strip", "A nickel-plated copper busbar strip punched with a column of round holes"),
+    named("nickel-plated-copper-busbar-punched-plate", "A nickel-plated copper busbar plate punched with round and square openings"),
+  ],
+  "nickel-copper-sandwich-busbar": [
+    named("nickel-copper-sandwich-busbar-stamped-1", "A stamped nickel-copper sandwich busbar with copper tabs and ring terminals"),
+    named("nickel-copper-sandwich-busbar-stamped-2", "A stamped nickel-copper sandwich busbar, nickel side with copper tabs"),
+  ],
+
   // Both reuse photographs already imported for their family. The super duplex
   // plate's mill stamp reads "GRADE 2507"; the stainless blocks come from the
   // company's own "SS 304 Blocks" folder. On every other grade in those families
