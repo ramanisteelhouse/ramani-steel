@@ -102,9 +102,9 @@ export const SITE = {
   phones: ["+91 22 6636 2224", "+91 22 2242 1388"],
   /** Sales mobiles, listed after the landlines. */
   mobiles: ["+91 83697 24730", "+91 80976 53930", "+91 81691 82418"],
-  email: "info@ramanisteel.com",
+  email: "mac@ramanisteel.com",
   /** Every address that takes enquiries; the first is the main one. */
-  emails: ["info@ramanisteel.com", "mayank@ramanisteel.com", "ramanioffice@gmail.com"],
+  emails: ["mac@ramanisteel.com", "mayank@ramanisteel.com", "ramanioffice@gmail.com"],
 
   /** The WhatsApp number behind the floating button and the Contact page link. */
   whatsapp: "+91 80976 53930" as string | null,

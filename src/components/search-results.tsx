@@ -1,0 +1,99 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { assetPath } from "@/lib/build-mode";
+import { loadSearchIndex, POPULAR_SEARCHES, searchItems, type SearchItem } from "@/lib/search";
+
+/**
+ * The /search page: the same search as the header box, with a full-width results
+ * list. The query lives in the address (?q=), so a result page can be shared or
+ * reached from a search engine's sitelinks box. Read from the address in an effect
+ * because the page is a static file with no server to read it.
+ */
+export function SearchResults() {
+  const [query, setQuery] = useState("");
+  const [items, setItems] = useState<SearchItem[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setQuery(new URLSearchParams(window.location.search).get("q") ?? "");
+    loadSearchIndex(assetPath("/search-index.json")).then(setItems).catch(() => setFailed(true));
+  }, []);
+
+  const results = useMemo(() => (items ? searchItems(items, query, 40) : []), [items, query]);
+
+  const update = (value: string) => {
+    setQuery(value);
+    const url = new URL(window.location.href);
+    if (value.trim()) url.searchParams.set("q", value);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url);
+  };
+
+  return (
+    <div>
+      <form role="search" onSubmit={(event) => event.preventDefault()} className="max-w-2xl">
+        <label htmlFor="site-search" className="sr-only">
+          Search grades, materials and industries
+        </label>
+        <input
+          id="site-search"
+          type="search"
+          value={query}
+          onChange={(event) => update(event.target.value)}
+          placeholder="Search a grade, UNS number or material, e.g. Inconel 625"
+          autoComplete="off"
+          spellCheck={false}
+          className="min-h-12 w-full rounded-md border border-steel-300 bg-surface px-4 text-base"
+        />
+      </form>
+
+      {failed && <p className="mt-6 text-muted">Search could not load just now. Browse the <Link href="/products" className="font-semibold text-brand-700 underline">product list</Link> instead.</p>}
+
+      {!query.trim() && (
+        <div className="mt-6">
+          <p className="text-sm font-semibold text-steel-800">Popular searches</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {POPULAR_SEARCHES.map((term) => (
+              <li key={term}>
+                <button type="button" onClick={() => update(term)} className="rounded-full border border-line px-3 py-1.5 text-sm font-medium text-steel-700 hover:border-brand-400 hover:text-brand-700">
+                  {term}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {query.trim() && items && (
+        <p className="mt-6 text-sm text-muted" aria-live="polite">
+          {results.length === 0 ? "No results" : `${results.length} result${results.length === 1 ? "" : "s"}`} for <strong className="text-steel-900">{query.trim()}</strong>
+        </p>
+      )}
+
+      {results.length > 0 && (
+        <ul className="mt-4 divide-y divide-line rounded-lg border border-line bg-surface">
+          {results.map((item) => (
+            <li key={item.h + item.n}>
+              <Link href={item.h} className="flex items-center justify-between gap-4 px-4 py-3.5 hover:bg-brand-50">
+                <span className="min-w-0">
+                  <span className="block font-semibold text-steel-900">{item.n}</span>
+                  {item.s && <span className="block text-sm text-muted">{item.s}</span>}
+                </span>
+                <span className="shrink-0 rounded-full bg-steel-100 px-2.5 py-0.5 text-xs font-semibold text-steel-600">{item.t}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {query.trim() && items && results.length === 0 && (
+        <p className="mt-4 text-muted">
+          Nothing matches that. Send us the grade and we will confirm what we hold:{" "}
+          <Link href="/request-quote" className="font-semibold text-brand-700 underline">request a quote</Link>.
+        </p>
+      )}
+    </div>
+  );
+}

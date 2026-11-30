@@ -85,8 +85,8 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Monel Stockist in Mumbai, India",
     ],
     description:
-      "Monel K-400, K-405 and K-500 nickel-copper alloys for seawater, brine and reducing-acid service. Supplied from Mumbai with mill test certificates.",
-    h1: "Monel Stockist in Mumbai — K-400, K-405 & K-500",
+      "Monel 400, R-405 and K-500 nickel-copper alloys for seawater, brine and reducing-acid service. Supplied from Mumbai with mill test certificates.",
+    h1: "Monel Stockist in Mumbai — 400, R-405 & K-500",
   },
   hastelloy: {
     titles: [

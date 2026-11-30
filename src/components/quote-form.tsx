@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef } from "react";
+import { FormErrorSummary, useFocusFirstError } from "@/components/form-errors";
 import { useFormStatus } from "react-dom";
 import { submitInquiry } from "@/lib/actions";
 import type { InquiryResult } from "@/lib/inquiry-result";
@@ -53,6 +54,7 @@ function QuoteFormFields({
     null,
   );
   const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state);
   const successRef = useRef<HTMLDivElement>(null);
   const baseId = useId();
 
@@ -192,6 +194,8 @@ function QuoteFormFields({
           <p id={`${baseId}-message-error`} className="text-sm text-danger">{errors.message}</p>
         )}
       </div>
+
+      <FormErrorSummary state={state} />
 
       <SubmitButton />
 

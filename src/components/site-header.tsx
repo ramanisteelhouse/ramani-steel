@@ -1,6 +1,7 @@
 "use client";
 
 import { assetPath } from "@/lib/build-mode";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -28,10 +29,24 @@ import type { MenuFamily, MenuLink, SiteMenu } from "@/lib/nav";
 
 type MenuId = "materials" | "industries" | "services" | "company";
 
+// The search box is loaded only when someone opens it, so it adds nothing to the
+// page's first load.
+const SearchDialog = dynamic(() => import("@/components/search-dialog").then((m) => m.SearchDialog), {
+  ssr: false,
+});
+
+const SearchIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.5-3.5" />
+  </svg>
+);
+
 export function SiteHeader({ menu, phone }: { menu: SiteMenu; phone: string | null }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<MenuId | null>(null);
   const [open, setOpen] = useState<MenuId | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [family, setFamily] = useState(menu.materials[0]?.slug ?? "");
   const pathname = usePathname();
   const mobileId = useId();
@@ -70,6 +85,19 @@ export function SiteHeader({ menu, phone }: { menu: SiteMenu; phone: string | nu
       document.removeEventListener("mousedown", onDown);
     };
   }, [open, mobileOpen, closeAll]);
+
+  // "/" or Ctrl/Cmd+K opens search, unless the visitor is typing in a field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement)?.tagName ?? "") || (e.target as HTMLElement)?.isContentEditable;
+      if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const within = (...prefixes: string[]) =>
     prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -232,6 +260,19 @@ export function SiteHeader({ menu, phone }: { menu: SiteMenu; phone: string | nu
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                closeAll();
+                setSearchOpen(true);
+              }}
+              aria-label="Search products"
+              title="Search (press /)"
+              className="inline-flex size-11 items-center justify-center rounded-md border border-line text-steel-700 hover:border-brand-400 hover:text-brand-700 xl:w-auto xl:gap-2 xl:px-3"
+            >
+              <SearchIcon />
+              <span className="hidden text-sm font-medium xl:inline">Search</span>
+            </button>
             {phone && (
               <a
                 href={`tel:${phone.replace(/[^+\d]/g, "")}`}
@@ -274,6 +315,8 @@ export function SiteHeader({ menu, phone }: { menu: SiteMenu; phone: string | nu
           </div>
         </div>
       </div>
+
+      {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
 
       {/* -------------------------------------------------------------- Mobile */}
       {mobileOpen && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { useFocusFirstError } from "@/components/form-errors";
 import { useFormStatus } from "react-dom";
 import { submitInquiry } from "@/lib/actions";
 import type { InquiryResult } from "@/lib/inquiry-result";
@@ -60,6 +61,7 @@ function QuickEnquiryForm({
     null,
   );
   const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state);
   const doneRef = useRef<HTMLDivElement>(null);
 
   // renderedAt is set here, not during render: these pages are statically

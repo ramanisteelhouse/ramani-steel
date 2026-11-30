@@ -138,6 +138,13 @@
 }
 
 @layer utilities {
+  /* Long pages: the browser skips laying out and painting a section until it is near
+     the screen. The size hint stops the scrollbar jumping as sections are reached. */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+
   /* Standard page gutter, used by every section wrapper */
   .container-page {
     width: 100%;

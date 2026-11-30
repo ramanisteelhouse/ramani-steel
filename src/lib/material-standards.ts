@@ -19,7 +19,7 @@
  * notes agree on the 304/316, duplex, 321H/347H and 17-4PH/15-5PH chemistry.
  *
  * DELIBERATELY ABSENT, because their values were not confirmed to the same
- * standard: titanium Grade 6, Nickel N6 and 270, Monel K-400 and K-405, Inconel
+ * standard: titanium Grade 6, Nickel N6 and 270, Monel 400 and R-405, Inconel
  * 602CA, 617, 626, 725 and 751, Incoloy 330, 909 and 925, Hastelloy C4, C2000, B3
  * and G, the Nimonic family, and stainless 310 (S31000, which ASTM A240 does not
  * cover). Their pages render without these tables rather than with numbers that

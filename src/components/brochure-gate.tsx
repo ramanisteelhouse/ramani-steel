@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
+import { useFocusFirstError } from "@/components/form-errors";
 import { useFormStatus } from "react-dom";
 
 import { ContactPanel } from "@/components/contact-panel";
@@ -60,6 +61,7 @@ function GateForm() {
     null,
   );
   const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state);
 
   useEffect(() => {
     const field = formRef.current?.elements.namedItem("renderedAt");

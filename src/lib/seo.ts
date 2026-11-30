@@ -239,6 +239,12 @@ export function websiteSchema(): JsonLd {
     name: SITE.name,
     publisher: { "@id": ORGANIZATION_ID },
     inLanguage: "en-IN",
+    // Lets a search engine offer a search box for the site beside the result.
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${SITE.url}/search/?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 

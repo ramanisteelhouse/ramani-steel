@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useCallback, useEffect, useRef, useState } from "react";
+import { useFocusFirstError } from "@/components/form-errors";
 import { useFormStatus } from "react-dom";
 import { usePathname } from "next/navigation";
 
@@ -204,6 +205,7 @@ function PopupForm({ topic, onDone }: { topic: string; onDone: () => void }) {
   };
   const [state, formAction] = useActionState<InquiryResult | null, FormData>(action, null);
   const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state);
 
   useEffect(() => {
     const field = formRef.current?.elements.namedItem("renderedAt");

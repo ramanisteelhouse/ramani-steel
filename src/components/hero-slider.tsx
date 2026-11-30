@@ -27,6 +27,8 @@ type Slide = { label: string; src: string; thumb: string; alt: string; width: nu
 type SliderState = {
   slides: Slide[];
   index: number;
+  /** False until the page has loaded and settled: only the first slide's picture exists before that. */
+  armed: boolean;
   go: (i: number) => void;
   setPaused: (paused: boolean) => void;
 };
@@ -39,6 +41,27 @@ export function HeroSlider({ slides, children }: { slides: Slide[]; children: Re
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(true); // assume reduced until the media query says otherwise
+  const [armed, setArmed] = useState(false);
+
+  // The other three pictures (about 200 KB) are not requested until the page has
+  // finished loading and a moment has passed, so they never compete with the first
+  // picture, the text and the scripts that decide how fast the page feels.
+  useEffect(() => {
+    const arm = () => window.setTimeout(() => setArmed(true), 1200);
+    if (document.readyState === "complete") {
+      const t = arm();
+      return () => window.clearTimeout(t);
+    }
+    let t: number | undefined;
+    const onLoad = () => {
+      t = arm();
+    };
+    window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", onLoad);
+      if (t) window.clearTimeout(t);
+    };
+  }, []);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -50,17 +73,21 @@ export function HeroSlider({ slides, children }: { slides: Slide[]; children: Re
   }, []);
 
   useEffect(() => {
-    if (paused || reduced || slides.length < 2) return;
+    if (!armed || paused || reduced || slides.length < 2) return;
     timer.current = setInterval(() => setIndex((i) => (i + 1) % slides.length), INTERVAL_MS);
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
-  }, [paused, reduced, slides.length, index]);
+  }, [armed, paused, reduced, slides.length, index]);
 
-  const go = useCallback((i: number) => setIndex(i), []);
+  // A visitor who picks a slide before the pictures are armed gets them straight away.
+  const go = useCallback((i: number) => {
+    setArmed(true);
+    setIndex(i);
+  }, []);
 
   return (
-    <SliderContext.Provider value={{ slides, index, go, setPaused }}>
+    <SliderContext.Provider value={{ slides, index, armed, go, setPaused }}>
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -81,7 +108,7 @@ function useSlider() {
 
 /** The pictures, filling the nearest positioned ancestor. Decorative. */
 export function HeroSlides() {
-  const { slides, index } = useSlider();
+  const { slides, index, armed } = useSlider();
   return (
     <div aria-hidden="true" className="absolute inset-0">
       {slides.map((slide, i) => (
@@ -92,14 +119,16 @@ export function HeroSlides() {
             i === index ? "opacity-100" : "opacity-0",
           )}
         >
-          <Image
-            src={slide.src}
-            alt={slide.alt}
-            fill
-            sizes="100vw"
-            priority={i === 0}
-            className="object-cover object-center"
-          />
+          {(i === 0 || armed) && (
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              sizes="100vw"
+              priority={i === 0}
+              className="object-cover object-center"
+            />
+          )}
         </div>
       ))}
     </div>

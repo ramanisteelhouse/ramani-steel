@@ -16,7 +16,7 @@ first) make Google treat them as separate businesses and weaken all of them.
 | Address | 65/73, C.P. Tank Road, Mumbai 400004, Maharashtra, India |
 | Main phone | +91 22 6636 2224 |
 | Second phone | +91 22 2242 1388 |
-| Email | info@ramanisteel.com |
+| Email | mac@ramanisteel.com |
 | Website | https://www.ramanisteel.com/ |
 | Category | Metal supplier / Stainless steel supplier (primary). Do not pick "Manufacturer". |
 | Established | 1974 |

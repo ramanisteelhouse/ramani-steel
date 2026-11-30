@@ -93,7 +93,7 @@ const RANGE: { slug: string; name: string; grades: string; mark?: string }[] = [
   {
     slug: "nickel-alloys",
     name: "Nickel Alloys & Super Alloys",
-    grades: "Inconel 600, 625, 718, 725, X750 · Incoloy 800H, 825 · Monel K400, K500 · Hastelloy C276, C22, X · Nimonic 75, 80A, 90",
+    grades: "Inconel 600, 625, 718, 725, X750 · Incoloy 800H, 825 · Monel 400, R-405, K500 · Hastelloy C276, C22, X · Nimonic 75, 80A, 90",
   },
   {
     slug: "titanium",
@@ -285,7 +285,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ----------------------------------------------------------- Industries */}
-      <Section tone="subtle" id="industries">
+      <Section tone="subtle" id="industries" className="defer-render">
         <SectionHeading
           eyebrow="Industries we serve"
           title="Aerospace, oil & gas, medical implants, lithium-ion batteries and more"
@@ -362,7 +362,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ------------------------------------------------ Forms and processing */}
-      <Section tone="dark" className="bg-carbon" id="forms">
+      <Section tone="dark" className="bg-carbon defer-render" id="forms">
         <SectionHeading
           tone="dark"
           eyebrow="Forms and processing"
@@ -398,7 +398,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ----------------------------------------------------- Popular grades */}
-      <Section tone="subtle">
+      <Section tone="subtle" className="defer-render">
         <SectionHeading eyebrow="Frequently requested" title="Popular grades" />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {POPULAR_SLUGS.map((slug) => {
@@ -420,7 +420,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ------------------------------------------------------------------ FAQ */}
-      <Section>
+      <Section className="defer-render">
         <SectionHeading eyebrow="Questions" title="Frequently asked" />
         <dl className="mt-10 max-w-3xl">
           {FAQS.map((faq) => (

@@ -111,8 +111,8 @@ const ROWS: [string, string, string, string | null, string | null, string | null
   ["incoloy", "Incoloy 909", "incoloy-909", "909", "N19909", SMC, 60],
   ["incoloy", "Incoloy 925", "incoloy-925", "925", "N09925", SMC, 70],
 
-  ["monel", "Monel K-400", "monel-k400", "K-400", null, SMC, 10],
-  ["monel", "Monel K-405", "monel-k405", "K-405", "N04405", SMC, 20],
+  ["monel", "Monel 400", "monel-k400", "400", "N04400", SMC, 10],
+  ["monel", "Monel R-405", "monel-k405", "R-405", "N04405", SMC, 20],
   ["monel", "Monel K-500", "monel-k500", "K-500", "N05500", SMC, 30],
 
   ["hastelloy", "Hastelloy C276", "hastelloy-c276", "C276", "N10276", HAYNES, 10],

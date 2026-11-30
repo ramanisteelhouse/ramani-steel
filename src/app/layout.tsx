@@ -22,8 +22,10 @@ const inter = Inter({
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
   display: "swap",
+  // Used only for UNS numbers and designations, never above the fold: no preload.
+  preload: false,
 });
 
 export const metadata: Metadata = {

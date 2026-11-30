@@ -60,7 +60,7 @@ const POINTS: { icon: keyof typeof ICON; title: string; body: ReactNode }[] = [
 
 export function WhyRamani() {
   return (
-    <Section id="about-us" aria-labelledby="about-us-heading">
+    <Section id="about-us" aria-labelledby="about-us-heading" className="defer-render">
       <SectionHeading
         eyebrow="About Ramani Steel House"
         title="A Mumbai stockist built on inventory, quality and delivery"
