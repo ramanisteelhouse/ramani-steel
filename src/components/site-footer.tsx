@@ -40,7 +40,7 @@ export async function SiteFooter() {
             </address>
 
             <div className="mt-4 flex flex-col gap-1.5 text-sm">
-              {SITE.phones.map((phone) => (
+              {[...SITE.phones, ...SITE.mobiles].map((phone) => (
                 <a
                   key={phone}
                   href={`tel:${phone.replace(/[^+\d]/g, "")}`}
@@ -50,13 +50,16 @@ export async function SiteFooter() {
                   {phone}
                 </a>
               ))}
-              <a
-                href={`mailto:${SITE.email}`}
-                data-analytics="email_click"
-                className="text-steel-200 hover:text-white"
-              >
-                {SITE.email}
-              </a>
+              {SITE.emails.map((email) => (
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  data-analytics="email_click"
+                  className="text-steel-200 hover:text-white"
+                >
+                  {email}
+                </a>
+              ))}
             </div>
           </div>
 

@@ -6,7 +6,8 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
-import { SITE_PHOTOS, VISIT_IMAGES } from "@/lib/images";
+import { RangeMosaic } from "@/components/range-mosaic";
+import { VISIT_IMAGES } from "@/lib/images";
 import { PAGE_SEO } from "@/lib/seo-pages";
 import { fitTitle } from "@/lib/seo-title";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
@@ -61,20 +62,7 @@ export default function AboutPage() {
               stamping.
             </p>
           </div>
-          <figure className=" overflow-hidden rounded-lg border border-line bg-surface">
-            <div className="relative aspect-4/5">
-              <Image
-                src={SITE_PHOTOS.storefront.src}
-                alt={SITE_PHOTOS.storefront.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
-              Our shop at 65/73, C.P. Tank Road, Mumbai, where the firm has traded since 1974.
-            </figcaption>
-          </figure>
+          <RangeMosaic />
         </div>
       </Section>
 

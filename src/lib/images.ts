@@ -136,8 +136,8 @@ export const VISIT_IMAGES = {
  */
 export const RANGE_IMAGES: Record<string, ProductImage & { width: number; height: number; illustrative?: boolean }> = {
   "pure-nickel": {
-    src: "/images/range/pure-nickel.webp", thumb: "/images/range/pure-nickel-sm.webp", width: 1200, height: 900,
-    alt: "Pure nickel strip in coils of several widths, from Ramani Steel House stock",
+    src: "/images/range/pure-nickel.webp", thumb: "/images/range/pure-nickel-sm.webp", width: 1000, height: 750,
+    alt: "Two coils of pure nickel strip on a blue surface, from Ramani Steel House stock",
   },
   // The brochure's clean photograph of racked round bar: generic, so it is labelled
   // illustrative. Our own marked-bar-end photograph is on the Inconel category page.
@@ -469,24 +469,15 @@ const FAMILY_FALLBACK: Record<string, string> = {
   nimonic: "nickel-alloys",
 };
 
+/** The picture shown where a grade has no photograph of its own: generic and labelled illustrative. */
 export const STOCK_IMAGE: ProductImage = {
-  src: assetPath("/images/stock/warehouse.webp"),
-  thumb: assetPath("/images/stock/warehouse-sm.webp"),
-  alt: "Racks of bar, sheet and coil stock in the Ramani Steel House warehouse",
+  src: assetPath("/images/range/brochure-bars.webp"),
+  thumb: assetPath("/images/range/brochure-bars-sm.webp"),
+  alt: "Round bars racked in a warehouse",
 };
 
-/** Our own premises and stock, for the company pages. */
+/** Our own stock photographs for the company pages (no shop or premises photographs). */
 export const SITE_PHOTOS = {
-  storefront: {
-    src: assetPath("/images/site/storefront.webp"),
-    thumb: assetPath("/images/site/storefront-sm.webp"),
-    alt: "The Ramani Steel House shop front at 65/73 C.P. Tank Road, Mumbai, with its name board",
-  },
-  racks: {
-    src: assetPath("/images/site/racks.webp"),
-    thumb: assetPath("/images/site/racks-sm.webp"),
-    alt: "Racks of round bar, sheet and plate stock at Ramani Steel House, each bar end marked with its grade and size",
-  },
   nickelStrip: {
     src: assetPath("/images/site/nickel-strip-coils.webp"),
     thumb: assetPath("/images/site/nickel-strip-coils-sm.webp"),
@@ -554,7 +545,7 @@ export function photoCaption(scope: PhotoScope, subject: string): string {
     case "family":
       return "From our stock — representative of this material family, not necessarily this exact grade.";
     case "stock":
-      return "Bar, sheet and coil in our warehouse. A photograph of this material is not yet available.";
+      return "Illustrative image. A photograph of this material is not yet available.";
     case "packaged":
       return `${subject}, packed and labelled in our own containers.`;
     case "illustrative":

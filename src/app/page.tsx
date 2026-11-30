@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteForm } from "@/components/quote-form";
 import { HeroSlider, HeroSlides, HeroSlideTabs } from "@/components/hero-slider";
+import { WhyRamani } from "@/components/why-ramani";
 import { CountUp } from "@/components/count-up";
 import { ButtonLink, Card, Designation, Section, SectionHeading } from "@/components/ui";
 import { getIndustries, getProducts, productPath } from "@/lib/data";
@@ -304,6 +305,9 @@ export default async function HomePage() {
           ))}
         </ul>
       </Section>
+
+      {/* ------------------------------------------------------------ About us */}
+      <WhyRamani />
 
       {/* ------------------------------------------------- Nippon partnership */}
       <Section>

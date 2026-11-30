@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
-import { SITE_PHOTOS } from "@/lib/images";
+import { PROCESSING_PHOTOS } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { EQUIPMENT, PROCESSING, PRODUCT_FORMS, SITE } from "@/lib/site";
 
@@ -43,18 +43,19 @@ export default function InfrastructurePage() {
               sheet metal component work for lithium-ion battery manufacturers.
             </p>
           </div>
-          <figure className=" overflow-hidden rounded-lg border border-line bg-surface">
-            <div className="relative aspect-4/5">
-              <Image
-                src={SITE_PHOTOS.racks.src}
-                alt={SITE_PHOTOS.racks.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
+          <figure>
+            <div className="grid grid-cols-2 gap-2">
+              {PROCESSING_PHOTOS.map((step) => (
+                <div key={step.label} className="relative aspect-4/3 overflow-hidden rounded-md border border-line">
+                  <Image src={step.thumb} alt={step.alt} fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover" />
+                  <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-2.5 pb-1.5 pt-6 text-sm font-semibold text-white">
+                    {step.label}
+                  </span>
+                </div>
+              ))}
             </div>
-            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
-              Round bar, sheet and plate on the racks at our Mumbai stockroom, each marked with grade and size.
+            <figcaption className="mt-2 text-sm text-muted">
+              The cutting and finishing processes we run. Pictures are illustrative.
             </figcaption>
           </figure>
         </div>

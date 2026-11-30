@@ -101,7 +101,7 @@ export default function ContactPage() {
                   Phone
                 </h2>
                 <div className="mt-3 flex flex-col gap-1.5">
-                  {SITE.phones.map((phone) => (
+                  {[...SITE.phones, ...SITE.mobiles].map((phone) => (
                     <a
                       key={phone}
                       href={`tel:${phone.replace(/[^+\d]/g, "")}`}
@@ -118,13 +118,18 @@ export default function ContactPage() {
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-600">
                   Email
                 </h2>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  data-analytics="email_click"
-                  className="mt-3 inline-block text-lg font-semibold text-brand-700 hover:underline"
-                >
-                  {SITE.email}
-                </a>
+                <div className="mt-3 flex flex-col gap-1.5">
+                  {SITE.emails.map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      data-analytics="email_click"
+                      className="text-lg font-semibold text-brand-700 hover:underline"
+                    >
+                      {email}
+                    </a>
+                  ))}
+                </div>
               </div>
 
               {SITE.whatsapp && (
@@ -221,21 +226,7 @@ export default function ContactPage() {
         <h2 id="map-heading" className="text-xl font-bold text-steel-900">
           Find us
         </h2>
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_2fr]">
-          <figure className="overflow-hidden rounded-lg border border-line bg-surface">
-            <div className="relative aspect-4/5">
-              <Image
-                src={SITE_PHOTOS.storefront.src}
-                alt={SITE_PHOTOS.storefront.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
-              Our shop at 65/73, C.P. Tank Road, Mumbai.
-            </figcaption>
-          </figure>
+        <div className="mt-6">
           <div className="overflow-hidden rounded-lg border border-line">
             <iframe
               src={SITE.mapEmbedUrl}

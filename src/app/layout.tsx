@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
 import { EnquiryPopupLoader } from "@/components/enquiry-popup-loader";
+import { FloatingContact } from "@/components/floating-contact";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { buildMenu } from "@/lib/nav";
 import { SITE } from "@/lib/site";
@@ -70,6 +71,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <FloatingContact />
         <EnquiryPopupLoader />
         <ServiceWorkerRegister />
       </body>
