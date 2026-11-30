@@ -71,6 +71,16 @@ const staticExportConfig: NextConfig = {
 const nextConfig: NextConfig = {
   poweredByHeader: false,
 
+  // Local development with NEXT_PUBLIC_STATIC_FORMS=1 submits enquiries the way the
+  // live site does: from the browser to the database's submit_enquiry() function,
+  // using only the public key. Without it, development runs the server action, which
+  // needs a service-role key for the exact project in NEXT_PUBLIC_SUPABASE_URL and
+  // fails (with the generic "could not submit" message) if that key belongs to a
+  // different one. The static export applies the same alias below.
+  ...(process.env.NEXT_PUBLIC_STATIC_FORMS === "1"
+    ? { turbopack: { resolveAlias: { "@/lib/actions": "./src/lib/actions.static.ts" } } }
+    : {}),
+
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

@@ -353,20 +353,6 @@ export default async function HomePage() {
                 plate marking {SITE.name}&rsquo;s 50 years in metals.
               </figcaption>
             </figure>
-            <figure className="overflow-hidden rounded-lg border border-line">
-              <Image
-                src={VISIT_IMAGES.stockroom.src}
-                alt={VISIT_IMAGES.stockroom.alt}
-                width={VISIT_IMAGES.stockroom.width}
-                height={VISIT_IMAGES.stockroom.height}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="h-auto w-full"
-                loading="lazy"
-              />
-              <figcaption className="border-t border-line bg-surface-subtle px-4 py-3 text-sm text-muted">
-                A client visit to our stockroom, in front of the bar and plate racks.
-              </figcaption>
-            </figure>
           </div>
         </div>
       </Section>

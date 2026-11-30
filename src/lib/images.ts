@@ -157,6 +157,16 @@ export const RANGE_IMAGES: Record<string, ProductImage & { width: number; height
     src: "/images/range/duplex-super-duplex.webp", thumb: "/images/range/duplex-super-duplex-sm.webp", width: 1200, height: 900,
     alt: "Super duplex plate edges with mill labels reading grade 2507, 10 x 2000 x 6000 mm",
   },
+  // Free stock photographs (Pexels), since neither family has a photograph of its own;
+    // see scripts/import-tile-photos.mjs. Both show the setting, not our material.
+  "6mo-stainless": {
+    src: "/images/range/6mo-stainless.webp", thumb: "/images/range/6mo-stainless-sm.webp", width: 1200, height: 900, illustrative: true,
+    alt: "Large silver industrial pipework against an evening sky",
+  },
+  "special-stainless": {
+    src: "/images/range/special-stainless.webp", thumb: "/images/range/special-stainless-sm.webp", width: 1200, height: 900, illustrative: true,
+    alt: "A piece of metal glowing orange inside an industrial furnace",
+  },
   busbars: {
     src: "/images/range/brochure-strip.webp", thumb: "/images/range/brochure-strip-sm.webp", width: 1200, height: 900, illustrative: true,
     alt: "A coil of punched nickel strip of the kind used to connect lithium-ion battery cells",
