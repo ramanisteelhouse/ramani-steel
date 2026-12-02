@@ -62,7 +62,7 @@ export function titaniumFormAnswer(form: TitaniumForm): string {
   return (
     `${form.singular} is ${form.answerLead}. It is supplied to ${form.astm} (${form.asme}) ` +
     `in commercially pure and alloy grades.${strengths} ${SITE.name} supplies it from ` +
-    `${SITE.address.city}, India — from stock and against order, cut to size, with the ` +
+    `${SITE.address.city}, India, from stock and against order, cut to size, with the ` +
     `mill test certificate for the heat supplied.`
   );
 }
@@ -148,7 +148,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
               as="h1"
               eyebrow={`${SUPPLY_ROLES.slice(0, 2).join(" & ")} · Titanium`}
               title={FORM_SEO[form.slug]?.h1 ?? `${form.plural} Supplier & Stockist in ${SITE.address.city}, India`}
-              description={`${form.plural} to ${form.astm} / ${form.asme} in commercially pure and alloy grades, cut to size, from ${SITE.name} — supplier and stockist since ${SITE.foundedYear}.`}
+              description={`${form.plural} to ${form.astm} / ${form.asme} in commercially pure and alloy grades, cut to size, from ${SITE.name}, supplier and stockist since ${SITE.foundedYear}.`}
             />
 
             {/* Answer first: what a snippet or an assistant can lift whole. */}
@@ -213,7 +213,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             <PageSection id="grades" title={`${form.plural} by grade`}>
               <p className="-mt-2 mb-4 text-sm text-muted">
                 Minimum properties are the limits {form.astm} sets for the annealed
-                condition, not values for any heat we supply — those are on the mill
+                condition, not values for any heat we supply. Those are on the mill
                 test certificate. Select a grade for its full chemistry and weight chart.
               </p>
               <DataTable
@@ -240,11 +240,11 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                       slug
                     ),
                     <Designation key="u">{std.uns}</Designation>,
-                    std.werkstoff ?? "—",
+                    std.werkstoff ?? "None",
                     std.type,
-                    mech ? `${mech.tensileMpa} (${tensileKsi(mech)} ksi)` : "—",
-                    mech ? `${mech.yieldMpa} (${yieldKsi(mech)} ksi)` : "—",
-                    ...(isBar ? [] : [sizes.length > 0 ? "Yes — see below" : "On enquiry"]),
+                    mech ? `${mech.tensileMpa} (${tensileKsi(mech)} ksi)` : "n/a",
+                    mech ? `${mech.yieldMpa} (${yieldKsi(mech)} ksi)` : "n/a",
+                    ...(isBar ? [] : [sizes.length > 0 ? "Yes, see below" : "On enquiry"]),
                   ];
                 })}
               />
@@ -253,7 +253,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                 data is supplied with the quotation.
               </p>
               <CtaBand heading={`Which grade of titanium ${form.word} do you need?`}>
-                Send the service conditions — medium, temperature, strength required —
+                Send the service conditions (medium, temperature, strength required)
                 and we will say which grade fits and what we can supply.
               </CtaBand>
             </PageSection>
@@ -263,7 +263,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
               <PageSection id="sizes" title={`${form.singular} sizes`}>
                 <p className="-mt-2 mb-4 text-sm text-muted">
                   Size ranges recorded in our own product listings, by grade. Availability
-                  changes constantly — send your requirement and we will confirm what is
+                  changes often, so send your requirement and we will confirm what is
                   held, what can be cut, and lead time for anything we do not hold.
                 </p>
                 <DataTable
@@ -275,9 +275,9 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                     sizes.map((s) => [
                       byslug.get(slug)?.name ?? slug,
                       s.form,
-                      s.thicknessMm ?? "—",
-                      s.widthMm ?? "—",
-                      s.lengthMm ?? "—",
+                      s.thicknessMm ?? "On request",
+                      s.widthMm ?? "On request",
+                      s.lengthMm ?? "On request",
                     ]),
                   )}
                 />
@@ -295,7 +295,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                 <p className="-mt-2 mb-4 text-sm text-muted">
                   Round bar is quoted by finish as well as by diameter, and the finish
                   changes both the surface and how closely the diameter is held. These
-                  are the standard designations — tell us which you need and we will
+                  are the standard designations. Tell us which you need and we will
                   confirm what is available in the grade and size.
                 </p>
                 <DataTable
@@ -338,11 +338,11 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                   ) },
                   { label: "Covers", value: form.scope },
                   { label: "Grades quoted", value: "1, 2, 3, 4, 5, 6, 7, 9, 12 and 23" },
-                  { label: "Condition", value: "Annealed — the condition the tabled minimums apply to" },
+                  { label: "Condition", value: "Annealed, the condition the tabled minimums apply to" },
                   { label: "Density", value: densityNote },
-                  { label: "Cutting", value: `${PROCESSING.join(" · ")} — confirmed per grade and thickness` },
+                  { label: "Cutting", value: `${PROCESSING.join(" · ")}, confirmed per grade and thickness` },
                   { label: "Certificate", value: "Mill test certificate with every order" },
-                  { label: "Supplied as", value: `${SUPPLY_ROLES.join(" · ")} — ${SITE.address.city}, ${SITE.address.country}` },
+                  { label: "Supplied as", value: `${SUPPLY_ROLES.join(" · ")} in ${SITE.address.city}, ${SITE.address.country}` },
                 ]}
               />
               <CtaBand heading="Buying to a specification?" action="Request a quote">
@@ -363,8 +363,8 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                   caption="Titanium round bar theoretical weight per metre by diameter"
                   head={[
                     "Diameter (mm)", "Diameter (in)",
-                    `kg / metre — ${WEIGHT_REFERENCE.cp.label}`,
-                    `kg / metre — ${WEIGHT_REFERENCE.alloy.label}`,
+                    `kg / metre, ${WEIGHT_REFERENCE.cp.label}`,
+                    `kg / metre, ${WEIGHT_REFERENCE.alloy.label}`,
                   ]}
                   numeric
                   minWidth="34rem"
@@ -380,8 +380,8 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                   caption={`Titanium ${form.word} theoretical weight by thickness`}
                   head={[
                     "Thickness (mm)", "Thickness (in)",
-                    `kg / m² — ${WEIGHT_REFERENCE.cp.label}`,
-                    `kg / m² — ${WEIGHT_REFERENCE.alloy.label}`,
+                    `kg / m², ${WEIGHT_REFERENCE.cp.label}`,
+                    `kg / m², ${WEIGHT_REFERENCE.alloy.label}`,
                     ...(sheetFormat
                       ? [`kg per ${sheetFormat.width} × ${sheetFormat.length} (CP / alloy)`]
                       : []),
@@ -477,7 +477,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             <PageSection id="order" title={`How to order titanium ${form.word}`}>
               <p className="-mt-2 mb-4 text-sm leading-relaxed text-muted">
                 Tell us the following and we will reply with availability, a price and a
-                lead time. A name and a phone number is enough to start — the rest can
+                lead time. A name and a phone number are enough to start. The rest can
                 follow on the call.
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-steel-800">
@@ -496,7 +496,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             </PageSection>
 
             {/* -------------------------------------------------------------- FAQs */}
-            <PageSection id="faqs" title={`${form.singular} — frequently asked`}>
+            <PageSection id="faqs" title={`Common questions about ${form.singular.toLowerCase()}`}>
               <dl>
                 {form.faqs.map((faq) => (
                   <div key={faq.question} className="border-b border-line py-5 first:border-t">

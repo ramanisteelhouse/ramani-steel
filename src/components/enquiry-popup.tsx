@@ -88,7 +88,7 @@ export function EnquiryPopup() {
       .querySelector("h1")
       ?.textContent?.replace(/\s+/g, " ")
       .replace(/\s+(Supplier|Stockist|Manufacturer)\b.*$/i, "")
-      .replace(/\s+[—–-]\s+.*$/, "")
+      .replace(/(:|\s+[–-])\s+.*$/, "")
       .trim();
     setTopic(heading ? heading.slice(0, 120) : "");
     setRequested(fromButton);
@@ -219,7 +219,7 @@ function PopupForm({ topic, onDone }: { topic: string; onDone: () => void }) {
   if (state?.ok) {
     return (
       <div role="status" className="mt-6 rounded-lg border border-success/30 bg-success/5 p-5">
-        <p className="font-semibold text-steel-900">Thank you — enquiry received</p>
+        <p className="font-semibold text-steel-900">Thank you, we have your enquiry</p>
         <p className="mt-1 text-sm text-muted">
           Our sales team will contact you shortly. For anything urgent, call{" "}
           <a href={`tel:${SITE.phones[0].replace(/[^+\d]/g, "")}`} className="font-semibold text-brand-700 underline">

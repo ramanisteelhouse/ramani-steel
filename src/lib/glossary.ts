@@ -55,14 +55,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: "H grade",
     alsoKnownAs: ["Controlled carbon grade"],
     definition:
-      "An H suffix means the grade's carbon is held to a controlled range — typically 0.04 to 0.10 percent — rather than only to a maximum. The higher carbon gives better strength and creep resistance at elevated temperature. It is a chemistry restriction, not a heat treatment, so 304H and 304 differ in composition rather than condition.",
+      "An H suffix means the grade's carbon is held to a controlled range (typically 0.04 to 0.10 percent) rather than only to a maximum. The higher carbon gives better strength and creep resistance at elevated temperature. It is a chemistry restriction, not a heat treatment, so 304H and 304 differ in composition rather than condition.",
     relatedGrades: ["stainless-steel-304h", "stainless-steel-321h", "stainless-steel-347h", "incoloy-800h"],
   },
   {
     term: "ELI",
     alsoKnownAs: ["Extra low interstitial"],
     definition:
-      "ELI means the interstitial elements — oxygen, nitrogen, carbon and iron — are held to tighter limits than in the standard version of the same alloy. The result is slightly lower strength but markedly better fracture toughness and ductility, including at cryogenic temperature. Titanium Grade 23 is the ELI version of Grade 5.",
+      "ELI means the interstitial elements (oxygen, nitrogen, carbon and iron) are held to tighter limits than in the standard version of the same alloy. The result is slightly lower strength but markedly better fracture toughness and ductility, including at cryogenic temperature. Titanium Grade 23 is the ELI version of Grade 5.",
     relatedGrades: ["titanium-grade-23", "titanium-grade-5"],
   },
   {
@@ -99,13 +99,13 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: "UNS number",
     alsoKnownAs: ["Unified Numbering System"],
     definition:
-      "A UNS number is a six-character designation identifying a metal's composition unambiguously across standards and countries — S31600 for stainless 316, N06625 for Inconel 625, R50400 for titanium Grade 2. The opening letter indicates the family. It identifies composition only, and says nothing about form, condition or properties.",
+      "A UNS number is a six-character designation identifying a metal's composition unambiguously across standards and countries, for example S31600 for stainless 316, N06625 for Inconel 625, R50400 for titanium Grade 2. The opening letter indicates the family. It identifies composition only, and says nothing about form, condition or properties.",
   },
   {
     term: "Werkstoff number",
     alsoKnownAs: ["W. Nr.", "DIN material number"],
     definition:
-      "A Werkstoff number is the German material designation used across European standards, written as a digit, a full stop and four more digits — 1.4404 for stainless 316L, 2.4856 for Inconel 625. European drawings and enquiries often quote it instead of a UNS number or a trade name.",
+      "A Werkstoff number is the German material designation used across European standards, written as a digit, a full stop and four more digits, for example 1.4404 for stainless 316L, 2.4856 for Inconel 625. European drawings and enquiries often quote it instead of a UNS number or a trade name.",
   },
   {
     term: "Duplex stainless steel",
@@ -124,7 +124,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: "Sour service",
     alsoKnownAs: ["NACE MR0175", "ISO 15156"],
     definition:
-      "Sour service means exposure to hydrogen sulphide, which can crack susceptible metals under stress. NACE MR0175 / ISO 15156 governs material selection for it, listing each corrosion-resistant alloy with the limits it is qualified within — H₂S partial pressure, temperature, chloride content and pH. An alloy is never simply approved; it is qualified for stated conditions.",
+      "Sour service means exposure to hydrogen sulphide, which can crack susceptible metals under stress. NACE MR0175 / ISO 15156 governs material selection for it, listing each corrosion-resistant alloy with the limits it is qualified within: H₂S partial pressure, temperature, chloride content and pH. An alloy is never simply approved; it is qualified for stated conditions.",
     relatedGrades: ["incoloy-825", "inconel-625", "duplex-2205", "super-duplex-32750"],
   },
   {

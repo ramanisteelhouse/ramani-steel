@@ -307,7 +307,7 @@ export type Certification = {
 export const CERTIFICATIONS: Certification[] = [
   {
     name: "AS9120:2018",
-    standard: "Quality Management Systems — Aerospace Requirements for Stockist Distributors",
+    standard: "Quality Management Systems: Aerospace Requirements for Stockist Distributors",
     certificateNumber: "UQ-2024102430",
     issuedBy: "UK Certifications",
     issuedOn: "2024-10-24",
@@ -316,7 +316,7 @@ export const CERTIFICATIONS: Certification[] = [
       "Importer, stockholder, exporter and distributor of ferrous and non-ferrous metals including stainless steel, nickel and nickel alloys, titanium and alloys, cobalt alloys, tantalum and alloys, aluminium and alloys, copper and alloys, and alloy steels, in sheets, plates, round bars, profiles, pipes, tubes, fittings, strips, shims, coils, foils and wires.",
     documentPath: "/documents/as9120-2018.pdf",
     relevance:
-      "The aerospace standard written specifically for stockist distributors. It covers traceability, counterfeit-part prevention and records retention — the controls an aerospace buyer audits before approving a supplier.",
+      "The aerospace standard written specifically for stockist distributors. It covers traceability, counterfeit-part prevention and records retention. These are the controls an aerospace buyer audits before approving a supplier.",
   },
   {
     name: "ISO 9001:2015",

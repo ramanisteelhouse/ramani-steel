@@ -61,7 +61,7 @@ export function PowderSections({ name, sheet }: { name: string; sheet: PowderShe
             `D90${d} (${unit})`,
           ]}
           rows={psd.cuts.map((c) => [
-            ...(hasApplication ? [c.application ?? "—"] : []),
+            ...(hasApplication ? [c.application ?? "Any"] : []),
             c.cut,
             c.d10,
             c.d50,

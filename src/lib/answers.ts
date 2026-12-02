@@ -81,8 +81,8 @@ export function gradeAnswer(input: {
 
   sentences.push(
     powder
-      ? `${SITE.name} supplies it from ${SITE.address.city}, India — from stock and against order, in the particle size cut your process needs, with a batch Certificate of Analysis.`
-      : `${SITE.name} supplies it from ${SITE.address.city}, India — from stock and against order, cut to size, with the mill test certificate for the heat supplied.`,
+      ? `${SITE.name} supplies it from ${SITE.address.city}, India, from stock and against order, in the particle size cut your process needs, with a batch Certificate of Analysis.`
+      : `${SITE.name} supplies it from ${SITE.address.city}, India, from stock and against order, cut to size, with the mill test certificate for the heat supplied.`,
   );
 
   return sentences.join(" ");

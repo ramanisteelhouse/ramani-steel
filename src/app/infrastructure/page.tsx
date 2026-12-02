@@ -95,7 +95,7 @@ export default function InfrastructurePage() {
                   <td className="border-b border-line px-4 py-3 text-muted">{item.make}</td>
                   <td className="border-b border-line px-4 py-3 text-muted">{item.year}</td>
                   <td className="border-b border-line px-4 py-3 text-muted">
-                    {item.capacity ?? "—"}
+                    {item.capacity ?? "On request"}
                   </td>
                 </tr>
               ))}

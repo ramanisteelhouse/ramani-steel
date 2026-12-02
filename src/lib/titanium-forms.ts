@@ -60,7 +60,7 @@ export type TitaniumForm = {
 const ADVANTAGES = {
   strength: {
     title: "Strength for its weight",
-    text: "Titanium's density is about 4.5 g/cm³ against roughly 8.0 for stainless steel — more than 40% lighter — and the alloy grades are as strong as many steels.",
+    text: "Titanium's density is about 4.5 g/cm³ against roughly 8.0 for stainless steel (more than 40% lighter), and the alloy grades are as strong as many steels.",
   },
   corrosion: {
     title: "Corrosion resistance",
@@ -86,7 +86,7 @@ const ADVANTAGES = {
 
 const FOR_ENQUIRY_COMMON = [
   "Grade (for example Grade 2, Grade 5, Grade 7)",
-  "The standard you buy to, if any — ASTM B265 / ASME SB-265 or another",
+  "The standard you buy to, if any: ASTM B265 / ASME SB-265 or another",
   "Quantity, and whether it is a one-off or a repeat requirement",
   "Delivery location, and whether it is for export",
   "The certificate you need: the mill test certificate is standard; say if you need third-party inspection",
@@ -106,7 +106,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
     metaDescription:
       "Titanium sheets in commercially pure and alloy grades to ASTM B265 / ASME SB-265 from Ramani Steel House, Mumbai. Sizes, weight chart, finishes and mill test certificates.",
     whatIs: [
-      "Titanium sheet is flat-rolled titanium in thin gauge, supplied flat in cut lengths. It is made from commercially pure titanium — Grades 1, 2, 3, 4 and 7, which differ in oxygen and iron content and so in strength — or from alloys such as Grade 5 (Ti-6Al-4V) and Grade 12.",
+      "Titanium sheet is flat-rolled titanium in thin gauge, supplied flat in cut lengths. It is made from commercially pure titanium (Grades 1, 2, 3, 4 and 7, which differ in oxygen and iron content and so in strength) or from alloys such as Grade 5 (Ti-6Al-4V) and Grade 12.",
       "Sheet is chosen where a part must survive seawater, chlorides or oxidising acids, or where weight decides the design. It is specified to ASTM B265, which covers titanium and titanium alloy strip, sheet and plate; ASME SB-265 is the same specification adopted into the boiler and pressure-vessel code, and is what pressure-equipment buyers quote.",
     ],
     types: [
@@ -136,7 +136,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       { sector: "Architecture", detail: "Cladding and roofing, for formability and a finish that does not weather." },
     ],
     orderChecklist: [
-      "Thickness, width and length — in millimetres, or inches if you work in those",
+      "Thickness, width and length, in millimetres, or inches if you work in those",
       "Finish: cold rolled, hot rolled or 2B",
       ...FOR_ENQUIRY_COMMON,
     ],
@@ -149,7 +149,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       {
         question: "What is the difference between titanium sheet and titanium plate?",
         answer:
-          "Plate is the thicker flat product and sheet the thinner, and the standard draws the line by thickness. In everyday trade the two words overlap — our own listings include plate from 1 mm — so quote the thickness, width and length you need rather than relying on the word.",
+          "Plate is the thicker flat product and sheet the thinner, and the standard draws the line by thickness. In everyday trade the two words overlap (our own listings include plate from 1 mm), so quote the thickness, width and length you need rather than relying on the word.",
       },
       {
         question: "How much does titanium sheet weigh?",
@@ -193,7 +193,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       "Titanium plates in commercially pure and alloy grades to ASTM B265 / ASME SB-265 from Ramani Steel House, Mumbai. Thickness ranges, weight chart and mill test certificates.",
     whatIs: [
       "Titanium plate is the heavier flat-rolled product: hot rolled, annealed and descaled, supplied flat in cut sizes. It is used for pressure equipment, heat-exchanger tube sheets, structural parts and components machined from the solid.",
-      "Plate is covered by the same specification as sheet — ASTM B265, which spans titanium and titanium alloy strip, sheet and plate — with ASME SB-265 as its pressure-vessel form. Grade 2 is the commercially pure grade most widely available in plate; Grade 5 is chosen where strength decides, and Grades 7 and 12 where hot or reducing chemistry rules out Grade 2.",
+      "Plate is covered by the same specification as sheet. ASTM B265 spans titanium and titanium alloy strip, sheet and plate, with ASME SB-265 as its pressure-vessel form. Grade 2 is the commercially pure grade most widely available in plate; Grade 5 is chosen where strength decides, and Grades 7 and 12 where hot or reducing chemistry rules out Grade 2.",
     ],
     types: [
       {
@@ -222,7 +222,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       { sector: "Power generation", detail: "Condenser tube sheets and water boxes on coastal and estuarine plant." },
     ],
     orderChecklist: [
-      "Thickness, width and length — plate is quoted to size, not to a standard sheet",
+      "Thickness, width and length. Plate is quoted to size, not to a standard sheet",
       "Whether the plate will be welded, machined or formed, which affects the surface to ask for",
       ...FOR_ENQUIRY_COMMON,
     ],
@@ -240,7 +240,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       {
         question: "How much does titanium plate weigh?",
         answer:
-          "Commercially pure titanium weighs about 4.5 kg per square metre per millimetre of thickness — a 10 mm plate is about 45 kg/m². Grade 5 is slightly lighter at 4.43 g/cm³. The weight chart on this page lists common thicknesses; actual weight varies within the thickness tolerance.",
+          "Commercially pure titanium weighs about 4.5 kg per square metre per millimetre of thickness, so a 10 mm plate is about 45 kg/m². Grade 5 is slightly lighter at 4.43 g/cm³. The weight chart on this page lists common thicknesses; actual weight varies within the thickness tolerance.",
       },
       {
         question: "Can titanium plate be welded?",
@@ -250,7 +250,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       {
         question: "Do you cut titanium plate to size?",
         answer:
-          "Yes — by waterjet, laser or band saw, subject to thickness. Tell us the part dimensions and quantity and we quote cut sizes rather than a full plate, which also cuts the cost of material you would otherwise pay for and discard.",
+          "Yes, by waterjet, laser or band saw, subject to thickness. Tell us the part dimensions and quantity and we quote cut sizes rather than a full plate, which also cuts the cost of material you would otherwise pay for and discard.",
       },
       {
         question: "What decides the price of titanium plate?",
@@ -278,7 +278,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
     metaDescription:
       "Titanium round bars (rods) in commercially pure and alloy grades to ASTM B348 / ASME SB-348 from Ramani Steel House, Mumbai. Diameter weight chart, finishes and mill test certificates.",
     whatIs: [
-      "Titanium round bar — also called titanium rod — is solid cylindrical titanium, hot finished, drawn or ground to diameter and cut to length. It is the starting material for machined parts: shafts, fasteners, valve components, fittings and medical components.",
+      "Titanium round bar, also called titanium rod, is solid cylindrical titanium, hot finished, drawn or ground to diameter and cut to length. It is the starting material for machined parts: shafts, fasteners, valve components, fittings and medical components.",
       "Round bar is specified to ASTM B348, which covers titanium and titanium alloy bars and billets; ASME SB-348 is its pressure-vessel form. Grade 2 is the corrosion-resistant commercially pure choice, Grade 5 (Ti-6Al-4V) the strength grade for shafts and fasteners, and Grade 23 the ELI alloy for demanding medical and aerospace parts.",
     ],
     types: [
@@ -288,7 +288,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       },
       {
         name: "Surface finish",
-        text: "Bar is quoted by finish as well as diameter — hot finished, peeled, drawn, centreless ground or polished. The finish changes the surface and how closely the diameter is held; the finishes table below sets them out.",
+        text: "Bar is quoted by finish as well as diameter: hot finished, peeled, drawn, centreless ground or polished. The finish changes the surface and how closely the diameter is held; the finishes table below sets them out.",
       },
       {
         name: "Cut lengths and pieces",
@@ -303,12 +303,12 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       { sector: "Fasteners and fixings", detail: "Bolts, studs and nuts machined from Grade 5 and Grade 2 bar, where corrosion or weight rules out steel." },
       { sector: "Shafts and pump parts", detail: "Shafts, stems and impellers in seawater and chemical pumps." },
       { sector: "Valves and fittings", detail: "Valve bodies, balls, stems and fittings machined from bar for aggressive process fluids." },
-      { sector: "Medical and dental", detail: "Implant and instrument components. Surgical implants are specified to ASTM F136 (Grade 23 ELI) rather than B348 — tell us which standard your part needs." },
+      { sector: "Medical and dental", detail: "Implant and instrument components. Surgical implants are specified to ASTM F136 (Grade 23 ELI) rather than B348, so tell us which standard your part needs." },
       { sector: "Aerospace", detail: "Machined structural and engine parts in Grade 5." },
       { sector: "Motorsport", detail: "Connecting rods, valves and fasteners, where reducing weight in moving parts pays directly." },
     ],
     orderChecklist: [
-      "Diameter, and the length — full length or cut pieces",
+      "Diameter, and the length (full length or cut pieces)",
       "Finish: hot finished, peeled, drawn, centreless ground or polished",
       "Condition, if not annealed",
       ...FOR_ENQUIRY_COMMON,
@@ -332,7 +332,7 @@ export const TITANIUM_FORMS: Record<TitaniumFormSlug, TitaniumForm> = {
       {
         question: "Is titanium round bar the same as titanium rod?",
         answer:
-          "In practice, yes — the two names are used interchangeably, and both are covered by ASTM B348. Buyers tend to say 'rod' for smaller diameters and 'bar' for larger ones, but there is no fixed line, so quote the diameter and length you need.",
+          "In practice, yes. The two names are used interchangeably, and both are covered by ASTM B348. Buyers tend to say 'rod' for smaller diameters and 'bar' for larger ones, but there is no fixed line, so quote the diameter and length you need.",
       },
       {
         question: "Can I buy titanium bar for medical implants?",

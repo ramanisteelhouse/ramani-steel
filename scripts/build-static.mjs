@@ -126,7 +126,7 @@ This is a **review copy**, not the live site: every page is \`noindex, nofollow\
 and \`robots.txt\` disallows all crawlers, so it cannot compete with the real
 domain in search results.
 `
-    : `# Ramani Steel House — published site
+    : `# Ramani Steel House: published site
 
 Generated output, published to ${siteUrl.origin}. The source repository is private
 and this repository is rebuilt automatically from it — do not edit files here;
@@ -152,7 +152,7 @@ if (mode === "production") {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Moved — Ramani Steel House</title>
+<title>Moved | Ramani Steel House</title>
 <link rel="canonical" href="${target}">
 <meta http-equiv="refresh" content="0; url=${target}">
 <script>location.replace(${JSON.stringify(target)});</script>

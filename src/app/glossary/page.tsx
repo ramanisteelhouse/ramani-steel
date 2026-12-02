@@ -12,7 +12,7 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Metallurgy Glossary — PREN, Sensitisation, H Grades",
+  title: "Metallurgy Glossary: PREN, Sensitisation, H Grades",
   description:
     "Plain definitions of terms used when specifying nickel alloys, stainless, titanium and duplex: PREN, sensitisation, H grades, ELI and mill test certificates.",
   path: "/glossary",
@@ -66,7 +66,7 @@ export default async function GlossaryPage() {
             as="h1"
             eyebrow="Reference"
             title="Metallurgy glossary"
-            description="The terms that decide which grade you order — defined plainly, and linked to the grades where each one matters."
+            description="Plain definitions of the terms that affect which grade you order, with links to the grades where each one matters."
           />
           <p className="mt-6 text-sm leading-relaxed text-muted">
             These are general definitions of standard metallurgical practice. They

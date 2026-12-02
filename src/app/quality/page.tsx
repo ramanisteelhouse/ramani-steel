@@ -47,7 +47,7 @@ export default function QualityPage() {
           as="h1"
           eyebrow="Quality"
           title={PAGE_SEO.quality.h1}
-          description={`Our management systems are independently assessed, including to AS9120:2018 — the aerospace standard written specifically for stockist distributors. Every certificate below is downloadable in full.`}
+          description={`Our management systems are independently assessed, including to AS9120:2018, the aerospace standard written specifically for stockist distributors. Every certificate below is downloadable in full.`}
         />
       </Section>
 

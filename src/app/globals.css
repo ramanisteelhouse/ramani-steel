@@ -291,3 +291,44 @@
   0%, 55% { transform: translateX(-120%); }
   80%, 100% { transform: translateX(120%); }
 }
+
+/*
+  Metal powder page. The hero text rises into place line by line, the pack photo
+  settles from a slight zoom, and each tile's description slides up into its photo
+  as it is scrolled into view. Transform only, CSS only: no script, no layout work,
+  and nothing is invisible while the page loads.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in > * {
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-in > :nth-child(2) { animation-delay: 0.12s; }
+  .rise-in > :nth-child(3) { animation-delay: 0.24s; }
+  .settle-in > img {
+    animation: settle-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .tile-caption {
+      animation: tile-up linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+    /* A keyboard visitor sees it at once, wherever the scroll is. */
+    a:focus-visible .tile-caption {
+      animation: none;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from { transform: translateY(22px); }
+  to { transform: none; }
+}
+@keyframes settle-in {
+  from { transform: scale(1.08); }
+  to { transform: none; }
+}
+@keyframes tile-up {
+  from { transform: translateY(101%); }
+  to { transform: none; }
+}

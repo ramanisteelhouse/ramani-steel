@@ -126,7 +126,7 @@ export async function sendSalesNotification(
 
   await deliver({
     to,
-    subject: `Enquiry: ${lead.productName ?? "General"} — ${lead.fullName}${
+    subject: `Enquiry: ${lead.productName ?? "General"}, ${lead.fullName}${
       lead.company ? ` (${lead.company})` : ""
     }`,
     text: body,

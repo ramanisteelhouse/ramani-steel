@@ -463,16 +463,16 @@ const TITANIUM_FORM_PHOTOS: Record<string, { images: ProductImage[]; caption: st
   "titanium-sheets": {
     images: [GRADE_IMAGES["titanium-grade-2"][0], TITANIUM_SHEET_GAUGE],
     caption:
-      "Titanium sheet from our stock — Grade 2 on the racks, and thin-gauge sheet unrolled from a coil.",
+      "Titanium sheet from our stock: Grade 2 on the racks, and thin-gauge sheet unrolled from a coil.",
   },
   "titanium-plates": {
     images: [GRADE_IMAGES["titanium-grade-4"][0]],
     caption:
-      "Flat titanium stock on our racks — Grade 4 sheets shown. A photograph of heavy plate on its own is not yet available.",
+      "Flat titanium stock on our racks, with Grade 4 sheets shown. A photograph of heavy plate on its own is not yet available.",
   },
   "titanium-round-bars": {
     images: [GRADE_IMAGES["titanium-grade-7"][0], GRADE_IMAGES["titanium-grade-5"][0]],
-    caption: "Titanium round bar from our stock — Grade 7 with its end marked, and ground Grade 5 bars.",
+    caption: "Titanium round bar from our stock: Grade 7 with its end marked, and ground Grade 5 bars.",
   },
 };
 
@@ -552,18 +552,12 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
 /** Photographs for a category page: its own, its parent's, or general stock. */
 export function categoryPhotos(slug: string): PhotoSet {
   if (slug === "metal-powder") {
-    // Real packs only. The first is the lead; the rest fill one row below it.
-    const packs = [
-      GRADE_IMAGES["powder-ti64"][0],
-      GRADE_IMAGES["powder-cocrmo"][0],
-      GRADE_IMAGES["powder-inconel-718"][0],
-      GRADE_IMAGES["powder-cocrmo"][1],
-    ];
-    if (packs.length >= 3) return { images: packs.map(based), scope: "packaged" };
-    const styled = Object.entries(GRADE_IMAGES)
-      .filter(([key]) => isPowder(key))
-      .map(([, imgs]) => imgs[0]);
-    return { images: styled.slice(0, 3).map(based), scope: "illustrative" };
+    // A wide group shot of our CoCrMo and Ti64 packs leads; the page shows the
+    // single packs below it as tiles (see PowderTiles).
+    return {
+      images: [based(named("cocrmo-53-15-cobalt-chrome-powder-three-5kg-bottles", "CoCrMo and Ti64 spherical metal powder packs with Ramani Steel House labels"))],
+      scope: "packaged",
+    };
   }
   const own = CATEGORY_IMAGES[slug];
   if (own?.length) return { images: own.map(based), scope: "family" };
@@ -582,7 +576,7 @@ export function photoCaption(scope: PhotoScope, subject: string, of?: string): s
     case "grade":
       return `${subject} from our stock.`;
     case "family":
-      return "From our stock — representative of this material family, not necessarily this exact grade.";
+      return "From our stock. It shows this material family, not necessarily this exact grade.";
     case "stock":
       return "Illustrative image. A photograph of this material is not yet available.";
     case "packaged":

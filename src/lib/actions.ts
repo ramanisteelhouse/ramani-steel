@@ -130,7 +130,7 @@ export async function submitInquiry(
         : "General enquiry from the website.",
       data.quantity ? `Quantity: ${data.quantity}.` : null,
       data.specification ? `Specification: ${data.specification}.` : null,
-      "Sent via the quick enquiry form — no message was entered.",
+      "Sent via the quick enquiry form. No message was entered.",
     ]
       .filter(Boolean)
       .join(" ");

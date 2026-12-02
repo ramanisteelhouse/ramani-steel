@@ -59,7 +59,7 @@ export const BAR_FINISHES: BarFinish[] = [
     name: "Peeled and reeled",
     route: "Peeled, then reeled (roller straightened and burnished).",
     character:
-      "Peeled surface improved by reeling, with better straightness — specified where the bar feeds automatic machines.",
+      "Peeled surface improved by reeling, with better straightness. Specified where the bar feeds automatic machines.",
   },
   {
     code: "CD",

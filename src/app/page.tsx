@@ -196,7 +196,7 @@ export default async function HomePage() {
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-steel-200 md:text-xl">
               India&rsquo;s leading supplier and stockist of Nickel &amp;
               Nickel Alloys, Stainless Steel, Titanium &amp; Titanium Alloys,
-              Duplex, Super Duplex and High-Performance Stainless Steel —
+              Duplex, Super Duplex and High-Performance Stainless Steel,
               supplying aerospace, oil &amp; gas, chemical, pharmaceutical,
               medical implant and lithium-ion battery manufacturers from Mumbai. We also manufacture nickel
               strips and busbars.

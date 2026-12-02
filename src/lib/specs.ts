@@ -286,7 +286,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Can Nickel 201 be used where Nickel 200 is specified?",
         answer:
-          "Chemically, generally yes — it is the same material with less carbon. Mechanically it is slightly softer: its annealed minimum yield strength is lower, as the table on this page shows. Where the design depends on Nickel 200's strength at ambient temperature, check that margin before substituting.",
+          "Chemically, generally yes. It is the same material with less carbon. Mechanically it is slightly softer: its annealed minimum yield strength is lower, as the table on this page shows. Where the design depends on Nickel 200's strength at ambient temperature, check that margin before substituting.",
       },
     ],
   },
@@ -310,7 +310,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Is Monel K-500 non-magnetic?",
         answer:
-          "Its magnetic permeability is very low, but it is not guaranteed non-magnetic in every condition — age-hardened K-500 can show slight magnetism. If your application depends on a maximum permeability, state it on the enquiry so it can be confirmed.",
+          "Its magnetic permeability is very low, but it is not guaranteed non-magnetic in every condition. Age-hardened K-500 can show slight magnetism. If your application depends on a maximum permeability, state it on the enquiry so it can be confirmed.",
       },
       {
         question: "Does 'non-sparking' mean a Monel component is explosion-proof?",
@@ -366,7 +366,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Should I choose Inconel 625 or Hastelloy C276?",
         answer:
-          "It depends on what governs the design. 625 is the stronger alloy and holds up well at temperature — its minimum tensile strength is higher, as the tables show. C276 has the broader resistance to reducing acids. Where strength and heat decide, 625 is usually right; where the environment is an aggressive reducing or mixed acid, C276 usually is. Send us the medium, temperature and concentration.",
+          "It depends on what governs the design. 625 is the stronger alloy and holds up well at temperature. Its minimum tensile strength is higher, as the tables show. C276 has the broader resistance to reducing acids. Where strength and heat decide, 625 is usually right; where the environment is an aggressive reducing or mixed acid, C276 usually is. Send us the medium, temperature and concentration.",
       },
       {
         question: "Can Inconel 625 be welded?",
@@ -463,7 +463,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Is Incoloy 825 suitable for sour service?",
         answer:
-          "It is listed as a corrosion-resistant alloy in NACE MR0175 / ISO 15156 for H₂S-containing environments, but only within environmental limits — H₂S partial pressure, temperature, chloride content and pH all decide acceptability. Listing is not blanket approval. Send us the service conditions and the standard you are qualifying to.",
+          "It is listed as a corrosion-resistant alloy in NACE MR0175 / ISO 15156 for H₂S-containing environments, but only within environmental limits: H₂S partial pressure, temperature, chloride content and pH all decide acceptability. Listing is not blanket approval. Send us the service conditions and the standard you are qualifying to.",
       },
       {
         question: "Which ASTM standard applies to each form of Incoloy 825?",
@@ -488,7 +488,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Should I choose Hastelloy C276 or C22?",
         answer:
-          "C22 carries more chromium, giving better resistance in oxidising media and to localised corrosion in oxidising chlorides. C276 carries more molybdenum, giving better resistance in reducing acids. The choice turns on whether the process is oxidising or reducing — and many are mixed, so send us the full chemistry.",
+          "C22 carries more chromium, giving better resistance in oxidising media and to localised corrosion in oxidising chlorides. C276 carries more molybdenum, giving better resistance in reducing acids. The choice turns on whether the process is oxidising or reducing. Many are mixed, so send us the full chemistry.",
       },
       {
         question: "Can Hastelloy C276 be used as-welded?",
@@ -553,7 +553,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
 
   "stainless-steel-304": {
     character:
-      "The most widely used stainless steel — the 18/8 chromium-nickel grade. It combines good corrosion resistance in most everyday environments with excellent formability and weldability, and it is the default choice until chlorides or temperature say otherwise.",
+      "The most widely used stainless steel, often called 18/8 after its chromium and nickel content. It combines good corrosion resistance in most everyday environments with excellent formability and weldability, and it is the default choice until chlorides or temperature say otherwise.",
     standards: ["ASTM A240", "ASTM A276"],
     sizes: [],
     applications: [
@@ -565,7 +565,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Should I choose stainless steel 304 or 316?",
         answer:
-          "Match the grade to the environment. 316 contains 2–3% molybdenum, which makes its passive film far more resistant to pitting and crevice corrosion by chlorides — seawater, coastal air, de-icing salt and many cleaning chemicals. Where chlorides are present, 316 is usually worth its premium. Where they are not, 304 performs well and specifying 316 adds cost without benefit.",
+          "Match the grade to the environment. 316 contains 2–3% molybdenum, which makes its passive film far more resistant to pitting and crevice corrosion by chlorides such as seawater, coastal air, de-icing salt and many cleaning chemicals. Where chlorides are present, 316 is usually worth its premium. Where they are not, 304 performs well and specifying 316 adds cost without benefit.",
       },
     ],
   },
@@ -584,7 +584,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "When is 304L specified instead of 304?",
         answer:
-          "When the part is welded. Standard 304 can become sensitised in the heat-affected zone — chromium combines with carbon at the grain boundaries, leaving them open to intergranular corrosion. 304L's lower carbon prevents that. Its minimum strength is slightly lower, as the tables show.",
+          "When the part is welded. Standard 304 can become sensitised in the heat-affected zone: chromium combines with carbon at the grain boundaries, leaving them open to intergranular corrosion. 304L's lower carbon prevents that. Its minimum strength is slightly lower, as the tables show.",
       },
     ],
   },
@@ -615,7 +615,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Should I choose 309S or 310S for high-temperature service?",
         answer:
-          "310S carries more chromium and nickel and is the grade for continuous service at the highest temperatures, up to around 1150 °C in clean oxidising conditions. 309S is the lower-cost choice for moderate, cyclic duty below roughly 980 °C. Atmosphere changes both ratings — sulphur-bearing and low-oxygen atmospheres cut them. And where parts sag rather than scale, the limit is creep strength, not the temperature rating: that is where 253MA is often the better choice.",
+          "310S carries more chromium and nickel and is the grade for continuous service at the highest temperatures, up to around 1150 °C in clean oxidising conditions. 309S is the lower-cost choice for moderate, cyclic duty below roughly 980 °C. Atmosphere changes both ratings: sulphur-bearing and low-oxygen atmospheres cut them. And where parts sag rather than scale, the limit is creep strength, not the temperature rating: that is where 253MA is often the better choice.",
       },
     ],
   },
@@ -701,7 +701,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Are 321H and 347H interchangeable?",
         answer:
-          "Not for every duty. Both are stabilised against sensitisation, but titanium carbides in 321H are less thermally stable than the niobium carbides in 347H. After a later high-temperature exposure — post-weld heat treatment or long continuous service — 321H can suffer knife-line attack in a narrow band beside the weld. 347H resists this, which is why it is preferred for long continuous high-temperature duty such as superheater tubing. 321H remains the economical choice for general elevated-temperature piping and vessels.",
+          "Not for every duty. Both are stabilised against sensitisation, but titanium carbides in 321H are less thermally stable than the niobium carbides in 347H. After a later high-temperature exposure (post-weld heat treatment or long continuous service), 321H can suffer knife-line attack in a narrow band beside the weld. 347H resists this, which is why it is preferred for long continuous high-temperature duty such as superheater tubing. 321H remains the economical choice for general elevated-temperature piping and vessels.",
       },
     ],
   },
@@ -733,7 +733,7 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
       {
         question: "Why choose duplex 2205 instead of 316L?",
         answer:
-          "Chloride resistance and strength. 2205's pitting resistance equivalent number is typically around 35, against roughly 25 for 316L, and its minimum yield strength is 450 MPa against 170 MPa — the tables on each page show both. It also resists chloride stress corrosion cracking far better. Where chlorides are low and loads are modest, 304L or 316L is cheaper and entirely adequate.",
+          "Chloride resistance and strength. 2205's pitting resistance equivalent number is typically around 35, against roughly 25 for 316L, and its minimum yield strength is 450 MPa against 170 MPa (the tables on each page show both). It also resists chloride stress corrosion cracking far better. Where chlorides are low and loads are modest, 304L or 316L is cheaper and entirely adequate.",
       },
       {
         question: "How is pitting resistance compared between grades?",
@@ -1000,7 +1000,7 @@ for (const fit of BATTERY_STRIP_FITMENT) {
       },
       {
         question: `What centre distance do your ${fit.format} strips use?`,
-        answer: `${fit.cellDiameterMm} mm. Centre distance, not cell diameter, is the dimension that has to match your pack layout — it is set by the holder and the spacing you design to. Send us the centre distance and parallel count and we will confirm whether it runs on existing tooling.`,
+        answer: `${fit.cellDiameterMm} mm. Centre distance, not cell diameter, is the dimension that has to match your pack layout. It is set by the holder and the spacing you design to. Send us the centre distance and parallel count and we will confirm whether it runs on existing tooling.`,
       },
     ],
   };

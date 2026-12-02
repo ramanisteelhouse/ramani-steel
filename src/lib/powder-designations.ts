@@ -108,6 +108,9 @@ export const PRODUCT_NAME_OVERRIDES: Record<string, string> = {
   "powder-cocrwmo": "CoCrWMo Alloy Powder",
   "powder-cocrw": "CoCrW Alloy Powder",
 };
+export const CATEGORY_SUMMARY_OVERRIDES: Record<string, string> = {
+  "metal-powder": "Gas-atomised and plasma-atomised spherical metal powder for additive manufacturing, in stainless and tool steel, nickel, titanium, cobalt, aluminium and tungsten grades. Seventeen come with technical datasheets, and we also supply an alumina nanopowder for composites and coatings.",
+};
 export const CATEGORY_NAME_OVERRIDES: Record<string, string> = {
   "metal-powder": "Metal Powders for Additive Manufacturing",
 };

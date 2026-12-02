@@ -146,7 +146,7 @@ export async function submitInquiry(
         : "General enquiry from the website.",
       payload.quantity ? `Quantity: ${payload.quantity}.` : null,
       payload.specification ? `Specification: ${payload.specification}.` : null,
-      "Sent via the quick enquiry form — no message was entered.",
+      "Sent via the quick enquiry form. No message was entered.",
     ]
       .filter(Boolean)
       .join(" ");

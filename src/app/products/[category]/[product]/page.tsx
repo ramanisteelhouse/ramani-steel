@@ -92,7 +92,7 @@ function describe(
   const kind = powder
     ? /nanopowder/i.test(name)
       ? ", ceramic nanopowder for composites and coatings"
-      : ", gas-atomised powder for 3D printing"
+      : ", gas or plasma atomised powder for 3D printing"
     : formPart;
   // The powder line is recent, so it does not borrow the company's founding year;
   // see the note above POWDER_PSD in specs.ts.
@@ -388,12 +388,12 @@ export default async function ProductPage({ params }: Params) {
       // scope of the AS9120 and ISO 9001 certificates. "Manufacturer" is
       // deliberately absent — it is true only of the busbar and sheet-metal
       // work, never of the mill products stocked on this page.
-      value: `${SUPPLY_ROLES.join(" · ")} — ${SITE.address.city}, ${SITE.address.country}`,
+      value: `${SUPPLY_ROLES.join(" · ")} in ${SITE.address.city}, ${SITE.address.country}`,
     },
-    { label: "Availability", value: "Ex-stock and against order — confirmed on enquiry" },
+    { label: "Availability", value: "Ex-stock and against order, confirmed on enquiry" },
     ...(isPowder
       ? []
-      : [{ label: "Cut to size", value: PROCESSING.slice(0, 4).join(" · ") + " — no minimum length" }]),
+      : [{ label: "Cut to size", value: PROCESSING.slice(0, 4).join(" · ") + " (no minimum length)" }]),
   ];
 
   /**
@@ -456,7 +456,7 @@ export default async function ProductPage({ params }: Params) {
               title={
                 h1Forms.length > 0
                   ? `${product.name} ${joinForms(h1Forms)}`
-                  : `${product.name} — ${MANUFACTURED_CATEGORIES.has(categorySlug) ? "Manufacturer & Supplier" : "Supplier & Stockist"} in ${SITE.address.city}`
+                  : `${product.name} ${MANUFACTURED_CATEGORIES.has(categorySlug) ? "Manufacturer & Supplier" : "Supplier & Stockist"} in ${SITE.address.city}`
               }
               description={description}
             />
@@ -615,8 +615,8 @@ export default async function ProductPage({ params }: Params) {
 
               <CtaBand heading={isPowder ? `Need ${product.name} in a particular cut?` : `Need ${product.name} in a specific size?`}>
                 {isPowder
-                  ? "Send the particle size cut or your machine and process, and the quantity — we confirm what is in stock and the price."
-                  : "Send the form, dimensions and quantity — we confirm what is in stock, what we can cut, and the price."}
+                  ? "Send the particle size cut or your machine and process, and the quantity. We will confirm stock and price."
+                  : "Send the form, dimensions and quantity. We will confirm stock, what we can cut, and the price."}
               </CtaBand>
             </PageSection>
 
@@ -630,7 +630,7 @@ export default async function ProductPage({ params }: Params) {
                 <p className="-mt-2 mb-4 text-sm text-muted">
                   {isPowder
                     ? "General guidance on which particle size cut suits which process. Send us your machine and process and we will match the cut."
-                    : "Size ranges recorded in our own product listings. Availability changes constantly — send your requirement and we will confirm what is in stock against it."}
+                    : "Size ranges recorded in our own product listings. Stock changes often, so send your requirement and we will check it."}
                 </p>
                 <DataTable
                   caption={isPowder ? `${product.name} particle size cuts by process` : `${product.name} size ranges by product form, in millimetres`}
@@ -638,9 +638,9 @@ export default async function ProductPage({ params }: Params) {
                   head={isPowder ? ["Process", "Particle size cut", "Form", "Supplied with"] : ["Form", "Thickness (mm)", "Width (mm)", "Length (mm)"]}
                   rows={spec.sizes.map((s) => [
                     s.form,
-                    s.thicknessMm ?? "—",
-                    s.widthMm ?? "—",
-                    s.lengthMm ?? "—",
+                    s.thicknessMm ?? "On request",
+                    s.widthMm ?? "On request",
+                    s.lengthMm ?? "On request",
                   ])}
                   numeric
                 />
@@ -689,7 +689,7 @@ export default async function ProductPage({ params }: Params) {
                   <PageSection id="mechanical" title={`${product.name} mechanical properties`}>
                     <DataTable
                       caption={`${product.name} minimum mechanical properties, ${std.mechanical.condition.toLowerCase()}`}
-                      head={["Property", `Minimum — ${std.mechanical.condition.toLowerCase()}`]}
+                      head={["Property", `Minimum (${std.mechanical.condition.toLowerCase()})`]}
                       rows={[
                         ["Tensile strength", `${std.mechanical.tensileMpa} MPa (${tensileKsi(std.mechanical)} ksi)`],
                         ["Yield strength (0.2% offset)", `${std.mechanical.yieldMpa} MPa (${yieldKsi(std.mechanical)} ksi)`],
@@ -761,7 +761,7 @@ export default async function ProductPage({ params }: Params) {
                 <p className="-mt-2 mb-4 text-sm text-muted">
                   Round bar is quoted by finish as well as by diameter, and the
                   finish changes both the surface and how closely the diameter is
-                  held. These are the standard designations — tell us which you
+                  held. These are the standard designations. Tell us which you
                   need and we will confirm what is available in this grade and size.
                 </p>
                 <DataTable
@@ -779,8 +779,8 @@ export default async function ProductPage({ params }: Params) {
                   heading="Need a specific finish or diameter tolerance?"
                   action="Ask about finish"
                 >
-                  Say which finish and tolerance the part needs — ground for a
-                  bearing fit, peeled for machining — and we will confirm what we
+                  Say which finish and tolerance the part needs (ground for a
+                  bearing fit, peeled for machining) and we will confirm what we
                   can supply.
                 </CtaBand>
               </PageSection>
@@ -859,7 +859,7 @@ export default async function ProductPage({ params }: Params) {
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {isPowder
                   ? "Powder is supplied with a batch Certificate of Analysis reporting the chemistry for the lot you receive. "
-                  : "Material is supplied with its mill test certificate, reporting the chemistry and mechanical properties of the heat you receive — which is what the limits in the tables above are checked against. "}
+                  : "Material is supplied with its mill test certificate, reporting the chemistry and mechanical properties of the heat you receive. The limits in the tables above are checked against it. "}
                 If your order needs third-party inspection, additional testing or a
                 specific certificate type, say so with the enquiry and we will
                 confirm what we can arrange before you order.
@@ -873,7 +873,7 @@ export default async function ProductPage({ params }: Params) {
 
             {/* FAQs — real buyer questions, and the source of the FAQPage schema */}
             {spec?.faqs && spec.faqs.length > 0 && (
-              <PageSection id="faqs" title={`${product.name} — frequently asked`}>
+              <PageSection id="faqs" title={`Common questions about ${product.name}`}>
                 <dl>
                   {spec.faqs.map((faq) => (
                     <div key={faq.question} className="border-b border-line py-5 first:border-t">

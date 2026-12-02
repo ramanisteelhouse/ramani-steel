@@ -42,7 +42,7 @@ export async function GET() {
         `- Minimum properties (${m.condition}): tensile ${m.tensileMpa} MPa, yield ${m.yieldMpa} MPa, elongation ${m.elongationPct}%`,
       );
     } else if (std.noMechanicalReason) {
-      lines.push(`- Mechanical minimums: not tabulated — ${std.noMechanicalReason}`);
+      lines.push(`- Mechanical minimums: not tabulated. ${std.noMechanicalReason}`);
     }
     lines.push(
       `- Chemistry limits (weight %): ${std.chemistry.map((c) => `${c.element} ${c.limit}`).join("; ")}`,
@@ -54,7 +54,7 @@ export async function GET() {
     return [lines.join("\n")];
   });
 
-  const body = `# ${SITE.name} — grade data
+  const body = `# ${SITE.name}: grade data
 
 > Standard limits and minimum properties for the grades ${SITE.name} supplies from
 > ${SITE.address.city}, India. Same figures as the grade pages, in one file.

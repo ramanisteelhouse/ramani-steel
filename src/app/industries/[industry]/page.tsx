@@ -144,7 +144,7 @@ export default async function IndustryPage({ params }: Params) {
               <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
                 {brochureHero
                   ? "Illustrative image."
-                  : `From our own stock — material we supply to ${industry.name.toLowerCase()} buyers.`}
+                  : `Material from our own stock that we supply to ${industry.name.toLowerCase()} buyers.`}
               </figcaption>
             </figure>
           )}
@@ -243,7 +243,7 @@ export default async function IndustryPage({ params }: Params) {
       {profile?.faqs && profile.faqs.length > 0 && (
         <Section>
           <h2 className="text-2xl font-bold text-steel-900">
-            {industry.name} — frequently asked
+            Common questions about {industry.name}
           </h2>
           <dl className="mt-6 max-w-3xl">
             {profile.faqs.map((faq) => (

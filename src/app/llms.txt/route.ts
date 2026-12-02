@@ -41,7 +41,7 @@ export async function GET() {
   // Grades carrying published specification tables are the pages worth citing:
   // they hold the chemistry limits, mechanical minimums and designations.
   const gradeLines = products
-    .map((p) => `- [${p.name}](${absoluteUrl(productPath(p))})${p.uns ? ` — UNS ${p.uns}` : ""}`)
+    .map((p) => `- [${p.name}](${absoluteUrl(productPath(p))})${p.uns ? `, UNS ${p.uns}` : ""}`)
     .join("\n");
 
   // Titanium is sold by form — sheet, plate, round bar — and a buyer or an assistant
@@ -56,7 +56,7 @@ export async function GET() {
 > Supplier, stockist, importer and exporter of nickel alloys, stainless
 > steel, titanium, duplex and super duplex materials, and manufacturer of nickel
 > strips and busbars, based in ${SITE.address.city},
-> India, and trading since ${SITE.foundedYear} — ${yearsInBusiness()} years. Material is supplied
+> India, and trading since ${SITE.foundedYear} (${yearsInBusiness()} years). Material is supplied
 > from stock and against order, cut to size, with the mill test certificate for
 > the heat supplied.
 

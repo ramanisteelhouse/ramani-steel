@@ -356,7 +356,7 @@ export const MATERIAL_STANDARDS: Record<string, MaterialStandard> = {
       ...ssBase("0.15", "2.00", "0.20", "0.15 min", "1.00"),
       el("Chromium (Cr)", "17.0 – 19.0"), el("Nickel (Ni)", "8.0 – 10.0"), FE_BALANCE,
     ],
-    chemistryNote: "Sulphur is a deliberate minimum, not a maximum — it is what makes the grade free-machining.",
+    chemistryNote: "Sulphur is a deliberate minimum, not a maximum. It is what makes the grade free-machining.",
     mechanical: null,
     noMechanicalReason: "Bar standard sets hardness, not tensile minimums",
   },

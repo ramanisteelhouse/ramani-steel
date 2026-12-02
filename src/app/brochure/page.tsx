@@ -29,7 +29,7 @@ const CONTENTS: [string, string][] = [
 
 export const metadata: Metadata = buildMetadata({
   title: "Download the Ramani Steel House Brochure",
-  description: `Download the ${SITE.name} company brochure (PDF) — nickel alloys, stainless steel, titanium and duplex from Mumbai since ${SITE.foundedYear}.`,
+  description: `Download the ${SITE.name} company brochure (PDF): nickel alloys, stainless steel, titanium and duplex from Mumbai since ${SITE.foundedYear}.`,
   path: "/brochure",
 });
 

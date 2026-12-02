@@ -47,7 +47,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Titanium Grade 1 to 23 as sheet, plate and round bar (ASTM B265, B348), plus Ti-6Al-4V and CP Grade 2 powder. Mumbai stock, mill test certificates. Get a quote.",
-    h1: "Titanium Stockist in Mumbai — Sheet, Plate, Round Bar & Powder",
+    h1: "Titanium Stockist in Mumbai: Sheet, Plate, Round Bar & Powder",
   },
   "nickel-alloys": {
     titles: [
@@ -56,7 +56,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Inconel, Incoloy, Monel, Hastelloy and Nimonic for high-temperature and corrosive service, from Mumbai stock with mill test certificates. Get a quote.",
-    h1: "Nickel Alloys Stockist in Mumbai — Inconel, Monel, Hastelloy & More",
+    h1: "Nickel Alloys Stockist in Mumbai: Inconel, Monel, Hastelloy & More",
   },
   inconel: {
     titles: [
@@ -66,7 +66,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Inconel 600, 601, 625, 718, X-750 and other grades from Mumbai stock, with mill test certificates and cut-to-size service. Send grade and size for a quote.",
-    h1: "Inconel Stockist in Mumbai — 625, 718, 600, 601 & More",
+    h1: "Inconel Stockist in Mumbai: 625, 718, 600, 601 & More",
   },
   incoloy: {
     titles: [
@@ -76,7 +76,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Incoloy 330, 800, 800H, 800HT, 825, 909 and 925 for high-temperature and sour-service duty, from Mumbai stock with mill test certificates. Get a quote.",
-    h1: "Incoloy Stockist in Mumbai — 800H, 825 & Other Grades",
+    h1: "Incoloy Stockist in Mumbai: 800H, 825 & Other Grades",
   },
   monel: {
     titles: [
@@ -86,7 +86,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Monel 400, R-405 and K-500 nickel-copper alloys for seawater, brine and reducing-acid service. Supplied from Mumbai with mill test certificates.",
-    h1: "Monel Stockist in Mumbai — 400, R-405 & K-500",
+    h1: "Monel Stockist in Mumbai: 400, R-405 & K-500",
   },
   hastelloy: {
     titles: [
@@ -96,7 +96,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Hastelloy C276, C22, C4, C2000, X, B3 and G for the most aggressive acids, from Mumbai stock with mill test certificates. Send grade and size for a quote.",
-    h1: "Hastelloy Stockist in Mumbai — C276, C22 & Other Grades",
+    h1: "Hastelloy Stockist in Mumbai: C276, C22 & Other Grades",
   },
   nimonic: {
     titles: [
@@ -105,7 +105,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Nimonic 75, 80A and 90 nickel-chromium alloys for creep-resistant service at temperature. Supplied from Mumbai with mill test certificates. Get a quote.",
-    h1: "Nimonic Stockist in Mumbai — 75, 80A & 90",
+    h1: "Nimonic Stockist in Mumbai: 75, 80A & 90",
   },
   "pure-nickel": {
     titles: [
@@ -125,7 +125,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Stainless steel 304, 304L, 316, 316L, 317L, 321H and 347H from Mumbai stock, with mill test certificates and cut-to-size service. Send grade, size and quantity.",
-    h1: "Stainless Steel Stockist in Mumbai — 304, 316L & More",
+    h1: "Stainless Steel Stockist in Mumbai: 304, 316L & More",
   },
   "duplex-super-duplex": {
     titles: [
@@ -135,7 +135,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     ],
     description:
       "Duplex 2205, super duplex 2507 and S32760, plus 17-4PH, 15-5PH and XM-19, from Mumbai stock with mill test certificates. Send grade and size for a quote.",
-    h1: "Duplex & Super Duplex Stockist in Mumbai — 2205, 2507, S32760",
+    h1: "Duplex & Super Duplex Stockist in Mumbai: 2205, 2507, S32760",
   },
   "6mo-stainless": {
     titles: [
@@ -144,8 +144,8 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "6Mo Stainless Steel Stockist in Mumbai, India",
     ],
     description:
-      "6Mo super-austenitic stainless — 254 SMO, SMO 654, AL-6XN, 904L, Alloy 926 — for seawater and high-chloride duty where 316L is not enough. From Mumbai.",
-    h1: "6Mo Stainless Steel Stockist in Mumbai — 254 SMO, AL-6XN, 904L",
+      "6Mo super-austenitic stainless (254 SMO, SMO 654, AL-6XN, 904L, Alloy 926) for seawater and high-chloride duty where 316L is not enough. From Mumbai.",
+    h1: "6Mo Stainless Steel Stockist in Mumbai: 254 SMO, AL-6XN, 904L",
   },
   "special-stainless": {
     titles: [
@@ -154,8 +154,8 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Special Stainless Steel Stockist in Mumbai, India",
     ],
     description:
-      "Alloy 20, 28, 31, 59, 253MA and 330 — heat- and corrosion-resistant stainless for furnace, kiln and aggressive chemical service. Supplied from Mumbai.",
-    h1: "Special Stainless Steel Stockist — Alloy 20, 253MA, 330 & More",
+      "Alloy 20, 28, 31, 59, 253MA and 330: heat and corrosion resistant stainless for furnace, kiln and aggressive chemical service. Supplied from Mumbai.",
+    h1: "Special Stainless Steel Stockist: Alloy 20, 253MA, 330 & More",
   },
   busbars: {
     titles: [
@@ -174,7 +174,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Metal Powders for Additive Manufacturing",
     ],
     description:
-      "Gas-atomised spherical powder for 3D printing: Ti-6Al-4V, CP titanium, Inconel 625 and 718, SS316L, CoCrMo, H13, MS1, AlSi10Mg. Five particle size cuts.",
+      "Gas and plasma atomised spherical powder for 3D printing: Ti-6Al-4V, CP titanium, Inconel 625 and 718, SS316L, CoCrMo, H13, MS1, AlSi10Mg.",
     h1: "Metal Powders for Additive Manufacturing",
   },
 };
@@ -303,8 +303,8 @@ export const PAGE_SEO = {
   products: {
     titles: ["Product Range: Nickel Alloys, Titanium, Duplex, Stainless", "Nickel Alloy, Titanium & Stainless Steel Products"],
     description:
-      "Pure nickel, Inconel, Incoloy, Monel, Hastelloy, Nimonic, titanium, stainless steel, duplex, super duplex, 6Mo, metal powder and busbars — from Mumbai stock.",
-    h1: "Nickel Alloys, Stainless Steel, Titanium & Busbars — Product Range",
+      "Pure nickel, Inconel, Incoloy, Monel, Hastelloy, Nimonic, titanium, stainless steel, duplex, super duplex, 6Mo, metal powder and busbars, from Mumbai stock.",
+    h1: "Nickel Alloys, Stainless Steel, Titanium & Busbars Product Range",
   },
   about: {
     titles: ["About Ramani Steel House | Metal Stockist in Mumbai Since 1974", "About Ramani Steel House | Metal Stockists Since 1974"],

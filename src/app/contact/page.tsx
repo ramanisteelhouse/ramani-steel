@@ -157,7 +157,7 @@ export default function ContactPage() {
               <Link href="/request-quote" className="font-semibold text-brand-700 hover:underline">
                 request a quote
               </Link>{" "}
-              instead — it asks for the details we need to quote quickly.
+              instead. It asks for the details we need to quote quickly.
             </p>
             <div className="mt-6">
               <QuoteForm kind="contact" compact />

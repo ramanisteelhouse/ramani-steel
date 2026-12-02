@@ -5,7 +5,7 @@ import {
   CATEGORIES, PRODUCTS, INDUSTRIES,
   type Category, type Product, type Industry,
 } from "./catalogue";
-import { CATEGORY_NAME_OVERRIDES, POWDER_DESIGNATIONS, PRODUCT_NAME_OVERRIDES } from "@/lib/powder-designations";
+import { CATEGORY_NAME_OVERRIDES, CATEGORY_SUMMARY_OVERRIDES, POWDER_DESIGNATIONS, PRODUCT_NAME_OVERRIDES } from "@/lib/powder-designations";
 
 /**
  * Read layer for published catalogue content.
@@ -55,8 +55,8 @@ function useFallback(): boolean {
   if (process.env.NODE_ENV === "production") {
     throw new Error(
       "Supabase is not configured. NEXT_PUBLIC_SUPABASE_URL and " +
-        "NEXT_PUBLIC_SUPABASE_ANON_KEY are required for a production build — " +
-        "the build-time catalogue fallback is development-only and must never " +
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY are required for a production build. " +
+        "The build-time catalogue fallback is development-only and must never " +
         "be served to buyers.",
     );
   }
@@ -128,8 +128,11 @@ function unreachableInDev(error: { message: string } | null): boolean {
 
 // --- Corrections applied to every row, whatever its source ------------------
 
-const fixCategory = <T extends Category>(c: T): T =>
-  CATEGORY_NAME_OVERRIDES[c.slug] ? { ...c, name: CATEGORY_NAME_OVERRIDES[c.slug] } : c;
+const fixCategory = <T extends Category>(c: T): T => ({
+  ...c,
+  name: CATEGORY_NAME_OVERRIDES[c.slug] ?? c.name,
+  summary: CATEGORY_SUMMARY_OVERRIDES[c.slug] ?? c.summary,
+});
 
 /** Powder names and UNS numbers follow powder-designations.ts. */
 const fixProduct = <T extends Product>(p: T): T => {

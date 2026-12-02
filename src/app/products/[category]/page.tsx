@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { CtaBand } from "@/components/cta-band";
+import { PowderTiles } from "@/components/powder-tiles";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import {
   ButtonLink, Card, Designation, Section, SectionHeading,
@@ -14,7 +15,7 @@ import {
   getCategories, getCategory, getProducts, getProductsByCategory, getSubcategories,
   productPath,
 } from "@/lib/data";
-import { categoryImage, categoryPhotos, photoCaption } from "@/lib/images";
+import { categoryImage, categoryPhotos, photoCaption, productPhotos } from "@/lib/images";
 import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT, POWDER_PSD, gradeSpec } from "@/lib/specs";
@@ -45,8 +46,15 @@ const POWDER_CROSSLINKS: Record<string, string[]> = {
 function describeCategory(summary: string): string {
   return summary.length >= 110
     ? summary
-    : `${summary} Stocked in Mumbai and cut to size — send the grade, size and quantity for a quote.`;
+    : `${summary} Stocked in Mumbai and cut to size. Send the grade, size and quantity for a quote.`;
 }
+
+/** The packs shown as photo tiles on the metal powder page. */
+const POWDER_TILES = [
+  { slug: "powder-ti64", name: "Ti-6Al-4V Grade 5", position: "50% 80%", text: "The most used titanium alloy, strong for its low weight. 5 kg packs." },
+  { slug: "powder-cocrmo", name: "CoCrMo", position: "50% 50%", text: "Cobalt-chrome-molybdenum to ASTM F75, with very high wear resistance. 5 kg bottles." },
+  { slug: "powder-inconel-718", name: "Inconel 718", position: "50% 50%", text: "A nickel superalloy that keeps its strength at high temperature. 10 kg packs." },
+];
 
 /**
  * Questions a powder buyer asks, answered from the particle size table and the
@@ -201,7 +209,7 @@ export default async function CategoryPage({ params }: Params) {
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div className="min-w-0">
+          <div className={isPowder ? "rise-in min-w-0" : "min-w-0"}>
             <SectionHeading
               as="h1"
               eyebrow={parent ? parent.name : "Product range"}
@@ -222,14 +230,14 @@ export default async function CategoryPage({ params }: Params) {
           {/* Our own stock, captioned by what it actually shows. */}
           {hero && (
             <figure className="overflow-hidden rounded-lg border border-line bg-surface">
-              <div className="relative aspect-4/3">
+              <div className={isPowder ? "settle-in relative aspect-video overflow-hidden" : "relative aspect-4/3"}>
                 <Image
                   src={hero.src}
                   alt={hero.alt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className={photos.scope === "packaged" ? "object-contain" : "object-cover"}
+                  className="object-cover"
                 />
               </div>
               {photos.scope !== "family" && (
@@ -241,6 +249,21 @@ export default async function CategoryPage({ params }: Params) {
           )}
         </div>
       </Section>
+
+      {isPowder && (
+        <Section tone="subtle" className="pt-0">
+          <h2 className="mb-5 text-2xl font-bold text-steel-900">Our powder packs</h2>
+          <PowderTiles
+            tiles={POWDER_TILES.map((tile) => ({
+              href: `/products/metal-powder/${tile.slug}`,
+              name: tile.name,
+              text: tile.text,
+              position: tile.position,
+              image: productPhotos(tile.slug, "metal-powder")!.images[0],
+            }))}
+          />
+        </Section>
+      )}
 
       {gallery.length > 0 && (
         <Section tone="subtle" className="pt-0">
@@ -279,7 +302,7 @@ export default async function CategoryPage({ params }: Params) {
             Metal powder particle size cuts and the process each suits
           </h2>
           <p className="mt-2 max-w-3xl text-muted">
-            Gas-atomised, spherical powder supplied in particle size cuts matched to the
+            Gas-atomised and plasma-atomised spherical powder, supplied in particle size cuts matched to the
             process. The pairing below is common additive-manufacturing practice; each
             grade&rsquo;s page gives the cuts on its own datasheet. Confirm the cut against
             your machine maker&rsquo;s parameters.
@@ -327,13 +350,13 @@ export default async function CategoryPage({ params }: Params) {
                       </Link>
                     </th>
                     <td className="designation border-b border-line px-4 py-3 text-ink">
-                      {powderDesignation(p.slug) ? unsText(powderDesignation(p.slug)!) : (p.uns ?? "—")}
+                      {powderDesignation(p.slug) ? unsText(powderDesignation(p.slug)!) : (p.uns ?? "None")}
                     </td>
                     <td className="designation border-b border-line px-4 py-3 text-ink">
-                      {powderDesignation(p.slug) ? astmText(p.slug, powderDesignation(p.slug)!) : "—"}
+                      {powderDesignation(p.slug) ? astmText(p.slug, powderDesignation(p.slug)!) : "None"}
                     </td>
                     <td className="designation border-b border-line px-4 py-3 text-ink">
-                      {powderDesignation(p.slug)?.other?.join(", ") ?? "—"}
+                      {powderDesignation(p.slug)?.other?.join(", ") ?? "None"}
                     </td>
                   </tr>
                 ))}
@@ -387,7 +410,7 @@ export default async function CategoryPage({ params }: Params) {
                 <span className="text-lg font-semibold text-steel-900">Titanium powder</span>
                 <span className="mt-1 text-sm text-muted">Additive manufacturing</span>
                 <span className="mt-3 text-sm leading-relaxed text-muted">
-                  Gas-atomised Ti-6Al-4V and CP Titanium Grade 2 powder, stocked in
+                  Gas-atomised and plasma-atomised Ti-6Al-4V and CP Titanium Grade 2 powder, stocked in
                   several particle size cuts.
                 </span>
                 <span className="mt-4 text-sm font-semibold text-brand-700">View titanium powder →</span>
@@ -449,10 +472,10 @@ export default async function CategoryPage({ params }: Params) {
                         </Link>
                       </th>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.uns}</td>
-                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.werkstoff ?? "—"}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.werkstoff ?? "None"}</td>
                       <td className="border-b border-line px-4 py-3 text-muted">{std.type}</td>
-                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.tensileMpa ?? "—"}</td>
-                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.yieldMpa ?? "—"}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.tensileMpa ?? "n/a"}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.yieldMpa ?? "n/a"}</td>
                       <td className="border-b border-line px-4 py-3 text-muted">{std.mechanical?.condition ?? std.noMechanicalReason ?? "Depends on heat treatment"}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.densityGcm3}</td>
                     </tr>
@@ -463,8 +486,8 @@ export default async function CategoryPage({ params }: Params) {
           </div>
 
           <CtaBand heading={`Not sure which ${category.name.toLowerCase()} grade fits?`}>
-            Send the service conditions — medium, temperature, pressure and the
-            standard you work to — and we will tell you which grades qualify and
+            Send the service conditions (medium, temperature, pressure and the
+            standard you work to) and we will tell you which grades qualify and
             what we hold.
           </CtaBand>
         </Section>
@@ -487,7 +510,7 @@ export default async function CategoryPage({ params }: Params) {
           <p className="mt-2 max-w-3xl text-muted">
             Nickel strip is punched to a centre distance, and that is what has to
             match your pack layout. Sizes below are formats we have produced.
-            Tooling outside this range can be made — send the drawing.
+            We can make tooling outside this range. Just send the drawing.
           </p>
 
           <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
@@ -619,7 +642,7 @@ export default async function CategoryPage({ params }: Params) {
 
       <Section>
         <h2 className="text-2xl font-bold text-steel-900">
-          {category.name} — frequently asked
+          Common questions about {category.name}
         </h2>
         <dl className="mt-6 max-w-3xl">
           {faqs.map((faq) => (

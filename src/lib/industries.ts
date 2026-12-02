@@ -46,12 +46,12 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
       {
         question: "Which alloys are suitable for sour service?",
         answer:
-          "Sour service is governed by NACE MR0175 / ISO 15156, which lists corrosion-resistant alloys together with the environmental limits each is qualified for — H₂S partial pressure, temperature, chloride content, pH and elemental sulphur. Duplex and super duplex stainless, Incoloy 825, Inconel 625 and Hastelloy C276 are all used, each within its own limits. Send us the service conditions and we will tell you which grades qualify.",
+          "Sour service is governed by NACE MR0175 / ISO 15156, which lists corrosion-resistant alloys together with the environmental limits each is qualified for: H₂S partial pressure, temperature, chloride content, pH and elemental sulphur. Duplex and super duplex stainless, Incoloy 825, Inconel 625 and Hastelloy C276 are all used, each within its own limits. Send us the service conditions and we will tell you which grades qualify.",
       },
       {
         question: "When should super duplex replace duplex 2205?",
         answer:
-          "When the chloride level and temperature exceed what 2205 can resist without pitting — seawater service is the common case. Super duplex grades such as UNS S32750 have a pitting resistance equivalent number above 40, against roughly 35 for 2205.",
+          "When the chloride level and temperature exceed what 2205 can resist without pitting. Seawater service is the common case. Super duplex grades such as UNS S32750 have a pitting resistance equivalent number above 40, against roughly 35 for 2205.",
       },
     ],
   },
@@ -161,7 +161,7 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
     titleSubject: "Automotive Alloys & Busbars",
     h1: "Materials for automotive and EV manufacturing",
     intro:
-      "Automotive buyers need consistent material at volume — stainless for exhaust and trim, high-strength alloys for performance components, and increasingly nickel and copper conductors for electric drivetrains.",
+      "Automotive buyers need consistent material at volume: stainless for exhaust and trim, high-strength alloys for performance components, and increasingly nickel and copper conductors for electric drivetrains.",
     keyGrades: [
       { slug: "stainless-steel-304", why: "Trim, fasteners and general components." },
       { slug: "copper-busbar", why: "Pack-level current paths in electric vehicles." },
@@ -234,7 +234,7 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
       {
         question: "When is nickel used instead of copper for an electrical conductor?",
         answer:
-          "Copper conducts far better, so it is the default for carrying current. Nickel is chosen where the conductor must be spot welded, resist corrosion at the joint or keep its properties at elevated temperature — cell interconnects in battery packs are the most common example.",
+          "Copper conducts far better, so it is the default for carrying current. Nickel is chosen where the conductor must be spot welded, resist corrosion at the joint or keep its properties at elevated temperature. Cell interconnects in battery packs are the most common example.",
       },
     ],
   },
