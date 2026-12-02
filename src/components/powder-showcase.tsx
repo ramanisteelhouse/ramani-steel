@@ -60,15 +60,15 @@ export function PowderShowcase({
   const [lead, ...rest] = images;
 
   return (
-    <figure className="mt-8 overflow-hidden rounded-lg border border-line bg-surface">
-      <div className={`grid ${lead ? "md:grid-cols-2" : ""}`}>
+    <figure className="@container mt-8 overflow-hidden rounded-lg border border-line bg-surface">
+      <div className={`grid ${lead ? "@xl:grid-cols-2" : ""}`}>
         {lead && (
-          <div className="min-w-0 border-b border-line bg-surface-subtle md:border-r md:border-b-0">
-            <a href={lead.src} target="_blank" rel="noopener" className="relative block aspect-4/5" aria-label={`Open the photograph: ${lead.alt}`}>
-              <Image src={lead.src} alt={lead.alt} fill priority sizes="(max-width: 768px) 100vw, 400px" className="object-contain" />
+          <div className="min-w-0 border-b border-line bg-surface-subtle @xl:border-r @xl:border-b-0">
+            <a href={lead.src} target="_blank" rel="noopener" className="relative mx-auto block aspect-4/5 w-full max-w-md" aria-label={`Open the photograph: ${lead.alt}`}>
+              <Image src={lead.src} alt={lead.alt} fill priority sizes="(max-width: 768px) 100vw, 448px" className="object-contain" />
             </a>
             {rest.length > 0 && (
-              <ul className="grid grid-cols-3 gap-px border-t border-line bg-line">
+              <ul className={`grid gap-px border-t border-line bg-line ${rest.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                 {rest.map((image) => (
                   <li key={image.src} className="relative aspect-square bg-surface-subtle">
                     <a href={image.src} target="_blank" rel="noopener" className="absolute inset-0" aria-label={`Open the photograph: ${image.alt}`}>
