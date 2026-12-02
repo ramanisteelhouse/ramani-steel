@@ -4,7 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { assetPath } from "@/lib/build-mode";
-import { loadSearchIndex, POPULAR_SEARCHES, searchItems, type SearchItem } from "@/lib/search";
+import {
+  loadSearchIndex,
+  loadSearchText,
+  POPULAR_SEARCHES,
+  searchItems,
+  searchText,
+  textHitHref,
+  type SearchItem,
+  type TextPage,
+} from "@/lib/search";
 
 /**
  * The search box that opens from the header.
@@ -23,6 +32,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
 
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<SearchItem[] | null>(null);
+  const [pages, setPages] = useState<TextPage[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [active, setActive] = useState(0);
 
@@ -37,12 +47,19 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
     loadSearchIndex(assetPath("/search-index.json"))
       .then((loaded) => !cancelled && setItems(loaded))
       .catch(() => !cancelled && setFailed(true));
+    loadSearchText(assetPath("/search-text.json")).then((loaded) => !cancelled && setPages(loaded));
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const results = useMemo(() => (items ? searchItems(items, query, 8) : []), [items, query]);
+  const results = useMemo(() => (items ? searchItems(items, query, 6) : []), [items, query]);
+  // Pages that mention the words, beyond the ones already listed by name.
+  const hits = useMemo(
+    () => (pages ? searchText(pages, query, results.map((r) => r.h), 6) : []),
+    [pages, query, results],
+  );
+  const total = results.length + hits.length;
 
   const open = (item: SearchItem) => {
     onClose();
@@ -52,14 +69,19 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActive((i) => Math.min(i + 1, results.length - 1));
+      setActive((i) => Math.min(i + 1, total - 1));
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
     } else if (event.key === "Enter") {
       event.preventDefault();
+      const hit = hits[active - results.length];
       if (results[active]) open(results[active]);
-      else if (query.trim()) {
+      else if (hit) {
+        onClose();
+        // A full load, so the browser scrolls to the word.
+        window.location.assign(assetPath(textHitHref(hit)));
+      } else if (query.trim()) {
         onClose();
         router.push(`/search/?q=${encodeURIComponent(query.trim())}`);
       }
@@ -83,9 +105,9 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
           ref={inputRef}
           type="search"
           role="combobox"
-          aria-expanded={results.length > 0}
+          aria-expanded={total > 0}
           aria-controls={listId}
-          aria-activedescendant={results[active] ? `${listId}-${active}` : undefined}
+          aria-activedescendant={active < total ? `${listId}-${active}` : undefined}
           aria-label="Search grades, materials and industries"
           placeholder="Search a grade, UNS number or material, e.g. Inconel 625"
           autoComplete="off"
@@ -132,10 +154,10 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
           </div>
         )}
 
-        {!failed && query.trim() && items && results.length === 0 && (
+        {!failed && query.trim() && items && pages && total === 0 && (
           <div className="px-3 py-6 text-sm text-muted">
             <p>
-              No match for <strong className="text-steel-900">{query}</strong>. Check the spelling, or send us the grade and we will confirm.
+              No page on this site mentions <strong className="text-steel-900">{query}</strong>. Check the spelling, or send us the grade and we will confirm.
             </p>
             <Link href="/request-quote" onClick={onClose} className="mt-3 inline-block font-semibold text-brand-700 hover:underline">
               Request a quote →
@@ -143,7 +165,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
           </div>
         )}
 
-        {results.length > 0 && (
+        {total > 0 && (
           <ul id={listId} role="listbox" aria-label="Search results">
             {results.map((item, i) => (
               <li
@@ -167,6 +189,22 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
                 </Link>
               </li>
             ))}
+            {hits.length > 0 && (
+              <li role="presentation" className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-steel-500">
+                Mentioned on these pages
+              </li>
+            )}
+            {hits.map((hit, n) => {
+              const i = results.length + n;
+              return (
+                <li key={hit.h} id={`${listId}-${i}`} role="option" aria-selected={i === active} onMouseMove={() => setActive(i)}>
+                  <a href={assetPath(textHitHref(hit))} onClick={onClose} tabIndex={-1} className={`block rounded-lg px-3 py-2.5 ${i === active ? "bg-brand-50" : ""}`}>
+                    <span className="block truncate font-semibold text-steel-900">{hit.n}</span>
+                    <span className="block truncate text-xs text-muted">{hit.snippet}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

@@ -31,6 +31,8 @@ import {
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PowderSections } from "@/components/powder-sections";
+import { PowderShowcase } from "@/components/powder-showcase";
+import { astmText, powderDesignation, unsText } from "@/lib/powder-designations";
 import { TrademarkNotice } from "@/components/trademark-notice";
 import { powderSheet } from "@/lib/powder-datasheets";
 import { gradeSpec } from "@/lib/specs";
@@ -326,14 +328,21 @@ export default async function ProductPage({ params }: Params) {
   const at = Math.max(0, siblings.findIndex((p) => p.slug === product.slug));
   const related = [...others.slice(at), ...others.slice(0, at)].slice(0, 6);
 
+  const designation = isPowder ? powderDesignation(product.slug) : null;
+
   const specs = [
     { label: "Grade", value: product.grade ?? product.name },
     ...(spec?.alsoKnownAs
       ? [{ label: "Also known as", value: <Designation>{spec.alsoKnownAs}</Designation> }]
       : []),
-    ...(product.uns
-      ? [{ label: "UNS designation", value: <Designation>{product.uns}</Designation> }]
-      : []),
+    ...(designation
+      ? [
+          { label: "UNS designation", value: <Designation>{unsText(designation)}</Designation> },
+          { label: "ASTM", value: <Designation>{astmText(product.slug, designation)}</Designation> },
+        ]
+      : product.uns
+        ? [{ label: "UNS designation", value: <Designation>{product.uns}</Designation> }]
+        : []),
     // Standards only appear where we know them for this grade; a generic list
     // across every grade would be a claim we cannot stand behind.
     ...(spec && spec.standards.length > 0
@@ -488,7 +497,16 @@ export default async function ProductPage({ params }: Params) {
               grade page says it is representative; it never implies it is this
               grade. See productPhotos in src/lib/images.ts.
             */}
-            {photos && photos.images.length > 0 && (
+            {isPowder && (
+              <PowderShowcase
+                slug={product.slug}
+                name={product.name}
+                grade={product.grade ?? product.name}
+                images={photos?.images ?? []}
+                caption={photos ? photoCaption(photos.scope, product.name) : null}
+              />
+            )}
+            {!isPowder && photos && photos.images.length > 0 && (
               <figure className="mt-8 overflow-hidden rounded-lg border border-line bg-surface">
                 <div className={`grid gap-px bg-line ${photos.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
                   {photos.images.map((image, i) => (

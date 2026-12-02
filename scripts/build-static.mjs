@@ -25,6 +25,7 @@ import { fileURLToPath } from "node:url";
 
 import { LEGACY_REDIRECTS } from "../src/lib/redirects.ts";
 import { cloudflareHeadersFile } from "../src/lib/security-headers.ts";
+import { writeSearchText } from "./build-search-text.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const mode = process.argv[2] ?? "production";
@@ -194,5 +195,8 @@ if (supabaseOrigins.length === 0) {
 }
 writeFileSync(join(out, "_headers"), cloudflareHeadersFile({ supabaseOrigin: supabaseOrigins[0] }));
 console.log(`  wrote _headers (connect-src: ${supabaseOrigins[0] ?? "https://*.supabase.co"})`);
+
+const searchText = writeSearchText(out, join(root, "public"));
+console.log(`  wrote search-text.json (${searchText.pages} pages, ${searchText.kb} KB before compression)`);
 
 console.log("\nDone. The folder to publish is: out/\n");

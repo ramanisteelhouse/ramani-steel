@@ -5,6 +5,7 @@ import {
   CATEGORIES, PRODUCTS, INDUSTRIES,
   type Category, type Product, type Industry,
 } from "./catalogue";
+import { CATEGORY_NAME_OVERRIDES, POWDER_DESIGNATIONS, PRODUCT_NAME_OVERRIDES } from "@/lib/powder-designations";
 
 /**
  * Read layer for published catalogue content.
@@ -125,13 +126,25 @@ function unreachableInDev(error: { message: string } | null): boolean {
   return true;
 }
 
+// --- Corrections applied to every row, whatever its source ------------------
+
+const fixCategory = <T extends Category>(c: T): T =>
+  CATEGORY_NAME_OVERRIDES[c.slug] ? { ...c, name: CATEGORY_NAME_OVERRIDES[c.slug] } : c;
+
+/** Powder names and UNS numbers follow powder-designations.ts. */
+const fixProduct = <T extends Product>(p: T): T => {
+  const name = PRODUCT_NAME_OVERRIDES[p.slug] ?? p.name;
+  const designation = POWDER_DESIGNATIONS[p.slug];
+  return { ...p, name, uns: designation ? designation.uns : p.uns };
+};
+
 // --- Categories ------------------------------------------------------------
 
 export const getCategories = cache(async (): Promise<Category[]> => {
   // Fallback rows carry no real edit history — updatedAt: null, so the sitemap
   // falls back to build time only for them, never fabricating a change date.
   const fallback = () =>
-    [...CATEGORIES].sort(byOrder).map((c) => ({ ...c, updatedAt: null }));
+    [...CATEGORIES].sort(byOrder).map((c) => fixCategory({ ...c, updatedAt: null }));
   if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
@@ -152,6 +165,7 @@ export const getCategories = cache(async (): Promise<Category[]> => {
       sortOrder: (r.sort_order as number) ?? 0,
       updatedAt: (r.updated_at as string) ?? null,
     }))
+    .map(fixCategory)
     .sort(byOrder);
 });
 
@@ -179,7 +193,7 @@ export const getSubcategories = cache(
 
 export const getProducts = cache(async (): Promise<Product[]> => {
   const fallback = () =>
-    [...PRODUCTS].sort(byOrder).map((p) => ({ ...p, updatedAt: null }));
+    [...PRODUCTS].sort(byOrder).map((p) => fixProduct({ ...p, updatedAt: null }));
   if (useFallback()) return fallback();
   const db = getPublicClient()!;
 
@@ -204,6 +218,7 @@ export const getProducts = cache(async (): Promise<Product[]> => {
       sortOrder: (r.sort_order as number) ?? 0,
       updatedAt: (r.updated_at as string) ?? null,
     }))
+    .map(fixProduct)
     .sort(byOrder);
 });
 

@@ -109,6 +109,70 @@ export function loadSearchIndex(url: string): Promise<SearchItem[]> {
   return indexPromise;
 }
 
+/**
+ * Full-text search: any word that appears in the text of any page.
+ *
+ * The names-and-numbers index above stays the first answer; this catches everything
+ * else ("annealed", "QR code", "heat exchanger"). Its file is the text of every
+ * page, written by the build (scripts/build-search-text.mjs) and fetched only when
+ * search is opened.
+ */
+export type TextPage = { h: string; n: string; x: string };
+export type TextHit = { h: string; n: string; snippet: string; word: string };
+
+const preparedText = new WeakMap<TextPage[], { page: TextPage; text: string; title: string }[]>();
+
+export function searchText(pages: TextPage[], query: string, skip: string[] = [], limit = 6): TextHit[] {
+  const q = normalise(query);
+  if (q.length < 2) return [];
+  const words = q.split(" ");
+  let prepared = preparedText.get(pages);
+  if (!prepared) {
+    prepared = pages.map((page) => ({ page, text: ` ${normalise(page.x)} `, title: ` ${normalise(page.n)} ` }));
+    preparedText.set(pages, prepared);
+  }
+  const trim = (path: string) => path.replace(/\/+$/, "") || "/";
+  const skipped = new Set(skip.map(trim));
+  // Short words must start a word ("ti" should not match "station").
+  const needle = (word: string) => (word.length < 3 ? ` ${word}` : word);
+
+  const scored: { hit: TextHit; score: number }[] = [];
+  for (const { page, text, title } of prepared) {
+    if (skipped.has(trim(page.h))) continue;
+    if (!words.every((w) => text.includes(needle(w)) || title.includes(needle(w)))) continue;
+
+    let score = text.includes(q) ? 20 : 0;
+    for (const w of words) {
+      if (title.includes(needle(w))) score += 30;
+      score += Math.min(text.split(needle(w)).length - 1, 10);
+    }
+
+    const lower = page.x.toLowerCase();
+    const typed = query.trim().toLowerCase();
+    const word = [typed, ...words].find((w) => lower.includes(w)) ?? words[0];
+    const at = Math.max(lower.indexOf(word), 0);
+    const from = Math.max(at - 60, 0);
+    const snippet = `${from > 0 ? "…" : ""}${page.x.slice(from, at + word.length + 80).trim()}…`;
+    scored.push({ hit: { h: page.h, n: page.n, snippet, word: page.x.slice(at, at + word.length) }, score });
+  }
+  return scored.sort((a, b) => b.score - a.score).slice(0, limit).map((s) => s.hit);
+}
+
+let textPromise: Promise<TextPage[]> | null = null;
+/** Resolves to an empty list if the file is missing, so name search still works. */
+export function loadSearchText(url: string): Promise<TextPage[]> {
+  textPromise ??= fetch(url)
+    .then((response) => (response.ok ? (response.json() as Promise<TextPage[]>) : []))
+    .catch(() => {
+      textPromise = null;
+      return [];
+    });
+  return textPromise;
+}
+
+/** The address that opens a page scrolled to the matched word, where the browser supports it. */
+export const textHitHref = (hit: TextHit) => `${hit.h}#:~:text=${encodeURIComponent(hit.word).replace(/-/g, "%2D")}`;
+
 /** Searches worth showing before anything is typed. */
 export const POPULAR_SEARCHES = [
   "Inconel 625",

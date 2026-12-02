@@ -63,10 +63,10 @@ export function securityHeaders(options: Parameters<typeof buildCsp>[0] = {}): H
 /**
  * The body of a Cloudflare Pages `_headers` file.
  *
- * The second and third blocks keep Cloudflare's temporary addresses
- * (<project>.pages.dev and each deployment's <id>.<project>.pages.dev) out of Google,
- * so the real site is never competing with its own test copy. They match by host,
- * so www.ramanisteel.com is untouched.
+ * The extra blocks keep Cloudflare's temporary addresses (anything.pages.dev and
+ * anything.workers.dev, including each deployment's own subdomain) out of Google, so
+ * the real site is never competing with its own test copy. They match by host, so
+ * www.ramanisteel.com is untouched.
  */
 export function cloudflareHeadersFile(options: Parameters<typeof buildCsp>[0] = {}): string {
   const block = (pairs: HeaderPair[]) => pairs.map((h) => `  ${h.key}: ${h.value}`).join("\n");
@@ -75,10 +75,10 @@ export function cloudflareHeadersFile(options: Parameters<typeof buildCsp>[0] = 
     "/*",
     block(securityHeaders(options)),
     "",
-    "https://:project.pages.dev/*",
+    "https://*.pages.dev/*",
     "  X-Robots-Tag: noindex, nofollow",
     "",
-    "https://:version.:project.pages.dev/*",
+    "https://*.workers.dev/*",
     "  X-Robots-Tag: noindex, nofollow",
     "",
   ].join("\n");

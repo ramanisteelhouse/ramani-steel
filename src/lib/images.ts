@@ -422,25 +422,31 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "titanium-grade-4": [grade("titanium-grade-4", 1, "Grade 4 titanium sheets stacked, the grade written on each")],
   "titanium-grade-5": [grade("titanium-grade-5", 1, "Grade 5 titanium round bars, ground bright")],
   "titanium-grade-7": [grade("titanium-grade-7", 1, "Grade 7 titanium round bar with its end marked Gr 7")],
-  // Photographs of our own labelled containers (see scripts/import-powder-photos.mjs).
-  // These come first so the Metal Powder category page leads with real packs.
-  "powder-cocrmo": [
-    named("cocrmo-53-15-cobalt-chrome-powder-three-5kg-bottles", "Three 5 kg bottles of CoCrMo-53/15 spherical cobalt alloy powder with Ramani Steel House labels"),
-    named("cocrmo-53-15-cobalt-chrome-powder-5kg-bottle-front-label", "A 5 kg bottle of CoCrMo-53/15 spherical cobalt alloy powder, front label"),
-    named("cocrmo-53-15-cobalt-chrome-powder-bottle-back-label", "Back label of a 5 kg CoCrMo-53/15 powder bottle, with the handling warning and QR code"),
-    named("cocrmo-53-15-cobalt-chrome-powder-bottle-qr-label", "A 5 kg bottle of CoCrMo-53/15 powder turned to show its warning label and QR code"),
-  ],
+  // Photographs of our own labelled packs (see scripts/import-powder-photos.mjs),
+  // shown whole so the label stays readable. The first of each leads.
   "powder-ti64": [
-    named("ti64-53-15-titanium-alloy-powder-5kg-container", "A 5 kg container of Ti64-53/15 spherical titanium alloy powder, Ti-6Al-4V, with its Ramani Steel House label"),
-    named("ti64-53-15-titanium-alloy-powder-container-label", "Ti64-53/15 titanium alloy powder container, front label"),
-    named("ti64-53-15-titanium-alloy-powder-container-back-label", "Back label of a 5 kg Ti64-53/15 powder container, with the handling warning and QR code"),
-    named("ti64-53-15-titanium-alloy-powder-5kg-container-handle", "A 5 kg Ti64-53/15 powder container with its handle, seen from the back label side"),
+    named("ti64-powder-5kg-pack-front-label", "Ti64-53/15 spherical titanium alloy powder, Ti-6Al-4V, in a 5 kg pack with its Ramani Steel House label"),
+    named("ti64-powder-5kg-pack-label-close", "Front label of the Ti64-53/15 powder pack showing product number, particle size and lot"),
+    named("ti64-powder-5kg-pack-warning-label", "Side of the 5 kg Ti64-53/15 powder pack with the handling warning and QR code"),
+  ],
+  "powder-cocrmo": [
+    named("cocrmo-powder-5kg-bottle-front", "A 5 kg bottle of CoCrMo-53/15 spherical cobalt alloy powder, front label"),
+    named("cocrmo-powder-three-5kg-bottles", "Three 5 kg bottles of CoCrMo-53/15 powder with Ramani Steel House labels"),
+    named("cocrmo-powder-5kg-bottle-warning-label", "Back of a 5 kg CoCrMo-53/15 powder bottle with the handling warning and QR code"),
+  ],
+  "powder-ss316l": [
+    named("ss316l-powder-25kg-pail-front", "A 25 kg pail of SS316L-53/15 spherical steel alloy powder with its Ramani Steel House label"),
+    named("ss316l-powder-25kg-pail-front-and-back", "Front and back of the 25 kg SS316L powder pail"),
+    named("ss316l-powder-label-detail", "SS316L-53/15 powder label showing product number, particle size, lot and net quantity"),
+  ],
+  "powder-inconel-718": [
+    named("inconel-718-powder-10kg-pack-front", "A 10 kg pack of Inconel 718 spherical alloy powder with a Ramani Steel House label"),
+    named("inconel-718-powder-10kg-packs", "Four 10 kg packs of Inconel 718 powder"),
   ],
   "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder for additive manufacturing, illustrative image")],
   "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder for additive manufacturing, illustrative image")],
   "powder-h13": [grade("powder-h13", 1, "H13 tool steel metal powder for additive manufacturing, illustrative image")],
   "powder-inconel-625": [grade("powder-inconel-625", 1, "Inconel 625 nickel alloy metal powder for additive manufacturing, illustrative image")],
-  "powder-inconel-718": [grade("powder-inconel-718", 1, "Inconel 718 nickel alloy metal powder for additive manufacturing, illustrative image")],
   "powder-ms1": [grade("powder-ms1", 1, "MS1 maraging steel metal powder for additive manufacturing, illustrative image")],
 };
 
@@ -509,7 +515,7 @@ export type PhotoSet = { images: ProductImage[]; scope: PhotoScope };
 const isPowder = (slug: string) => slug.startsWith("powder-");
 
 /** Powders shown as photographs of our own packs; the rest are still styled images. */
-const PACKED_POWDERS = new Set(["powder-cocrmo", "powder-ti64"]);
+const PACKED_POWDERS = new Set(["powder-ti64", "powder-cocrmo", "powder-ss316l", "powder-inconel-718"]);
 
 /**
  * Photographs for a product page, most specific first.
@@ -537,11 +543,10 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
 /** Photographs for a category page: its own, its parent's, or general stock. */
 export function categoryPhotos(slug: string): PhotoSet {
   if (slug === "metal-powder") {
-    // The 5 kg bottle photographs lead, taken in turn from each packed powder
-    // (CoCrMo, Ti64, CoCrMo again). With none, the styled images stand in.
-    const packed = [...PACKED_POWDERS].map((key) => GRADE_IMAGES[key] ?? []);
-    const bottles = [0, 1].flatMap((n) => packed.map((imgs) => imgs[n]).filter(Boolean));
-    if (bottles.length >= 3) return { images: bottles.slice(0, 3).map(based), scope: "packaged" };
+    // One pack photograph from each packed powder: one hero and three below. With fewer,
+    // the styled images stand in.
+    const packs = [...PACKED_POWDERS].map((key) => GRADE_IMAGES[key]?.[0]).filter((i): i is ProductImage => Boolean(i));
+    if (packs.length >= 3) return { images: packs.slice(0, 4).map(based), scope: "packaged" };
     const styled = Object.entries(GRADE_IMAGES)
       .filter(([key]) => isPowder(key))
       .map(([, imgs]) => imgs[0]);
@@ -566,7 +571,7 @@ export function photoCaption(scope: PhotoScope, subject: string): string {
     case "stock":
       return "Illustrative image. A photograph of this material is not yet available.";
     case "packaged":
-      return `${subject}, packed and labelled in our own containers.`;
+      return `${subject}: pack photographs. Lot numbers change with every batch.`;
     case "illustrative":
       return "Illustrative image.";
   }

@@ -169,13 +169,13 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
   },
   "metal-powder": {
     titles: [
-      "Metal Powder for 3D Printing Supplier in Mumbai, India",
+      "Metal Powders for Additive Manufacturing, Mumbai",
       "Metal Powder for Additive Manufacturing, Mumbai",
-      "Metal Powder for AM Supplier in India",
+      "Metal Powders for Additive Manufacturing",
     ],
     description:
       "Gas-atomised spherical powder for 3D printing: Ti-6Al-4V, CP titanium, Inconel 625 and 718, SS316L, CoCrMo, H13, MS1, AlSi10Mg. Five particle size cuts.",
-    h1: "Metal Powder for Additive Manufacturing — Titanium, Inconel, SS316L & More",
+    h1: "Metal Powders for Additive Manufacturing — Titanium, Inconel, SS316L & More",
   },
 };
 

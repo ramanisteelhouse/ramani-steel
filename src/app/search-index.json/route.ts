@@ -1,4 +1,5 @@
 import { getCategories, getIndustries, getProducts, productPath } from "@/lib/data";
+import { POWDER_PACKS, powderDesignation } from "@/lib/powder-designations";
 import type { SearchItem } from "@/lib/search";
 import { gradeSpec } from "@/lib/specs";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
@@ -25,12 +26,17 @@ export async function GET() {
   const items: SearchItem[] = [
     ...products.map((p): SearchItem => {
       const aka = gradeSpec(p.slug)?.alsoKnownAs;
+      const powder = powderDesignation(p.slug);
+      const pack = POWDER_PACKS[p.slug];
+      const extra = powder
+        ? [...powder.astm, ...(powder.other ?? []), powder.shape, "metal powder additive manufacturing 3d printing", pack?.lot, pack?.productNo]
+        : [];
       return {
         t: "Grade",
         n: p.name,
         h: productPath(p),
         s: [p.uns && `UNS ${p.uns}`, familyName.get(p.categorySlug)].filter(Boolean).join(" · "),
-        k: [p.grade, p.uns, aka, p.slug.replace(/-/g, " ")].filter(Boolean).join(" "),
+        k: [p.grade, p.uns, aka, p.slug.replace(/-/g, " "), ...extra].filter(Boolean).join(" "),
       };
     }),
     ...categories.map((c): SearchItem => ({

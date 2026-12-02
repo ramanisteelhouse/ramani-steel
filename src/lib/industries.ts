@@ -139,7 +139,7 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
       { slug: "titanium-grade-2", why: "Commercially pure titanium for dental and other lower-strength implant components." },
       { slug: "powder-cpti-gr2", why: "Grade 1 and Grade 2 commercially pure titanium powder (ASTM F67) where an unalloyed surface is wanted." },
       { slug: "powder-cocrmo", why: "Cobalt-chrome-molybdenum powder to ASTM F75, for joint-bearing surfaces and dental frameworks." },
-      { slug: "powder-cocrwmo", why: "Dental cobalt-chrome alloy powder, ISO 22674 Type 5, for crowns, bridges and partial denture frameworks." },
+      { slug: "powder-cocrwmo", why: "Cobalt-chrome-tungsten-molybdenum alloy powder, ISO 22674 Type 5, for crowns, bridges and partial denture frameworks." },
       { slug: "stainless-steel-316l", why: "Surgical instruments and non-implant devices." },
     ],
     imageSets: ["titanium", "stainless-steel"],

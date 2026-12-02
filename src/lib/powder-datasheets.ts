@@ -396,7 +396,7 @@ export const POWDER_SHEETS: Record<string, PowderSheet> = {
 
   "powder-cocrwmo": {
     docId: "RSH-DS-COCRWMO-1553",
-    title: "CoCrWMo Spherical Powder, Dental Alloy, 15 – 53 µm",
+    title: "CoCrWMo Spherical Powder, 15 – 53 µm",
     identifiers: [
       ["Classification", "ISO 22674 Type 5"],
       ["Nickel", "0.10 wt % max"],
@@ -425,7 +425,7 @@ export const POWDER_SHEETS: Record<string, PowderSheet> = {
 
   "powder-cocrw": {
     docId: "RSH-DS-COCRW",
-    title: "CoCrW Spherical Powder, Dental Alloy",
+    title: "CoCrW Spherical Powder",
     identifiers: [
       ["Classification", "ISO 22674 Type 5"],
       ["Nickel", "0.10 wt % max"],

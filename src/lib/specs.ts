@@ -1128,17 +1128,17 @@ const POWDERS: Record<string, PowderInfo> = {
     uses: [["Medical & dental", "Crowns, bridges, and joint-bearing surfaces."], ["Aerospace", "Wear-resistant hot-section components."]],
   },
   "powder-cocrwmo": {
-    label: "CoCrWMo dental alloy",
+    label: "CoCrWMo",
     family: "Cobalt",
     standards: ["ISO 22674"],
-    character: "Cobalt-chrome-tungsten-molybdenum dental alloy powder, classified ISO 22674 Type 5, with nickel held to 0.10 % maximum.",
+    character: "Cobalt-chrome-tungsten-molybdenum alloy powder, classified ISO 22674 Type 5, with nickel held to 0.10 % maximum.",
     uses: [["Dental", "Crowns, bridges and partial denture frameworks."]],
   },
   "powder-cocrw": {
-    label: "CoCrW dental alloy",
+    label: "CoCrW",
     family: "Cobalt",
     standards: ["ISO 22674"],
-    character: "Cobalt-chrome-tungsten dental alloy powder, classified ISO 22674 Type 5, with nickel held to 0.10 % maximum and beryllium to 0.0001 %. Supplied in two fine laser powder bed fusion cuts.",
+    character: "Cobalt-chrome-tungsten alloy powder, classified ISO 22674 Type 5, with nickel held to 0.10 % maximum and beryllium to 0.0001 %. Supplied in two fine laser powder bed fusion cuts.",
     uses: [["Dental", "Dental restorations."]],
   },
   "powder-alsi10mg": {

@@ -43,7 +43,7 @@ export type SiteMenu = {
 const FAMILY_LABEL: Record<string, string> = {
   "nickel-alloys": "Nickel Alloys & Super Alloys",
   "titanium": "Titanium & Alloys",
-  "metal-powder": "Metal Powder for 3D Printing",
+  "metal-powder": "Metal Powders for Additive Manufacturing",
 };
 
 export async function buildMenu(): Promise<SiteMenu> {
@@ -114,7 +114,7 @@ export async function buildMenu(): Promise<SiteMenu> {
     services: [
       { label: "Cut to size and processing", href: "/infrastructure", note: "Laser, waterjet, slitting, shearing, stamping" },
       { label: "Busbars and nickel strip", href: "/products/busbars", note: "Made in-house to your cell layout" },
-      { label: "Metal powder for 3D printing", href: "/products/metal-powder", note: "Datasheets for every grade" },
+      { label: "Metal Powders for Additive Manufacturing", href: "/products/metal-powder", note: "Datasheets for every grade" },
       { label: "Request a quote", href: "/request-quote", note: "Grade, form and quantity" },
       { label: "Download the brochure", href: "/brochure" },
     ],

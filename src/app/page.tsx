@@ -124,7 +124,7 @@ const RANGE: { slug: string; name: string; grades: string; mark?: string }[] = [
   },
   {
     slug: "metal-powder",
-    name: "Metal Powder for 3D Printing",
+    name: "Metal Powders for Additive Manufacturing",
     grades: "Inconel 625, 718 · Ti-6Al-4V Grade 5 and 23 ELI · CoCrMo · AlSi10Mg · 316L, 17-4PH, 15-5PH · H13 · MS1",
   },
 ];

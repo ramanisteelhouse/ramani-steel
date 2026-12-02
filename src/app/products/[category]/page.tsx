@@ -15,6 +15,7 @@ import {
   productPath,
 } from "@/lib/data";
 import { categoryImage, categoryPhotos, photoCaption } from "@/lib/images";
+import { astmText, powderDesignation, unsText } from "@/lib/powder-designations";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT, POWDER_PSD, gradeSpec } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph } from "@/lib/seo";
@@ -74,7 +75,7 @@ function powderFaqs(): { question: string; answer: string }[] {
     },
     {
       question: "How is the metal powder packed?",
-      answer: "Our Ti-6Al-4V and CoCrMo powders are packed in labelled 5 kg containers showing the grade, particle size cut and lot. Ask us for the pack size of any other alloy.",
+      answer: "Packs are labelled with the grade, particle size cut and lot. Ti-6Al-4V and CoCrMo are packed in 5 kg containers, Inconel 718 in 10 kg and SS316L in 25 kg pails. Ask us for the pack size of any other alloy.",
     },
   ];
 }
@@ -225,7 +226,7 @@ export default async function CategoryPage({ params }: Params) {
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className={photos.scope === "packaged" ? "object-contain" : "object-cover"}
                 />
               </div>
               {photos.scope !== "family" && (
@@ -252,7 +253,7 @@ export default async function CategoryPage({ params }: Params) {
                   alt={image.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, 33vw"
-                  className="object-cover"
+                  className={photos.scope === "packaged" ? "object-contain" : "object-cover"}
                 />
               </figure>
             ))}
@@ -304,13 +305,14 @@ export default async function CategoryPage({ params }: Params) {
             Metal powder alloys and the standard each is supplied to
           </h2>
           <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
-            <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
-              <caption className="sr-only">Metal powder alloys with UNS number and governing standard</caption>
+            <table className="w-full min-w-[52rem] border-collapse text-left text-sm">
+              <caption className="sr-only">Metal powder alloys with UNS number, ASTM specification and other standards</caption>
               <thead>
                 <tr className="border-b border-line bg-surface-subtle">
                   <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Powder</th>
                   <th scope="col" className="px-4 py-3 font-semibold text-steel-800">UNS</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Standard</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">ASTM</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Other standards</th>
                 </tr>
               </thead>
               <tbody>
@@ -321,9 +323,14 @@ export default async function CategoryPage({ params }: Params) {
                         {p.name}
                       </Link>
                     </th>
-                    <td className="designation border-b border-line px-4 py-3 text-ink">{p.uns ?? "—"}</td>
                     <td className="designation border-b border-line px-4 py-3 text-ink">
-                      {gradeSpec(p.slug)?.standards?.join(", ") ?? "—"}
+                      {powderDesignation(p.slug) ? unsText(powderDesignation(p.slug)!) : (p.uns ?? "—")}
+                    </td>
+                    <td className="designation border-b border-line px-4 py-3 text-ink">
+                      {powderDesignation(p.slug) ? astmText(p.slug, powderDesignation(p.slug)!) : "—"}
+                    </td>
+                    <td className="designation border-b border-line px-4 py-3 text-ink">
+                      {powderDesignation(p.slug)?.other?.join(", ") ?? "—"}
                     </td>
                   </tr>
                 ))}

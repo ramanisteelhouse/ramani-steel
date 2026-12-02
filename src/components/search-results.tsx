@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { assetPath } from "@/lib/build-mode";
-import { loadSearchIndex, POPULAR_SEARCHES, searchItems, type SearchItem } from "@/lib/search";
+import {
+  loadSearchIndex,
+  loadSearchText,
+  POPULAR_SEARCHES,
+  searchItems,
+  searchText,
+  textHitHref,
+  type SearchItem,
+  type TextPage,
+} from "@/lib/search";
 
 /**
  * The /search page: the same search as the header box, with a full-width results
@@ -14,14 +23,21 @@ import { loadSearchIndex, POPULAR_SEARCHES, searchItems, type SearchItem } from 
 export function SearchResults() {
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<SearchItem[] | null>(null);
+  const [pages, setPages] = useState<TextPage[] | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setQuery(new URLSearchParams(window.location.search).get("q") ?? "");
     loadSearchIndex(assetPath("/search-index.json")).then(setItems).catch(() => setFailed(true));
+    loadSearchText(assetPath("/search-text.json")).then(setPages);
   }, []);
 
   const results = useMemo(() => (items ? searchItems(items, query, 40) : []), [items, query]);
+  const hits = useMemo(
+    () => (pages ? searchText(pages, query, results.map((r) => r.h), 200) : []),
+    [pages, query, results],
+  );
+  const total = results.length + hits.length;
 
   const update = (value: string) => {
     setQuery(value);
@@ -66,9 +82,9 @@ export function SearchResults() {
         </div>
       )}
 
-      {query.trim() && items && (
+      {query.trim() && items && pages && (
         <p className="mt-6 text-sm text-muted" aria-live="polite">
-          {results.length === 0 ? "No results" : `${results.length} result${results.length === 1 ? "" : "s"}`} for <strong className="text-steel-900">{query.trim()}</strong>
+          {total === 0 ? "No results" : `${total} result${total === 1 ? "" : "s"}`} for <strong className="text-steel-900">{query.trim()}</strong>
         </p>
       )}
 
@@ -88,7 +104,23 @@ export function SearchResults() {
         </ul>
       )}
 
-      {query.trim() && items && results.length === 0 && (
+      {hits.length > 0 && (
+        <>
+          <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-muted">Mentioned on these pages</h2>
+          <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
+            {hits.map((hit) => (
+              <li key={hit.h}>
+                <a href={assetPath(textHitHref(hit))} className="block px-4 py-3.5 hover:bg-brand-50">
+                  <span className="block font-semibold text-steel-900">{hit.n}</span>
+                  <span className="mt-0.5 block text-sm text-muted">{hit.snippet}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {query.trim() && items && pages && total === 0 && (
         <p className="mt-4 text-muted">
           Nothing matches that. Send us the grade and we will confirm what we hold:{" "}
           <Link href="/request-quote" className="font-semibold text-brand-700 underline">request a quote</Link>.
