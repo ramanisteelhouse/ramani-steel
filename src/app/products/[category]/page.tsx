@@ -15,7 +15,7 @@ import {
   productPath,
 } from "@/lib/data";
 import { categoryImage, categoryPhotos, photoCaption } from "@/lib/images";
-import { astmText, powderDesignation, unsText } from "@/lib/powder-designations";
+import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT, POWDER_PSD, gradeSpec } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph } from "@/lib/seo";
@@ -98,14 +98,17 @@ function categoryFaqs(
       answer: `We supply ${grades.map((g) => g.name).join(", ")}. Each grade has its own page with the specification, chemistry and available forms.`,
     });
   }
+  const powder = slug === "metal-powder";
   faqs.push(
     {
       question: `In what forms can I buy ${lower}?`,
-      answer: `We supply ${PRODUCT_FORMS.join(", ").toLowerCase()}, subject to grade and current stock. Cutting is available by ${PROCESSING.join(", ").toLowerCase()}.`,
+      answer: powder
+        ? "As powder in particle size cuts matched to the process, packed and labelled, with a batch Certificate of Analysis. The alumina grade is a nanopowder."
+        : `We supply ${PRODUCT_FORMS.join(", ").toLowerCase()}, subject to grade and current stock. Cutting is available by ${PROCESSING.join(", ").toLowerCase()}.`,
     },
     {
       question: `How do I get a price for ${lower}?`,
-      answer: "Send the grade, form, size and quantity through the quote form, or call the sales desk. We confirm availability and price against that requirement.",
+      answer: `Send the grade, ${powder ? "particle size cut" : "form, size"} and quantity through the quote form, or call the sales desk. We confirm availability and price against that requirement.`,
     },
     {
       question: `Where is ${lower} supplied from?`,
@@ -559,8 +562,9 @@ export default async function CategoryPage({ params }: Params) {
           {category.name} grades we supply
         </h2>
         <p className="mt-2 max-w-3xl text-muted">
-          Supplied in {PRODUCT_FORMS.join(", ").toLowerCase()}, subject to grade and
-          current stock.
+          {isPowder
+            ? "Supplied as powder in particle size cuts to suit your process, subject to grade and current stock."
+            : `Supplied in ${PRODUCT_FORMS.join(", ").toLowerCase()}, subject to grade and current stock.`}
         </p>
 
         {products.length === 0 ? (
@@ -580,7 +584,7 @@ export default async function CategoryPage({ params }: Params) {
                   className="flex items-center justify-between gap-3 rounded-md border border-line px-4 py-3 text-sm transition-colors hover:border-brand-300 hover:bg-brand-50/40"
                 >
                   <span className="font-medium text-steel-900">{product.name}</span>
-                  {product.uns && <Designation>{product.uns}</Designation>}
+                  {unsBadge(product.slug, product.uns) && <Designation>{unsBadge(product.slug, product.uns)}</Designation>}
                 </Link>
               </li>
             ))}
@@ -603,12 +607,13 @@ export default async function CategoryPage({ params }: Params) {
         )}
 
         <CtaBand
-          heading="Tell us the grade, size and quantity"
+          heading={isPowder ? "Tell us the grade, particle size and quantity" : "Tell us the grade, size and quantity"}
           action="Get a quote"
           href="#enquire"
         >
-          Ex-stock and against order, cut to size, despatched from Mumbai across
-          India and exported worldwide.
+          {isPowder
+            ? "Ex-stock and against order, despatched from Mumbai across India and exported worldwide."
+            : "Ex-stock and against order, cut to size, despatched from Mumbai across India and exported worldwide."}
         </CtaBand>
       </Section>
 

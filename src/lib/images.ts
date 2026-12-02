@@ -331,7 +331,7 @@ export function productImage(
  */
 import { industryProfile } from "@/lib/industries";
 
-export type PhotoScope = "grade" | "packaged" | "family" | "stock" | "illustrative";
+export type PhotoScope = "grade" | "packaged" | "representative" | "family" | "stock" | "illustrative";
 
 /**
  * A grade photograph, as a plain path in public/.
@@ -444,10 +444,6 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
     named("inconel-718-powder-10kg-packs", "Four 10 kg packs of Inconel 718 powder"),
   ],
   "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder for additive manufacturing, illustrative image")],
-  "powder-cpti-gr2": [grade("powder-cpti-gr2", 1, "Commercially pure titanium Grade 2 metal powder for additive manufacturing, illustrative image")],
-  "powder-h13": [grade("powder-h13", 1, "H13 tool steel metal powder for additive manufacturing, illustrative image")],
-  "powder-inconel-625": [grade("powder-inconel-625", 1, "Inconel 625 nickel alloy metal powder for additive manufacturing, illustrative image")],
-  "powder-ms1": [grade("powder-ms1", 1, "MS1 maraging steel metal powder for additive manufacturing, illustrative image")],
 };
 
 /**
@@ -510,12 +506,23 @@ export const SITE_PHOTOS = {
   },
 } satisfies Record<string, ProductImage>;
 
-export type PhotoSet = { images: ProductImage[]; scope: PhotoScope };
+export type PhotoSet = { images: ProductImage[]; scope: PhotoScope; /** Whose pack a representative photograph shows. */ of?: string };
 
 const isPowder = (slug: string) => slug.startsWith("powder-");
 
 /** Powders shown as photographs of our own packs; the rest are still styled images. */
 const PACKED_POWDERS = new Set(["powder-ti64", "powder-cocrmo", "powder-ss316l", "powder-inconel-718"]);
+
+/**
+ * Grades with no photograph of their own pack, shown with a related grade's pack
+ * instead of a styled pile of powder. The caption always says whose pack it is.
+ */
+const REPRESENTATIVE_PACK: Record<string, { from: string; name: string }> = {
+  "powder-cpti-gr2": { from: "powder-ti64", name: "Ti-6Al-4V (Ti64)" },
+  "powder-inconel-625": { from: "powder-inconel-718", name: "Inconel 718" },
+  "powder-h13": { from: "powder-ss316l", name: "SS316L" },
+  "powder-ms1": { from: "powder-ss316l", name: "SS316L" },
+};
 
 /**
  * Photographs for a product page, most specific first.
@@ -529,6 +536,8 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
     const scope: PhotoScope = !isPowder(slug) ? "grade" : PACKED_POWDERS.has(slug) ? "packaged" : "illustrative";
     return { images: own.map(based), scope };
   }
+  const stand = REPRESENTATIVE_PACK[slug];
+  if (stand) return { images: GRADE_IMAGES[stand.from].slice(0, 1).map(based), scope: "representative", of: stand.name };
   if (categorySlug === "metal-powder") return null;
 
   const familyKey = CATEGORY_IMAGES[categorySlug]
@@ -543,10 +552,14 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
 /** Photographs for a category page: its own, its parent's, or general stock. */
 export function categoryPhotos(slug: string): PhotoSet {
   if (slug === "metal-powder") {
-    // One pack photograph from each packed powder: one hero and three below. With fewer,
-    // the styled images stand in.
-    const packs = [...PACKED_POWDERS].map((key) => GRADE_IMAGES[key]?.[0]).filter((i): i is ProductImage => Boolean(i));
-    if (packs.length >= 3) return { images: packs.slice(0, 4).map(based), scope: "packaged" };
+    // Real packs only. The first is the lead; the rest fill one row below it.
+    const packs = [
+      GRADE_IMAGES["powder-ti64"][0],
+      GRADE_IMAGES["powder-cocrmo"][0],
+      GRADE_IMAGES["powder-inconel-718"][0],
+      GRADE_IMAGES["powder-cocrmo"][1],
+    ];
+    if (packs.length >= 3) return { images: packs.map(based), scope: "packaged" };
     const styled = Object.entries(GRADE_IMAGES)
       .filter(([key]) => isPowder(key))
       .map(([, imgs]) => imgs[0]);
@@ -562,8 +575,10 @@ export function categoryPhotos(slug: string): PhotoSet {
 }
 
 /** Caption text for a photograph, by scope. */
-export function photoCaption(scope: PhotoScope, subject: string): string {
+export function photoCaption(scope: PhotoScope, subject: string, of?: string): string {
   switch (scope) {
+    case "representative":
+      return `Representative photograph: this is our ${of} pack, not ${subject}. A photograph of this grade's own pack is not yet available.`;
     case "grade":
       return `${subject} from our stock.`;
     case "family":

@@ -32,7 +32,7 @@ import {
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PowderSections } from "@/components/powder-sections";
 import { PowderShowcase } from "@/components/powder-showcase";
-import { astmText, powderDesignation, unsText } from "@/lib/powder-designations";
+import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
 import { TrademarkNotice } from "@/components/trademark-notice";
 import { powderSheet } from "@/lib/powder-datasheets";
 import { gradeSpec } from "@/lib/specs";
@@ -236,7 +236,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: titleFor(product.name, product.slug, forms, product.categorySlug),
     description: describe(product.name, product.uns, forms, spec?.standards ?? [], product.categorySlug),
     path: productPath(product),
-    ogImage: photos?.images[0]?.src ?? null,
+    ogImage: photos?.scope === "representative" ? null : (photos?.images[0]?.src ?? null),
   });
 }
 
@@ -432,7 +432,7 @@ export default async function ProductPage({ params }: Params) {
             category: categoryName,
             uns: product.uns,
             standards: spec?.standards ?? null,
-            image: photos?.images[0]?.src ?? null,
+            image: photos?.scope === "representative" ? null : (photos?.images[0]?.src ?? null),
             extraIdentifiers: std?.werkstoff ? [{ name: "Werkstoff Nr.", value: std.werkstoff }] : null,
             manufactured: MANUFACTURED_CATEGORIES.has(categorySlug),
           }),
@@ -503,7 +503,7 @@ export default async function ProductPage({ params }: Params) {
                 name={product.name}
                 grade={product.grade ?? product.name}
                 images={photos?.images ?? []}
-                caption={photos ? photoCaption(photos.scope, product.name) : null}
+                caption={photos ? photoCaption(photos.scope, product.name, photos.of) : null}
               />
             )}
             {!isPowder && photos && photos.images.length > 0 && (
@@ -952,7 +952,7 @@ export default async function ProductPage({ params }: Params) {
                   className="flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-4 py-3 text-sm transition-colors hover:border-brand-300"
                 >
                   <span className="font-medium text-steel-900">{item.name}</span>
-                  {item.uns && <Designation>{item.uns}</Designation>}
+                  {unsBadge(item.slug, item.uns) && <Designation>{unsBadge(item.slug, item.uns)}</Designation>}
                 </Link>
               </li>
             ))}

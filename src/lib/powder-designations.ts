@@ -23,6 +23,8 @@ export type PowderDesignation = {
   uns: string | null;
   /** Why there is no number. Shown in place of one. */
   unsNote?: string;
+  /** The short form for a grade card, where there is no number to show. */
+  badge?: string;
   /** ASTM alloy or product specifications for this material. */
   astm: string[];
   /** Other standards worth showing where ASTM has none, or alongside. */
@@ -42,21 +44,24 @@ export const POWDER_DESIGNATIONS: Record<string, PowderDesignation> = {
   "powder-ms1": { uns: "K93120", astm: [], other: ["AMS 6514 (18Ni300)", "EN 1.2709"], shape: SPHERICAL },
   "powder-inconel-718": { uns: "N07718", astm: ["ASTM F3055"], other: ["AMS 5662", "AMS 5664"], shape: SPHERICAL },
   "powder-inconel-625": { uns: "N06625", astm: ["ASTM F3056"], other: ["AMS 5666", "AMS 5837"], shape: SPHERICAL },
-  "powder-inconel-939": { uns: null, unsNote: NO_UNS, astm: [], shape: SPHERICAL },
+  "powder-inconel-939": { uns: null, badge: "No UNS assigned", unsNote: NO_UNS, astm: [], shape: SPHERICAL },
   "powder-ti64": { uns: "R56400", astm: ["ASTM F2924", "ASTM F1472", "ASTM B348 Grade 5"], shape: SPHERICAL },
   "powder-ti64-eli": { uns: "R56401, R56407", astm: ["ASTM F3001", "ASTM F136", "ASTM B348 Grade 23"], shape: SPHERICAL },
   "powder-cpti-gr2": { uns: "R50250 / R50400", astm: ["ASTM F67", "ASTM B348"], other: ["ISO 5832-2"], shape: SPHERICAL },
   "powder-cocrmo": { uns: "R30075", astm: ["ASTM F75", "ASTM F3213"], shape: SPHERICAL },
-  "powder-cocrwmo": { uns: null, unsNote: NO_UNS, astm: [], other: ["ISO 22674 Type 5"], shape: SPHERICAL },
-  "powder-cocrw": { uns: null, unsNote: NO_UNS, astm: [], other: ["ISO 22674 Type 5"], shape: SPHERICAL },
-  "powder-alsi10mg": { uns: null, unsNote: "Not assigned (EN AC-43000)", astm: ["ASTM F3318"], other: ["AMS 7018"], shape: SPHERICAL },
+  "powder-cocrwmo": { uns: null, badge: "No UNS · ISO 22674", unsNote: NO_UNS, astm: [], other: ["ISO 22674 Type 5"], shape: SPHERICAL },
+  "powder-cocrw": { uns: null, badge: "No UNS · ISO 22674", unsNote: NO_UNS, astm: [], other: ["ISO 22674 Type 5"], shape: SPHERICAL },
+  "powder-alsi10mg": { uns: null, badge: "No UNS · EN AC-43000", unsNote: "Not assigned (EN AC-43000)", astm: ["ASTM F3318"], other: ["AMS 7018"], shape: SPHERICAL },
   "powder-al-7075": { uns: "A97075", astm: ["ASTM B209", "ASTM B211"], shape: SPHERICAL },
   "powder-al-995": { uns: "A91050", astm: ["ASTM B491"], other: ["EN AW-1050A"], shape: SPHERICAL },
-  "powder-tungsten": { uns: null, unsNote: "Not assigned (99.0 % W)", astm: [], shape: SPHERICAL },
-  "powder-al2o3-nano": { uns: null, unsNote: "Not applicable (ceramic)", astm: [], other: ["CAS 1344-28-1"], shape: "Ceramic nanopowder; shape not stated" },
+  "powder-tungsten": { uns: null, badge: "No UNS assigned", unsNote: "Not assigned (99.0 % W)", astm: [], shape: SPHERICAL },
+  "powder-al2o3-nano": { uns: null, badge: "No UNS · ceramic", unsNote: "Not applicable (ceramic)", astm: [], other: ["CAS 1344-28-1"], shape: "Ceramic nanopowder; shape not stated" },
 };
 
 export const powderDesignation = (slug: string): PowderDesignation | null => POWDER_DESIGNATIONS[slug] ?? null;
+
+/** The tag on a grade card: the UNS number, or a short statement that there is none. */
+export const unsBadge = (slug: string, uns: string | null): string | null => uns ?? POWDER_DESIGNATIONS[slug]?.badge ?? null;
 
 /** What to print in a UNS cell: the number, or why there is none. */
 export const unsText = (d: PowderDesignation): string => d.uns ?? d.unsNote ?? NO_UNS;
