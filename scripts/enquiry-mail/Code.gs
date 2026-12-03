@@ -1,16 +1,23 @@
 /**
- * Emails website enquiries. Runs in Google Apps Script, signed in as
+ * Emails website enquiries and records each one in a Google Sheet.
+ * Runs in Google Apps Script, signed in as
  * sales.ramanisteel@gmail.com, and is called by the database (see
  * supabase/migrations/0010_enquiry_email.sql).
  *
  * Powder enquiries go to the sales Gmail and powders@. All other enquiries go to
  * mac@, with copies to mayank@ and ajcramani@gmail.com.
  *
- * Replace SECRET below, in the Apps Script editor only. Never save the real key
- * back into this repository.
+ * Replace SECRET and SHEET_ID below, in the Apps Script editor only. Never save the
+ * real values back into this repository. The sheet holds buyers' contact details,
+ * so share it only with the people who handle enquiries.
  */
 
 var SECRET = "PASTE-YOUR-SECRET-KEY-HERE";
+// The long code in the sheet's address: docs.google.com/spreadsheets/d/<this part>/edit
+var SHEET_ID = "PASTE-YOUR-SHEET-ID-HERE";
+// Column headings, in the order the rows are written.
+var COLUMNS = ["Name", "Company", "Phone", "Email", "Country", "Product", "Quantity",
+  "Specification", "Application", "Message", "Sent from page", "Received"];
 // Powder enquiries.
 var POWDER_TO = "sales.ramanisteel@gmail.com,powders@ramanisteel.com";
 // Every other enquiry.
@@ -29,10 +36,45 @@ function doPost(e) {
   if (SECRET === "PASTE-YOUR-SECRET-KEY-HERE" || data.secret !== SECRET) return reply("refused");
 
   var powder = data.powder === true;
-  if (!powder && !SEND_OTHER_ENQUIRIES) return reply("skipped");
+  var q = data.enquiry || {};
 
-  send(data.enquiry || {}, powder);
+  // Recorded first, and separately: a sheet problem must not stop the email.
+  try {
+    record(q);
+  } catch (err) {
+    console.error("Could not write to the sheet: " + err);
+  }
+
+  if (!powder && !SEND_OTHER_ENQUIRIES) return reply("skipped");
+  send(q, powder);
   return reply("sent");
+}
+
+/** One row per enquiry, in the first tab of the sheet. */
+function record(q) {
+  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    if (sheet.getLastRow() === 0) sheet.appendRow(COLUMNS);
+    sheet.appendRow(
+      [q.full_name, q.company, q.phone, q.email, q.country, q.product_name, q.quantity,
+        q.specification, q.application, q.message, q.source_path, received(q.created_at)]
+        .map(asText)
+    );
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Visitors type these values, so none may run as a spreadsheet formula. A leading
+ * apostrophe keeps the cell as plain text (it also keeps "+91 ..." intact).
+ */
+function asText(value) {
+  var text = value == null ? "" : String(value);
+  // Starts with =, +, -, @, a tab or a return.
+  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
 }
 
 function send(q, powder) {
@@ -81,11 +123,11 @@ function reply(text) {
 }
 
 /**
- * Run this once from the editor. Google asks for permission to send email, and a
- * sample powder enquiry arrives in both inboxes.
+ * Run this once from the editor. Google asks for permission to send email and edit
+ * sheets; then a sample powder enquiry arrives in both inboxes and as a sheet row.
  */
 function testEmail() {
-  send(
+  var sample =
     {
       full_name: "Test Buyer",
       phone: "+91 00000 00000",
@@ -94,7 +136,7 @@ function testEmail() {
       message: "This is a test from the Apps Script editor.",
       source_path: "/products/metal-powder/powder-ti64",
       created_at: new Date().toISOString(),
-    },
-    true
-  );
+    };
+  record(sample);
+  send(sample, true);
 }
