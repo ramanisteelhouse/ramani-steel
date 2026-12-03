@@ -3,15 +3,19 @@
  * sales.ramanisteel@gmail.com, and is called by the database (see
  * supabase/migrations/0010_enquiry_email.sql).
  *
- * Powder enquiries go to both addresses. Other enquiries go to the sales address.
+ * Powder enquiries go to the sales Gmail and powders@. All other enquiries go to
+ * mac@, with copies to mayank@ and ajcramani@gmail.com.
  *
  * Replace SECRET below, in the Apps Script editor only. Never save the real key
  * back into this repository.
  */
 
 var SECRET = "PASTE-YOUR-SECRET-KEY-HERE";
-var SALES = "sales.ramanisteel@gmail.com";
-var POWDER = "powders@ramanisteel.com";
+// Powder enquiries.
+var POWDER_TO = "sales.ramanisteel@gmail.com,powders@ramanisteel.com";
+// Every other enquiry.
+var OTHER_TO = "mac@ramanisteel.com";
+var OTHER_CC = "mayank@ramanisteel.com,ajcramani@gmail.com";
 // Set to false to email powder enquiries only.
 var SEND_OTHER_ENQUIRIES = true;
 
@@ -57,8 +61,10 @@ function send(q, powder) {
   // Reply goes straight to the buyer, when they gave a usable address.
   if (/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(q.email || "")) options.replyTo = q.email;
 
+  if (!powder) options.cc = OTHER_CC;
+
   MailApp.sendEmail(
-    powder ? SALES + "," + POWDER : SALES,
+    powder ? POWDER_TO : OTHER_TO,
     subject.replace(/[\r\n]+/g, " ").slice(0, 200),
     lines.join("\n"),
     options
