@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -9,7 +8,6 @@ import { Section, SectionHeading } from "@/components/ui";
 import {
   absoluteUrl, breadcrumbSchema, buildMetadata, jsonLdGraph,
 } from "@/lib/seo";
-import { SITE_PHOTOS } from "@/lib/images";
 import { LOCATIONS, SITE, yearsInBusiness } from "@/lib/site";
 
 const TRAIL = [

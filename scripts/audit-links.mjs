@@ -67,6 +67,11 @@ for (const page of pages) {
       }
     }
   }
+  // A "#name" link with nothing of that name on the page is a button that does nothing.
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const anchor of new Set([...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]))) {
+    if (!ids.has(anchor)) add("missing anchor", `${name} -> #${anchor}`);
+  }
   for (const m of html.matchAll(/href="(http:\/\/[^"]+)"/g)) add("insecure link", `${name} -> ${m[1]}`);
   for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
     const p = m[1];

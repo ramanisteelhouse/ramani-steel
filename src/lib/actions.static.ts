@@ -24,7 +24,7 @@
  * Plain fetch rather than supabase-js: one POST does not justify shipping a
  * client library to every product page.
  */
-import { enquiryMailto, submittedValues, type InquiryResult } from "@/lib/inquiry-result";
+import { enquiryMailto, normalisePhone, submittedValues, type InquiryResult } from "@/lib/inquiry-result";
 import { SITE } from "@/lib/site";
 
 const SUCCESS_MESSAGE =
@@ -81,7 +81,7 @@ export async function submitInquiry(
 ): Promise<InquiryResult> {
   const values = {
     fullName: text(formData, "fullName"),
-    phone: text(formData, "phone"),
+    phone: normalisePhone(text(formData, "phone")),
     email: text(formData, "email").toLowerCase(),
     message: text(formData, "message"),
   };

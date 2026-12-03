@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { normalisePhone } from "@/lib/inquiry-result";
+
 /**
  * Enquiry validation.
  *
@@ -70,6 +72,7 @@ export const inquirySchema = z.object({
   phone: z
     .string()
     .trim()
+    .overwrite(normalisePhone)
     .min(6, "Please enter a contact number.")
     .max(32)
     .regex(/^[+\d][\d\s\-()]*$/, "Please enter a valid phone number."),

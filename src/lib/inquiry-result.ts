@@ -30,6 +30,18 @@ export type InquiryResult =
       emailHref?: string;
     };
 
+/**
+ * "(022) 6636 2224" → "022 6636 2224".
+ *
+ * A number written with its area code in brackets first is a normal way to write
+ * one, but both the form rules and the database's submit_enquiry() require it to
+ * start with a digit or "+". Dropping that first pair of brackets satisfies both
+ * without a database change.
+ */
+export function normalisePhone(phone: string): string {
+  return phone.trim().replace(/^\(\s*(\+?\d+)\s*\)\s*/, "$1 ").trim();
+}
+
 /** A mailto: link that carries what the buyer typed, for when sending fails. */
 export function enquiryMailto(to: string, formData: FormData): string {
   const get = (key: string) => {

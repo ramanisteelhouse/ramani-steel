@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { assetPath } from "@/lib/build-mode";
 import {
   loadSearchIndex,
@@ -14,20 +14,26 @@ import {
   type TextPage,
 } from "@/lib/search";
 
+/** The address is only read, never watched, so there is nothing to subscribe to. */
+const noSubscription = () => () => {};
+const queryFromAddress = () => new URLSearchParams(window.location.search).get("q") ?? "";
+
 /**
  * The /search page: the same search as the header box, with a full-width results
  * list. The query lives in the address (?q=), so a result page can be shared or
- * reached from a search engine's sitelinks box. Read from the address in an effect
- * because the page is a static file with no server to read it.
+ * reached from a search engine's sitelinks box. Read from the address in the
+ * browser because the page is a static file with no server to read it.
  */
 export function SearchResults() {
-  const [query, setQuery] = useState("");
+  const initialQuery = useSyncExternalStore(noSubscription, queryFromAddress, () => "");
+  // null until the visitor types here; from then on the box is theirs.
+  const [typed, setQuery] = useState<string | null>(null);
+  const query = typed ?? initialQuery;
   const [items, setItems] = useState<SearchItem[] | null>(null);
   const [pages, setPages] = useState<TextPage[] | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    setQuery(new URLSearchParams(window.location.search).get("q") ?? "");
     loadSearchIndex(assetPath("/search-index.json")).then(setItems).catch(() => setFailed(true));
     loadSearchText(assetPath("/search-text.json")).then(setPages);
   }, []);

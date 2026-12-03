@@ -256,7 +256,7 @@ export default async function IndustryPage({ params }: Params) {
         </Section>
       )}
 
-      <Section tone="dark" id="enquire">
+      <Section tone="dark" id="enquire" className="scroll-mt-20 md:scroll-mt-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <SectionHeading
             tone="dark"

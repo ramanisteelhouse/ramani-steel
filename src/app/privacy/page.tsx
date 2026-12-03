@@ -77,9 +77,8 @@ export default function PrivacyPage() {
           We keep enquiry records for as long as we have an active or prospective
           business relationship with you, and for such period afterwards as is
           required for our records and by applicable law.
-          {" "}
-          <em>[CONTENT REQUIRED: confirm the retention period the business applies.]</em>
         </p>
+        {/* [CONTENT REQUIRED] Confirm the retention period the business applies. */}
       </LegalSection>
 
       <LegalSection title="Your choices">

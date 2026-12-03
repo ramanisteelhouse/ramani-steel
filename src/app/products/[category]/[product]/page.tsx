@@ -13,7 +13,7 @@ import { DataTable, PageSection } from "@/components/spec-blocks";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import { Reviewed } from "@/components/reviewed";
 import {
-  ButtonLink, Designation, Notice, Section, SectionHeading, SpecTable,
+  ButtonLink, Designation, Section, SectionHeading, SpecTable,
 } from "@/components/ui";
 import {
   getCategories, getCategory, getProduct, getProducts,

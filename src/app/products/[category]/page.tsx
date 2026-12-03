@@ -18,7 +18,7 @@ import {
 import { categoryImage, categoryPhotos, photoCaption, productPhotos } from "@/lib/images";
 import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
-import { BATTERY_STRIP_FITMENT, POWDER_PSD, gradeSpec } from "@/lib/specs";
+import { BATTERY_STRIP_FITMENT, POWDER_PSD } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
@@ -654,7 +654,8 @@ export default async function CategoryPage({ params }: Params) {
         </dl>
       </Section>
 
-      <Section tone="dark">
+      {/* The target of every "#enquire" button above. */}
+      <Section tone="dark" id="enquire" className="scroll-mt-20 md:scroll-mt-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <SectionHeading
             tone="dark"

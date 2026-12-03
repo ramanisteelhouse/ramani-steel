@@ -22,6 +22,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import nextEnv from "@next/env";
 
 import { LEGACY_REDIRECTS } from "../src/lib/redirects.ts";
 import { cloudflareHeadersFile } from "../src/lib/security-headers.ts";
@@ -52,7 +53,11 @@ if (mode === "preview") {
 
 const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL);
 console.log(`\nBuilding ${mode} → ${siteUrl.origin}${siteUrl.pathname === "/" ? "" : siteUrl.pathname}`);
-console.log(`  forms: ${env.NEXT_PUBLIC_STATIC_FORMS === "1" ? "live (submit to the database)" : "phone/email panel"}`);
+// next build also reads .env.local and friends, so read them too before saying what it
+// will see. `env` was copied above, so this does not change what is passed to the build.
+const { combinedEnv } = nextEnv.loadEnvConfig(root, false, { info: () => {}, error: console.error });
+const formsLive = (env.NEXT_PUBLIC_STATIC_FORMS ?? combinedEnv.NEXT_PUBLIC_STATIC_FORMS) === "1";
+console.log(`  forms: ${formsLive ? "live (submit to the database)" : "phone/email panel"}`);
 console.log(`  search engines: ${env.NEXT_PUBLIC_NOINDEX === "1" ? "blocked (preview)" : "allowed"}\n`);
 
 rmSync(join(root, "out"), { recursive: true, force: true });

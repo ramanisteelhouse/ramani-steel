@@ -61,13 +61,12 @@ export default function TermsPage() {
         <p>
           Material supplied by {SITE.name} is sold on our conditions of sale, which
           are provided with our quotation and order acknowledgement.
-          {" "}
-          <em>
-            [CONTENT REQUIRED: the business must supply its conditions of sale,
-            including payment terms, delivery terms and warranty, for publication or
-            for reference here.]
-          </em>
         </p>
+        {/*
+          [CONTENT REQUIRED] The business must supply its conditions of sale,
+          including payment terms, delivery terms and warranty, for publication or
+          for reference here.
+        */}
       </LegalSection>
 
       <LegalSection title="Trademarks">

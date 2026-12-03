@@ -138,7 +138,8 @@ export default async function GlossaryPage() {
         </dl>
 
         <div className="max-w-3xl">
-          <CtaBand heading="Not sure which grade your service conditions need?">
+          {/* No enquiry form on this page, so the button goes to the quote page. */}
+          <CtaBand heading="Not sure which grade your service conditions need?" href="/request-quote">
             Send the medium, temperature, pressure and the standard you work to.
             We will tell you which grades qualify and what we hold.
           </CtaBand>
