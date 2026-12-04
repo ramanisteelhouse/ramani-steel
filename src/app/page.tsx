@@ -374,7 +374,23 @@ export default async function HomePage() {
         <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {FORM_PHOTOS.map((form) => (
             <li key={form.label}>
-              <PhotoTile photo={form} ratio="aspect-square" sizes="(max-width: 640px) 50vw, 25vw" />
+              {/* The picture opens the first page; the line under it names them all. */}
+              <Link
+                href={form.links[0].href}
+                aria-label={`${form.label}: ${form.links[0].label}`}
+                className="group block rounded-lg"
+              >
+                <PhotoTile photo={form} ratio="aspect-square" sizes="(max-width: 640px) 50vw, 25vw" />
+              </Link>
+              <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                {form.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-steel-300 underline-offset-4 hover:text-white hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
@@ -509,7 +525,7 @@ function PhotoTile({
 }) {
   return (
     <figure className={`relative overflow-hidden rounded-lg border border-white/10 ${ratio}`}>
-      <Image src={photo.thumb} alt={photo.alt} fill sizes={sizes} className="object-cover transition-transform duration-500 hover:scale-105" />
+      <Image src={photo.thumb} alt={photo.alt} fill sizes={sizes} className="object-cover transition-transform duration-500 hover:scale-105 group-focus-visible:scale-105" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/75 to-transparent" />
       <figcaption className="absolute inset-x-0 bottom-0 px-3 pb-2.5 text-sm font-semibold text-white">
         {photo.label}

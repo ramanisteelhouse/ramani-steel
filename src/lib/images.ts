@@ -222,16 +222,28 @@ export const HERO_SLIDES = [
   { label: "Wire", ...ref("hero", "wire", "A coil of metal wire", 1600, 750, true) },
 ];
 
-/** Product-form tiles, 360 x 360. Titles follow the brochure's product forms. */
+/**
+ * Product-form tiles, 360 x 360. Titles follow the brochure's product forms.
+ *
+ * Each tile opens the broadest page for that form, and lists the other pages under
+ * it. Titanium is linked for sheet and round bar only: it is not supplied as coil,
+ * flat bar, pipe, tube or wire.
+ */
+const STAINLESS = { label: "Stainless steel", href: "/products/stainless-steel" };
+const NICKEL = { label: "Nickel alloys", href: "/products/nickel-alloys" };
+const PURE_NICKEL = { label: "Pure nickel", href: "/products/pure-nickel" };
+const DUPLEX = { label: "Duplex", href: "/products/duplex-super-duplex" };
+const STRIP = { label: "Nickel strip", href: "/products/busbars" };
+
 export const FORM_PHOTOS = [
-  { label: "Sheets", ...ref("forms", "sheets", "Stacked metal sheets", 360, 360) },
-  { label: "Coils", ...ref("forms", "coils", "Rolled steel coils", 360, 360) },
-  { label: "Precision strip coils", ...ref("forms", "precision-strip-coils", "Precision metal strip in coils", 360, 360) },
-  { label: "Round bars", ...ref("forms", "round-bar", "Bundled round bars", 360, 360) },
-  { label: "Flat bars", ...ref("forms", "flat-bar", "Stacked flat bars", 360, 360) },
-  { label: "Pipes", ...ref("forms", "pipe", "Metal pipes of several diameters", 360, 360) },
-  { label: "Tubes", ...ref("forms", "tubes", "A bundle of small-bore tubes seen end on", 360, 360) },
-  { label: "Wires", ...ref("forms", "wires", "A coil of metal wire", 360, 360) },
+  { label: "Sheets", links: [STAINLESS, NICKEL, { label: "Titanium sheet", href: "/products/titanium-sheets" }], ...ref("forms", "sheets", "Stacked metal sheets", 360, 360) },
+  { label: "Coils", links: [STAINLESS, NICKEL, STRIP], ...ref("forms", "coils", "Rolled steel coils", 360, 360) },
+  { label: "Precision strip coils", links: [STRIP, STAINLESS, PURE_NICKEL], ...ref("forms", "precision-strip-coils", "Precision metal strip in coils", 360, 360) },
+  { label: "Round bars", links: [STAINLESS, NICKEL, { label: "Titanium round bar", href: "/products/titanium-round-bars" }], ...ref("forms", "round-bar", "Bundled round bars", 360, 360) },
+  { label: "Flat bars", links: [STAINLESS, NICKEL, DUPLEX], ...ref("forms", "flat-bar", "Stacked flat bars", 360, 360) },
+  { label: "Pipes", links: [STAINLESS, DUPLEX, NICKEL], ...ref("forms", "pipe", "Metal pipes of several diameters", 360, 360) },
+  { label: "Tubes", links: [STAINLESS, DUPLEX, NICKEL], ...ref("forms", "tubes", "A bundle of small-bore tubes seen end on", 360, 360) },
+  { label: "Wires", links: [NICKEL, STAINLESS, PURE_NICKEL], ...ref("forms", "wires", "A coil of metal wire", 360, 360) },
 ];
 
 /** Processing tiles, 848 x 424. */
