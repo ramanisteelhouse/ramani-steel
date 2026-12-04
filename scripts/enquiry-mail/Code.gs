@@ -33,26 +33,53 @@ function doPost(e) {
   } catch (err) {
     return reply("bad request");
   }
-  if (SECRET === "PASTE-YOUR-SECRET-KEY-HERE" || data.secret !== SECRET) return reply("refused");
+  var why = keyProblem(data.secret);
+  if (why) return reply("refused: " + why);
 
   var powder = data.powder === true;
   var q = data.enquiry || {};
 
   // Recorded first, and separately: a sheet problem must not stop the email.
+  var sheetProblem = "";
   try {
     record(q);
   } catch (err) {
+    sheetProblem = ", but the sheet failed: " + err.message;
     console.error("Could not write to the sheet: " + err);
   }
 
-  if (!powder && !SEND_OTHER_ENQUIRIES) return reply("skipped");
+  if (!powder && !SEND_OTHER_ENQUIRIES) return reply("not emailed" + sheetProblem);
   send(q, powder);
-  return reply("sent");
+  return reply("sent" + sheetProblem);
+}
+
+/** Empty when the key sent by the database matches SECRET. Never repeats a key. */
+function keyProblem(received) {
+  var mine = String(SECRET).trim();
+  var theirs = String(received || "").trim();
+  if (!mine || mine.indexOf("PASTE") === 0) return "SECRET is not set in the script";
+  if (mine !== theirs) return "keys differ (script has " + mine.length + " characters, database sent " + theirs.length + ")";
+  return "";
+}
+
+/**
+ * Open the web app address (ending /exec) in a browser to check what is deployed.
+ * It shows only yes or no, never the key or any enquiry.
+ */
+function doGet() {
+  var keySet = String(SECRET).trim() !== "" && String(SECRET).indexOf("PASTE") !== 0;
+  var sheetOpens = "yes";
+  try {
+    SpreadsheetApp.openById(String(SHEET_ID).trim()).getSheets()[0].getLastRow();
+  } catch (err) {
+    sheetOpens = "NO, check SHEET_ID";
+  }
+  return reply("Enquiry mailer, version 3. Key set: " + (keySet ? "yes" : "NO") + ". Sheet opens: " + sheetOpens + ".");
 }
 
 /** One row per enquiry, in the first tab of the sheet. */
 function record(q) {
-  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  var sheet = SpreadsheetApp.openById(String(SHEET_ID).trim()).getSheets()[0];
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {

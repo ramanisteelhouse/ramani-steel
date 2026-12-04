@@ -22,5 +22,5 @@ select '4. Web app address and key filled in',
 union all
 select '5. Reply from Google',
        to_char(created at time zone 'Asia/Kolkata', 'DD Mon HH24:MI') || ' | status ' || coalesce(status_code::text, 'none')
-       || ' | ' || left(regexp_replace(coalesce(error_msg, content, ''), '\s+', ' ', 'g'), 60)
+       || ' | ' || left(regexp_replace(coalesce(error_msg, content, ''), '\s+', ' ', 'g'), 160)
   from (select * from net._http_response order by created desc limit 3) r;
