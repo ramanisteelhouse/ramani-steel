@@ -113,7 +113,7 @@ export default function AboutPage() {
               className="h-auto w-full object-cover"
             />
             <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
-              The NSSC team with ours during their visit to C.P. Tank Road.
+              The NSSC team with ours during their visit to our Ramani office.
             </figcaption>
           </figure>
         </div>
