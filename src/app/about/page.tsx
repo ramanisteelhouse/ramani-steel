@@ -143,7 +143,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Locations — both appear on the ISO 9001 certified scope */}
+      {/* Locations — the ISO 9001 certificate names the head office only */}
       <Section tone="subtle">
         <SectionHeading eyebrow="Locations" title="Where we operate" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2">

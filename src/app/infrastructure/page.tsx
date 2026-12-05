@@ -135,6 +135,49 @@ export default function InfrastructurePage() {
         </div>
       </Section>
 
+      <Section>
+        <div className="max-w-3xl">
+          <h2 className="text-2xl font-bold text-steel-900">Choosing the right process</h2>
+          <p className="mt-3 leading-relaxed text-muted">
+            The process depends on the material, the thickness and how many parts you need.
+            These are the usual choices:
+          </p>
+          <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-muted">
+            <li>
+              <span className="font-semibold text-steel-800">Laser cutting</span> suits prototypes
+              and parts with fine detail on thin to medium sheet. No tooling is needed.
+            </li>
+            <li>
+              <span className="font-semibold text-steel-800">Waterjet cutting</span> cuts without heat,
+              so the edge keeps the properties of the material as supplied. It is a common choice
+              for titanium and nickel alloys, which heat can change near a cut.
+            </li>
+            <li>
+              <span className="font-semibold text-steel-800">Stamping, punching and shearing</span> give
+              the lowest cost per part once the design is settled, using press tooling.
+            </li>
+            <li>
+              <span className="font-semibold text-steel-800">Slitting and band saw cutting</span>
+              {" "}cut coil to width and bar and section to length.
+            </li>
+          </ul>
+        </div>
+
+        <div className="mt-10 max-w-3xl">
+          <h2 className="text-2xl font-bold text-steel-900">What to send with a drawing</h2>
+          <p className="mt-3 leading-relaxed text-muted">
+            A drawing with dimensions and tolerances lets us say which process fits and what it
+            costs. Please also send the material grade and thickness, the quantity for the first
+            order and the expected yearly volume. If the part is for a regulated industry, tell us
+            which documents its inspection needs.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted">
+            The machines above are the ones on our equipment record. If you need a process that is
+            not shown, ask us before you assume we cannot do it.
+          </p>
+        </div>
+      </Section>
+
       <Section tone="dark">
         <SectionHeading
           tone="dark"

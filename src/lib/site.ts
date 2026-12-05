@@ -50,7 +50,7 @@ export const VERIFIED_LISTINGS = [
  * Not marketing vocabulary — every term here is inside the scope of an audited
  * certificate: AS9120:2018 certifies "importer, stockholder, exporter and
  * distributor", and ISO 9001:2015 adds "supplier" and, narrowly,
- * "manufacturers of busbars and sheet metal components".
+ * "manufacturer of pure nickel strips and busbars".
  *
  * That last one is the reason this list exists. "Manufacturer" is true of the
  * busbar and sheet-metal work and false of the mill products we stock, so it is
@@ -62,9 +62,10 @@ export const SUPPLY_ROLES = [
 
 /**
  * The only scope in which the company manufactures: the ISO 9001:2015 certificate
- * names busbars and sheet metal components, and the owner confirms nickel strips.
+ * QMS/6E0F/1026 names pure nickel strips and busbars. Sheet metal components are
+ * not on that certificate, so they are not part of this certified scope.
  */
-export const MANUFACTURING_SCOPE = "nickel strips, busbars and sheet metal components";
+export const MANUFACTURING_SCOPE = "pure nickel strips and busbars";
 
 export const SITE = {
   name: "Ramani Steel House",
@@ -321,12 +322,12 @@ export const CERTIFICATIONS: Certification[] = [
   {
     name: "ISO 9001:2015",
     standard: "Quality Management Systems",
-    certificateNumber: "23MEQOO63",
-    issuedBy: null, // not present in the PDF's text layer
-    issuedOn: "2023-10-26",
-    expiresOn: "2026-10-25",
+    certificateNumber: "QMS/6E0F/1026",
+    issuedBy: "Quality Control Certification",
+    issuedOn: "2026-10-07",
+    expiresOn: "2029-10-06",
     scope:
-      "Importer and exporter, distributor, stockholder and supplier of stainless steel, titanium and alloys, duplex, super duplex, nickel alloys, nickel strips, tantalum, cobalt alloys and various super alloys. Manufacturers of busbars and sheet metal components.",
+      "Distributor, import and export, stockholder and supplier of stainless steel, titanium and alloys, duplex, super duplex, nickel alloys, exotic alloys, super alloys and copper, and manufacturer of pure nickel strips and busbars.",
     documentPath: "/documents/iso-9001-2015.pdf",
     relevance:
       "The general quality management standard, covering how orders, inspection and non-conformances are controlled.",
@@ -348,8 +349,9 @@ export const CERTIFICATIONS: Certification[] = [
 /**
  * Registered addresses.
  *
- * The Vasai East works appears on the ISO 9001 certificate alongside the CP Tank
- * Road office; both are part of the certified scope.
+ * The ISO 9001:2015 certificate QMS/6E0F/1026 names the CP Tank Road head office
+ * only. The Vasai East works is not named on it, so no copy may say both addresses
+ * are certified.
  */
 export const LOCATIONS = [
   {

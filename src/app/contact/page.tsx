@@ -171,8 +171,8 @@ export default function ContactPage() {
         <p className="mt-3 max-w-3xl text-muted">
           {SITE.name} has traded from C.P. Tank Road, Mumbai since {SITE.foundedYear}, and has
           imported and supplied nickel alloys, stainless steel and titanium for {yearsInBusiness()}
-          years. Write to the head office for quotations and documents; both addresses below
-          appear on our ISO 9001:2015 certificate.
+          years. Write to the head office for quotations and documents. Its address is the one
+          on our ISO 9001:2015 certificate.
         </p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {LOCATIONS.map((location) => (
@@ -218,6 +218,31 @@ export default function ContactPage() {
             .
           </p>
         )}
+      </Section>
+
+      <Section aria-labelledby="send-heading">
+        <div className="max-w-3xl">
+          <h2 id="send-heading" className="text-2xl font-bold text-steel-900">
+            What to send with your enquiry
+          </h2>
+          <p className="mt-3 leading-relaxed text-muted">
+            You do not need every detail to start. Send what you have and we will ask for
+            the rest. The quickest quote usually comes with these:
+          </p>
+          <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+            <li>The grade or the standard you buy to, for example ASTM A240 for stainless plate.</li>
+            <li>The form and size: sheet, plate, round bar, strip or coil, with thickness, width, length or diameter.</li>
+            <li>The quantity in kilograms or metric tonnes, and whether it is a one-off or a repeat order.</li>
+            <li>The delivery country and the port or city, so freight can be included.</li>
+            <li>Any documents the order needs, such as a mill test certificate, a traceability record or an inspection plan.</li>
+          </ul>
+          <p className="mt-6 leading-relaxed text-muted">
+            For urgent material, call the office. For a photo of a marked piece, or a quick
+            question about stock, WhatsApp is often the fastest route. Exporting and importing
+            are within the scope of our ISO 9001:2015 and AS9120:2018 certificates, so tell us
+            the destination when you enquire.
+          </p>
+        </div>
       </Section>
 
       <Section tone="subtle" aria-labelledby="map-heading">

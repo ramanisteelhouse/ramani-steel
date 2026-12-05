@@ -63,8 +63,9 @@ export async function GET() {
 ## What this company is
 
 - Trade role: supplier, stockist, stockholder, distributor, importer and exporter.
-  Manufacturing is limited to nickel strips, busbars and sheet metal components;
-  mill products are stocked and distributed, not manufactured here.
+  Manufacturing is limited to pure nickel strips and busbars, the manufacturing
+  scope of ISO 9001:2015 certificate QMS/6E0F/1026. Mill products are stocked and
+  distributed, not manufactured here.
 - Registered address: ${SITE.address.line}, ${SITE.address.city} ${SITE.address.postalCode}, ${SITE.address.state}, ${SITE.address.country}
 - GST: ${SITE.gstNumber ?? "not published"}
 - Importer-Exporter Code: ${SITE.iecCode ?? "not published"}
