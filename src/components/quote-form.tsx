@@ -43,9 +43,12 @@ function QuoteFormFields({
   productSlug,
   kind = "quote",
   compact = false,
+  applicationOptions,
 }: {
   productName?: string;
   productSlug?: string;
+  /** When given, the form asks "Your application" with these choices (powder enquiries). */
+  applicationOptions?: readonly string[];
   kind?: "quote" | "contact" | "product_enquiry";
   compact?: boolean;
 }) {
@@ -172,12 +175,39 @@ function QuoteFormFields({
         <Field id={`${baseId}-country`} name="country" defaultValue={kept("country")} label="Country" error={errors.country} autoComplete="country-name" />
       </div>
 
+      {applicationOptions && (
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={`${baseId}-application`} className="text-sm font-semibold text-steel-800">
+            Your application
+          </label>
+          {/* A select ignores a changed defaultValue once mounted, so after a failed
+              submit it is remounted with the kept choice as its key. */}
+          <select
+            key={`application-${kept("application") ?? ""}`}
+            id={`${baseId}-application`}
+            name="application"
+            defaultValue={kept("application") ?? ""}
+            className="min-h-11 rounded-md border border-steel-300 bg-surface px-3 py-2.5 text-base text-ink"
+          >
+            <option value="">Choose one</option>
+            {applicationOptions.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
       <Field id={`${baseId}-spec`} name="specification" defaultValue={kept("specification")} label="Size or specification" hint="Thickness, width, length, grade or standard" error={errors.specification} />
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${baseId}-message`} className="text-sm font-semibold text-steel-800">
           Your requirement
         </label>
+        {applicationOptions && (
+          <p className="text-xs text-muted">
+            Tell us the grade, the process and whether you want a sample before a bulk order.
+          </p>
+        )}
         <textarea
           id={`${baseId}-message`}
           name="message"

@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/json-ld";
 import { CtaBand } from "@/components/cta-band";
 import { PowderTiles } from "@/components/powder-tiles";
 import { QuickEnquiry } from "@/components/quick-enquiry";
+import { QuoteForm } from "@/components/quote-form";
+import { POWDER_APPLICATIONS, POWDER_BUYERS } from "@/lib/powder-buyers";
 import {
   ButtonLink, Card, Designation, Section, SectionHeading,
 } from "@/components/ui";
@@ -326,6 +328,28 @@ export default async function CategoryPage({ params }: Params) {
               </tbody>
             </table>
           </div>
+
+          <h2 className="mt-12 text-2xl font-bold text-steel-900">
+            Who buys this powder
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            Most of our powder goes to a few kinds of buyer. Find yours, then tell us the grade and the process in the form below.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {POWDER_BUYERS.map((buyer) => (
+              <li key={buyer.label} className="flex flex-col rounded-lg border border-line bg-surface p-5">
+                <h3 className="font-semibold text-steel-900">{buyer.label}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{buyer.text}</p>
+                <p className="mt-3 text-sm text-steel-800">
+                  <span className="font-semibold">Grades: </span>
+                  {buyer.grades.join(", ")}
+                </p>
+                <a href="#enquire" className="mt-auto pt-4 text-sm font-semibold text-brand-700 hover:underline">
+                  Request a quote →
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <h2 className="mt-12 text-2xl font-bold text-steel-900">
             Metal powder alloys and the standard each is supplied to
@@ -661,10 +685,26 @@ export default async function CategoryPage({ params }: Params) {
             tone="dark"
             eyebrow="Get pricing"
             title={`Enquire about ${category.name}`}
-            description="Tell us the grade, form, size and quantity. We will confirm availability and price."
+            description={
+              isPowder
+                ? "Tell us the alloy, the process, the particle size cut and the quantity. We will confirm availability and price."
+                : "Tell us the grade, form, size and quantity. We will confirm availability and price."
+            }
           />
           <div>
-            <QuickEnquiry tone="dark" productName={category.name} />
+            {isPowder ? (
+              // The full form, not the two-field one: a powder enquiry is useless without the
+              // process and the application, and the email to sales carries both.
+              <div className="rounded-lg bg-surface p-6">
+                <QuoteForm
+                  productName={category.name}
+                  kind="product_enquiry"
+                  applicationOptions={POWDER_APPLICATIONS}
+                />
+              </div>
+            ) : (
+              <QuickEnquiry tone="dark" productName={category.name} />
+            )}
           </div>
         </div>
       </Section>
