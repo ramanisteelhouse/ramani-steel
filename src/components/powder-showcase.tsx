@@ -48,8 +48,8 @@ export function PowderShowcase({
   if (pack) {
     rows.push(
       ["Product no.", pack.productNo],
-      ["Cut of pack shown", pack.cut],
-      ["Lot no. of pack shown", pack.lot],
+      [pack.lot ? "Cut of pack shown" : "Cut of this pack", pack.cut],
+      pack.lot ? ["Lot no. of pack shown", pack.lot] : ["Lot no.", "Printed on each pack and its Certificate of Analysis"],
       ["Net quantity", pack.quantity],
     );
   } else {
@@ -90,7 +90,7 @@ export function PowderShowcase({
               </div>
             ))}
           </dl>
-          {pack && (
+          {pack?.lot && (
             <p className="mt-3 text-xs leading-relaxed text-muted">
               The lot number is the one on the pack photographed. The lot supplied to you is stated on its own label and Certificate of Analysis.
             </p>

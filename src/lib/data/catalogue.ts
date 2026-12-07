@@ -97,7 +97,7 @@ const ROWS: [string, string, string, string | null, string | null, string | null
   ["inconel", "Inconel 602CA", "inconel-602ca", "602CA", "N06025", SMC, 30],
   ["inconel", "Inconel 617", "inconel-617", "617", "N06617", SMC, 40],
   ["inconel", "Inconel 625", "inconel-625", "625", "N06625", SMC, 50],
-  ["inconel", "Inconel 626", "inconel-626", "626", null, SMC, 60],
+  ["inconel", "Inconel 626", "inconel-626", "626", "N06626", SMC, 60],
   ["inconel", "Inconel 718", "inconel-718", "718", "N07718", SMC, 70],
   ["inconel", "Inconel 725", "inconel-725", "725", "N07725", SMC, 80],
   ["inconel", "Inconel X-750", "inconel-x750", "X-750", "N07750", SMC, 90],
@@ -121,7 +121,7 @@ const ROWS: [string, string, string, string | null, string | null, string | null
   ["hastelloy", "Hastelloy C2000", "hastelloy-c2000", "C2000", "N06200", HAYNES, 40],
   ["hastelloy", "Hastelloy X", "hastelloy-x", "X", "N06002", HAYNES, 50],
   ["hastelloy", "Hastelloy B3", "hastelloy-b3", "B3", "N10675", HAYNES, 60],
-  ["hastelloy", "Hastelloy G", "hastelloy-g", "G", null, HAYNES, 70],
+  ["hastelloy", "Hastelloy G", "hastelloy-g", "G", "N06007", HAYNES, 70],
 
   ["nimonic", "Nimonic 75", "nimonic-75", "75", "N06075", SMC, 10],
   ["nimonic", "Nimonic 80A", "nimonic-80a", "80A", "N07080", SMC, 20],

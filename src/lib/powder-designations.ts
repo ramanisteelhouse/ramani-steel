@@ -87,7 +87,7 @@ export function astmText(slug: string, d: PowderDesignation): string {
 export type PowderPack = {
   productNo: string;
   cut: string;
-  lot: string;
+  lot?: string;
   quantity: string;
   composition: string;
 };
@@ -96,7 +96,7 @@ export type PowderPack = {
 export const POWDER_PACKS: Record<string, PowderPack> = {
   "powder-ti64": { productNo: "Ti64-15-53", cut: "15 – 53 µm", lot: "Ti64-15-53-062026", quantity: "5 kg", composition: "Ti-6Al-4V" },
   "powder-cocrmo": { productNo: "CoCrMo-15-53", cut: "15 – 53 µm", lot: "CoCrMo-15-53-072026", quantity: "5 kg", composition: "Co-Cr-Mo" },
-  "powder-ss316l": { productNo: "SS316L-15-53", cut: "15 – 53 µm", lot: "SS316L-15-53-072026", quantity: "25 kg", composition: "Fe-Cr-Ni-Mo" },
+  "powder-ss316l": { productNo: "SS316L-15-53", cut: "15 – 53 µm", quantity: "25 kg", composition: "Fe-Cr-Ni-Mo" },
   "powder-inconel-718": { productNo: "In718-15-53", cut: "15 – 53 µm", lot: "In718-15-53-042026", quantity: "10 kg", composition: "Ni-Cr-Fe-Nb-Mo" },
 };
 

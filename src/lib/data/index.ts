@@ -134,11 +134,20 @@ const fixCategory = <T extends Category>(c: T): T => ({
   summary: CATEGORY_SUMMARY_OVERRIDES[c.slug] ?? c.summary,
 });
 
+/**
+ * UNS numbers missing from the catalogue rows. N06007 is Hastelloy G. N06626 is
+ * the number Special Metals publishes for INCONEL 625LCF, the grade sold as 626.
+ */
+const UNS_OVERRIDES: Record<string, string> = {
+  "hastelloy-g": "N06007",
+  "inconel-626": "N06626",
+};
+
 /** Powder names and UNS numbers follow powder-designations.ts. */
 const fixProduct = <T extends Product>(p: T): T => {
   const name = PRODUCT_NAME_OVERRIDES[p.slug] ?? p.name;
   const designation = POWDER_DESIGNATIONS[p.slug];
-  return { ...p, name, uns: designation ? designation.uns : p.uns };
+  return { ...p, name, uns: designation ? designation.uns : (UNS_OVERRIDES[p.slug] ?? p.uns) };
 };
 
 // --- Categories ------------------------------------------------------------

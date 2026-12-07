@@ -14,6 +14,8 @@
  *  - "inconel 625/" — video only.
  *  - "Fe Alloy Powder/" — staff are visible in every shot.
  *  - MOV files — video is not used on the site.
+ *  - "SS316L/Product Photoshoot/": the pail is dented and its label creased. The site
+ *    shows the company's own illustrations instead (ss316l-powder-pail-*).
  */
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
@@ -30,9 +32,6 @@ const PHOTOS = [
   ["CoCrMo and Titanium/CoCrMo/IMG_7824.jpeg", "cocrmo-powder-5kg-bottle-front"],
   ["CoCrMo and Titanium/CoCrMo/IMG_7827.jpeg", "cocrmo-powder-three-5kg-bottles"],
   ["CoCrMo and Titanium/CoCrMo/IMG_7822.jpeg", "cocrmo-powder-5kg-bottle-warning-label"],
-  ["SS316L/Product Photoshoot/01_SS316L_front_white.jpg", "ss316l-powder-25kg-pail-front"],
-  ["SS316L/Product Photoshoot/07_SS316L_front_and_back_white.jpg", "ss316l-powder-25kg-pail-front-and-back"],
-  ["SS316L/Product Photoshoot/08_SS316L_label_detail.jpg", "ss316l-powder-label-detail"],
   ["Inconel 718/Ramani/Final Image.jpg", "inconel-718-powder-10kg-pack-front"],
   ["Inconel 718/Ramani/IMG_9093_Ramani.jpg", "inconel-718-powder-10kg-packs"],
 ];

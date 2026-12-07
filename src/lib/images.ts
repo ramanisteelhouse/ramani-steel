@@ -42,12 +42,24 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Bundled nickel alloy round bars in stock" },
   ],
   inconel: [
-    { src: "/images/products/inconel-1.webp", thumb: "/images/products/inconel-1-sm.webp",
-      alt: "Inconel round bars of several diameters in stock" },
+    { src: "/images/products/inconel-x750-bars.webp", thumb: "/images/products/inconel-x750-bars-sm.webp",
+      alt: "Inconel X-750 round bars on the rack, the grade and size written on each end" },
     { src: "/images/products/inconel-2.webp", thumb: "/images/products/inconel-2-sm.webp",
       alt: "Inconel round bar cut ends showing the cross-section" },
     { src: "/images/products/inconel-3.webp", thumb: "/images/products/inconel-3-sm.webp",
       alt: "Inconel sheet and plate stacked in stock" },
+  ],
+  incoloy: [
+    { src: "/images/products/incoloy-800-bars.webp", thumb: "/images/products/incoloy-800-bars-sm.webp",
+      alt: "Incoloy 800 round bars of several diameters, marked I 800 on the ends" },
+  ],
+  monel: [
+    { src: "/images/products/monel-400-bars.webp", thumb: "/images/products/monel-400-bars-sm.webp",
+      alt: "Monel 400 round bars on the rack, ends colour-coded orange and blue" },
+  ],
+  nimonic: [
+    { src: "/images/products/nimonic-80a-bar.webp", thumb: "/images/products/nimonic-80a-bar-sm.webp",
+      alt: "Round bars on the rack, one marked Nimonic 80A on its end" },
   ],
   hastelloy: [
     { src: "/images/products/hastelloy-1.webp", thumb: "/images/products/hastelloy-1-sm.webp",
@@ -343,7 +355,7 @@ export function productImage(
  */
 import { industryProfile } from "@/lib/industries";
 
-export type PhotoScope = "grade" | "packaged" | "representative" | "family" | "stock" | "illustrative";
+export type PhotoScope = "grade" | "packaged" | "rendered" | "representative" | "family" | "stock" | "illustrative";
 
 /**
  * A grade photograph, as a plain path in public/.
@@ -416,6 +428,10 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "inconel-600": [grade("inconel-600", 1, "Alloy 600 sheet stamped UNS N06600, 3 mm thick")],
   "inconel-601": [grade("inconel-601", 1, "Inconel 601 sheet with its grade marked by hand for identification in stock")],
   "inconel-625": [grade("inconel-625", 1, "Inconel 625 sheet, 0.5 mm, with its grade marked by hand for identification in stock")],
+  "inconel-x750": [{ src: "/images/products/inconel-x750-bars.webp", thumb: "/images/products/inconel-x750-bars-sm.webp", alt: "Inconel X-750 round bars, grade and size written on each end" }],
+  "incoloy-800": [{ src: "/images/products/incoloy-800-bars.webp", thumb: "/images/products/incoloy-800-bars-sm.webp", alt: "Incoloy 800 round bars marked I 800 on the ends" }],
+  "monel-k400": [{ src: "/images/products/monel-400-bars.webp", thumb: "/images/products/monel-400-bars-sm.webp", alt: "Monel 400 round bars with colour-coded ends" }],
+  "nimonic-80a": [{ src: "/images/products/nimonic-80a-bar.webp", thumb: "/images/products/nimonic-80a-bar-sm.webp", alt: "Nimonic 80A round bar with its grade written on the end" }],
   "hastelloy-c276": [
     grade("hastelloy-c276", 1, "Hastelloy C276 round bars with colour-coded ends on the stock rack"),
     grade("hastelloy-c276", 2, "Hastelloy C276 coil packed for despatch"),
@@ -446,10 +462,12 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
     named("cocrmo-powder-three-5kg-bottles", "Three 5 kg bottles of CoCrMo-53/15 powder with Ramani Steel House labels"),
     named("cocrmo-powder-5kg-bottle-warning-label", "Back of a 5 kg CoCrMo-53/15 powder bottle with the handling warning and QR code"),
   ],
+  // Illustrations supplied by the company, not photographs: always captioned so.
   "powder-ss316l": [
-    named("ss316l-powder-25kg-pail-front", "A 25 kg pail of SS316L-53/15 spherical steel alloy powder with its Ramani Steel House label"),
-    named("ss316l-powder-25kg-pail-front-and-back", "Front and back of the 25 kg SS316L powder pail"),
-    named("ss316l-powder-label-detail", "SS316L-53/15 powder label showing product number, particle size, lot and net quantity"),
+    named("ss316l-powder-pail-studio-white", "Illustration of a 25 kg pail of SS316L-53/15 spherical steel alloy powder with a Ramani Steel House label"),
+    named("ss316l-powder-pail-studio-cream", "Illustration of the 25 kg SS316L powder pail, film wrapped, on a plain background"),
+    named("ss316l-powder-pail-lab", "Illustration of the 25 kg SS316L powder pail on a laboratory bench"),
+    named("ss316l-powder-pail-workshop", "Illustration of the 25 kg SS316L powder pail in a workshop"),
   ],
   "powder-inconel-718": [
     named("inconel-718-powder-10kg-pack-front", "A 10 kg pack of Inconel 718 spherical alloy powder with a Ramani Steel House label"),
@@ -495,13 +513,6 @@ export function titaniumFormPhotos(
   return set ? { images: set.images.map(based), caption: set.caption } : null;
 }
 
-/** Sub-families with no photographs of their own borrow their parent's. */
-const FAMILY_FALLBACK: Record<string, string> = {
-  incoloy: "nickel-alloys",
-  monel: "nickel-alloys",
-  nimonic: "nickel-alloys",
-};
-
 /** The picture shown where a grade has no photograph of its own: generic and labelled illustrative. */
 export const STOCK_IMAGE: ProductImage = {
   src: assetPath("/images/range/brochure-bars.webp"),
@@ -518,12 +529,22 @@ export const SITE_PHOTOS = {
   },
 } satisfies Record<string, ProductImage>;
 
-export type PhotoSet = { images: ProductImage[]; scope: PhotoScope; /** Whose pack a representative photograph shows. */ of?: string };
+export type PhotoSet = {
+  images: ProductImage[];
+  scope: PhotoScope;
+  /** Whose pack a representative image shows. */
+  of?: string;
+  /** True when that image is an illustration rather than a photograph. */
+  drawn?: boolean;
+};
 
 const isPowder = (slug: string) => slug.startsWith("powder-");
 
 /** Powders shown as photographs of our own packs; the rest are still styled images. */
-const PACKED_POWDERS = new Set(["powder-ti64", "powder-cocrmo", "powder-ss316l", "powder-inconel-718"]);
+const PACKED_POWDERS = new Set(["powder-ti64", "powder-cocrmo", "powder-inconel-718"]);
+
+/** Powders shown as illustrations of the pack. */
+const RENDERED_POWDERS = new Set(["powder-ss316l"]);
 
 /**
  * Grades with no photograph of their own pack, shown with a related grade's pack
@@ -545,23 +566,29 @@ const REPRESENTATIVE_PACK: Record<string, { from: string; name: string }> = {
 export function productPhotos(slug: string, categorySlug: string): PhotoSet | null {
   const own = GRADE_IMAGES[slug];
   if (own?.length) {
-    const scope: PhotoScope = !isPowder(slug) ? "grade" : PACKED_POWDERS.has(slug) ? "packaged" : "illustrative";
+    const scope: PhotoScope = !isPowder(slug)
+      ? "grade"
+      : PACKED_POWDERS.has(slug)
+        ? "packaged"
+        : RENDERED_POWDERS.has(slug)
+          ? "rendered"
+          : "illustrative";
     return { images: own.map(based), scope };
   }
   const stand = REPRESENTATIVE_PACK[slug];
-  if (stand) return { images: GRADE_IMAGES[stand.from].slice(0, 1).map(based), scope: "representative", of: stand.name };
+  if (stand) {
+    const images = GRADE_IMAGES[stand.from].slice(0, 1).map(based);
+    return { images, scope: "representative", of: stand.name, drawn: RENDERED_POWDERS.has(stand.from) };
+  }
   if (categorySlug === "metal-powder") return null;
 
-  const familyKey = CATEGORY_IMAGES[categorySlug]
-    ? categorySlug
-    : FAMILY_FALLBACK[categorySlug];
-  const family = familyKey ? CATEGORY_IMAGES[familyKey] : undefined;
+  const family = CATEGORY_IMAGES[categorySlug];
   if (family?.length) return { images: family.slice(0, 2).map(based), scope: "family" };
 
   return { images: [STOCK_IMAGE], scope: "stock" };
 }
 
-/** Photographs for a category page: its own, its parent's, or general stock. */
+/** Photographs for a category page: its own, or general stock. */
 export function categoryPhotos(slug: string): PhotoSet {
   if (slug === "metal-powder") {
     // A wide group shot of our CoCrMo and Ti64 packs leads; the page shows the
@@ -573,17 +600,16 @@ export function categoryPhotos(slug: string): PhotoSet {
   }
   const own = CATEGORY_IMAGES[slug];
   if (own?.length) return { images: own.map(based), scope: "family" };
-  const fallback = FAMILY_FALLBACK[slug];
-  if (fallback && CATEGORY_IMAGES[fallback]?.length) {
-    return { images: CATEGORY_IMAGES[fallback].map(based), scope: "family" };
-  }
   return { images: [STOCK_IMAGE], scope: "stock" };
 }
 
 /** Caption text for a photograph, by scope. */
-export function photoCaption(scope: PhotoScope, subject: string, of?: string): string {
+export function photoCaption(scope: PhotoScope, subject: string, of?: string, drawn?: boolean): string {
   switch (scope) {
+    case "rendered":
+      return `${subject}: illustrative images of the pack. The settings are digitally created and the actual label may differ.`;
     case "representative":
+      if (drawn) return `Representative image: an illustration of our ${of} pack, not ${subject}. A photograph of this grade's own pack is not yet available.`;
       return `Representative photograph: this is our ${of} pack, not ${subject}. A photograph of this grade's own pack is not yet available.`;
     case "grade":
       return `${subject} from our stock.`;

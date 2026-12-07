@@ -41,6 +41,43 @@ const POWDER_CROSSLINKS: Record<string, string[]> = {
   "stainless-steel": ["powder-ss316l"],
 };
 
+/** The 316L powder pack on the stainless steel page, with its way through to the powder. */
+function Ss316lPowder() {
+  const photos = productPhotos("powder-ss316l", "metal-powder");
+  if (!photos) return null;
+  const href = "/products/metal-powder/powder-ss316l";
+  return (
+    <figure className="mt-10">
+      <h3 className="text-xl font-bold text-steel-900">SS316L powder for additive manufacturing</h3>
+      <p className="mt-2 max-w-3xl text-muted">
+        316L stainless steel is also supplied as spherical powder, 15 to 53 µm, in 25 kg pails.
+      </p>
+      <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {photos.images.map((image) => (
+          <li key={image.src}>
+            <Link href={href} className="relative block aspect-3/4 overflow-hidden rounded-lg border border-line">
+              <Image
+                src={image.thumb}
+                alt={image.alt}
+                fill
+                sizes="(max-width: 1024px) 50vw, 280px"
+                className="object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-3 text-sm text-muted">
+        {photoCaption(photos.scope, "SS316L powder")}{" "}
+        <Link href={href} className="font-semibold text-brand-700 hover:underline">
+          See the SS316L powder details
+        </Link>
+        .
+      </figcaption>
+    </figure>
+  );
+}
+
 /**
  * Meta descriptions under ~110 characters waste the snippet. A short category
  * summary gets one plain, true sentence of next steps appended.
@@ -652,6 +689,8 @@ export default async function CategoryPage({ params }: Params) {
             .
           </p>
         )}
+
+        {category.slug === "stainless-steel" && <Ss316lPowder />}
 
         <CtaBand
           heading={isPowder ? "Tell us the grade, particle size and quantity" : "Tell us the grade, size and quantity"}

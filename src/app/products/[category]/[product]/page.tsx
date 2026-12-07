@@ -503,7 +503,7 @@ export default async function ProductPage({ params }: Params) {
                 name={product.name}
                 grade={product.grade ?? product.name}
                 images={photos?.images ?? []}
-                caption={photos ? photoCaption(photos.scope, product.name, photos.of) : null}
+                caption={photos ? photoCaption(photos.scope, product.name, photos.of, photos.drawn) : null}
               />
             )}
             {!isPowder && photos && photos.images.length > 0 && (
