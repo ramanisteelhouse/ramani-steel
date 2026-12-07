@@ -11,7 +11,7 @@ import {
   submittedValues,
   type InquiryResult,
 } from "@/lib/validation";
-import { brochureErrors } from "@/lib/inquiry-result";
+import { companyEmailErrors } from "@/lib/inquiry-result";
 
 /**
  * Enquiry submission.
@@ -81,7 +81,7 @@ export async function submitInquiry(
 
   const data = parsed.data;
 
-  const missing = brochureErrors(data.kind, data.company ?? "", data.email ?? "");
+  const missing = companyEmailErrors(formData, data.company ?? "", data.email ?? "");
   if (Object.keys(missing).length > 0) {
     return {
       ok: false,

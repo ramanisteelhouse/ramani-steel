@@ -237,6 +237,7 @@ function PopupForm({ topic, onDone }: { topic: string; onDone: () => void }) {
   return (
     <form ref={formRef} action={formAction} className="mt-5 space-y-4" noValidate>
       <input type="hidden" name="kind" value="quick_enquiry" />
+      <input type="hidden" name="needsCompany" value="1" />
       <input type="hidden" name="fullName" value="Website visitor (popup)" />
       <input type="hidden" name="renderedAt" defaultValue="" />
       {topic && <input type="hidden" name="productName" value={topic} />}
@@ -259,50 +260,16 @@ function PopupForm({ topic, onDone }: { topic: string; onDone: () => void }) {
         />
       </div>
 
+      <Field name="company" label="Company name" autoComplete="organization" placeholder="Your company" kept={kept("company")} error={errors.company} />
+      <Field name="email" label="Email address" type="email" autoComplete="email" placeholder="you@company.com" kept={kept("email")} error={errors.email} />
+
       <div>
-        <label htmlFor="popup-phone" className="text-sm font-semibold text-steel-700">
-          Your contact number
-        </label>
-        <input
-          id="popup-phone"
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          required
-          defaultValue={kept("phone")}
-          placeholder="+91 81234 56789"
-          aria-invalid={errors.phone ? true : undefined}
-          aria-describedby={errors.phone ? "popup-phone-error" : undefined}
-          className="mt-1.5 min-h-11 w-full rounded-md border border-steel-300 bg-surface-subtle px-3 text-base aria-invalid:border-danger"
-        />
-        {errors.phone && (
-          <p id="popup-phone-error" className="mt-1 text-sm text-danger">
-            {errors.phone}
-          </p>
-        )}
+        <Field name="phone" label="Your contact number" type="tel" autoComplete="tel" placeholder="+91 81234 56789" kept={kept("phone")} error={errors.phone} />
         <label className="mt-2 flex items-center gap-2 text-sm text-muted">
           <input type="checkbox" name="whatsapp" className="size-4" />
           I want to chat over WhatsApp
         </label>
-      </div>
-
-      <div>
-        <label htmlFor="popup-email" className="sr-only">
-          Email address (optional)
-        </label>
-        <input
-          id="popup-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          defaultValue={kept("email")}
-          placeholder="Email address (optional)"
-          aria-invalid={errors.email ? true : undefined}
-          className="min-h-11 w-full rounded-md border border-steel-300 bg-surface-subtle px-3 text-base aria-invalid:border-danger"
-        />
-        {errors.email && <p className="mt-1 text-sm text-danger">{errors.email}</p>}
-        <p className="mt-1.5 text-xs italic text-muted">
+        <p className="mt-2 text-xs italic text-muted">
           Rest assured, your details are secure with us.
         </p>
       </div>
@@ -324,6 +291,44 @@ function PopupForm({ topic, onDone }: { topic: string; onDone: () => void }) {
 
       <Submit />
     </form>
+  );
+}
+
+function Field({
+  name, label, type = "text", autoComplete, placeholder, kept, error,
+}: {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "tel";
+  autoComplete: string;
+  placeholder: string;
+  kept?: string;
+  error?: string;
+}) {
+  const id = `popup-${name}`;
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-semibold text-steel-700">
+        {label} <span aria-hidden="true" className="text-danger">*</span>
+      </label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required
+        defaultValue={kept}
+        placeholder={placeholder}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className="mt-1.5 min-h-11 w-full rounded-md border border-steel-300 bg-surface-subtle px-3 text-base aria-invalid:border-danger"
+      />
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -68,9 +68,9 @@ export function PowderShowcase({
               <Image src={lead.src} alt={lead.alt} fill priority sizes="(max-width: 768px) 100vw, 448px" className="object-contain" />
             </a>
             {rest.length > 0 && (
-              <ul className={`grid gap-px border-t border-line bg-line ${rest.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+              <ul className={`grid gap-px border-t border-line bg-line ${rest.length === 1 ? "grid-cols-1" : rest.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                 {rest.map((image) => (
-                  <li key={image.src} className="relative aspect-square bg-surface-subtle">
+                  <li key={image.src} className={`relative bg-surface-subtle ${rest.length === 1 ? "aspect-2/1" : "aspect-square"}`}>
                     <a href={image.src} target="_blank" rel="noopener" className="absolute inset-0" aria-label={`Open the photograph: ${image.alt}`}>
                       <Image src={image.thumb} alt={image.alt} fill sizes="140px" className="object-contain" />
                     </a>

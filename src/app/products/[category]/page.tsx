@@ -52,7 +52,7 @@ function Ss316lPowder() {
       <p className="mt-2 max-w-3xl text-muted">
         316L stainless steel is also supplied as spherical powder, 15 to 53 µm, in 25 kg pails.
       </p>
-      <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul className="mt-5 grid max-w-2xl grid-cols-2 gap-3">
         {photos.images.map((image) => (
           <li key={image.src}>
             <Link href={href} className="relative block aspect-3/4 overflow-hidden rounded-lg border border-line">
@@ -60,7 +60,7 @@ function Ss316lPowder() {
                 src={image.thumb}
                 alt={image.alt}
                 fill
-                sizes="(max-width: 1024px) 50vw, 280px"
+                sizes="(max-width: 704px) 50vw, 330px"
                 className="object-cover transition-transform duration-500 hover:scale-105"
               />
             </Link>

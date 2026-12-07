@@ -466,8 +466,6 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "powder-ss316l": [
     named("ss316l-powder-pail-studio-white", "Illustration of a 25 kg pail of SS316L-53/15 spherical steel alloy powder with a Ramani Steel House label"),
     named("ss316l-powder-pail-studio-cream", "Illustration of the 25 kg SS316L powder pail, film wrapped, on a plain background"),
-    named("ss316l-powder-pail-lab", "Illustration of the 25 kg SS316L powder pail on a laboratory bench"),
-    named("ss316l-powder-pail-workshop", "Illustration of the 25 kg SS316L powder pail in a workshop"),
   ],
   "powder-inconel-718": [
     named("inconel-718-powder-10kg-pack-front", "A 10 kg pack of Inconel 718 spherical alloy powder with a Ramani Steel House label"),

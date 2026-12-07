@@ -43,12 +43,14 @@ export function normalisePhone(phone: string): string {
 }
 
 /**
- * What the brochure form asks for on top of every other form's rules: a company
- * name and an email address. Both enquiry actions call this, so they cannot drift.
+ * What the brochure form and the popup ask for on top of every other form's rules:
+ * a company name and an email address. Both enquiry actions call this, so they
+ * cannot drift. The brochure is known by its kind; the popup shares its kind with
+ * the short "Get price" box, so it says so with a hidden "needsCompany" field.
  */
-export function brochureErrors(kind: string, company: string, email: string): Record<string, string> {
+export function companyEmailErrors(formData: FormData, company: string, email: string): Record<string, string> {
   const errors: Record<string, string> = {};
-  if (kind !== "download") return errors;
+  if (formData.get("kind") !== "download" && !formData.get("needsCompany")) return errors;
   if (company.trim().length < 2) errors.company = "Please enter your company name.";
   if (!email.trim()) errors.email = "Please enter your email address.";
   return errors;
