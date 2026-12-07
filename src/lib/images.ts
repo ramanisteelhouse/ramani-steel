@@ -192,20 +192,32 @@ export const RANGE_IMAGES: Record<string, ProductImage & { width: number; height
 /**
  * Photographs for the industry cards and pages, from the company brochure
  * (scripts/import-brochure-photos.mjs). Stock imagery of the industry, not of our
- * material, so every use is labelled "Illustrative image". A pharmaceutical photo
- * is absent: the brochure has none, and that card falls back to our own stainless
- * stock photograph.
+ * material, so every use is labelled "Illustrative image". The brochure has no
+ * pharmaceutical photo; that one is from Pexels (scripts/import-industry-photos.mjs).
  */
 export const INDUSTRY_PHOTOS: Record<string, ProductImage & { width: number; height: number }> = {
   aerospace: { src: "/images/industries/aerospace.webp", thumb: "/images/industries/aerospace-sm.webp", width: 648, height: 486, alt: "An aircraft being worked on in a maintenance hangar" },
   "oil-and-gas": { src: "/images/industries/oil-and-gas.webp", thumb: "/images/industries/oil-and-gas-sm.webp", width: 880, height: 660, alt: "A refinery and process plant at dusk" },
   chemical: { src: "/images/industries/chemical.webp", thumb: "/images/industries/chemical-sm.webp", width: 1005, height: 754, alt: "Stainless steel storage tanks at a chemical plant" },
+  pharmaceutical: { src: "/images/industries/pharmaceutical.webp", thumb: "/images/industries/pharmaceutical-sm.webp", width: 1200, height: 900, alt: "Technicians in cleanroom suits at a sterile pharmaceutical filling line" },
   medical: { src: "/images/industries/medical.webp", thumb: "/images/industries/medical-sm.webp", width: 827, height: 620, alt: "A surgical team operating, with instruments laid out in the foreground" },
   automobile: { src: "/images/industries/automobile.webp", thumb: "/images/industries/automobile-sm.webp", width: 625, height: 469, alt: "Robots welding car bodies on an automotive assembly line" },
   "ev-battery": { src: "/images/industries/ev-battery.webp", thumb: "/images/industries/ev-battery-sm.webp", width: 1000, height: 750, alt: "An electric vehicle chassis with its lithium-ion battery pack shown" },
   construction: { src: "/images/industries/construction.webp", thumb: "/images/industries/construction-sm.webp", width: 1024, height: 768, alt: "Workers on construction scaffolding at sunset" },
   electrical: { src: "/images/industries/electrical.webp", thumb: "/images/industries/electrical-sm.webp", width: 810, height: 608, alt: "A technician working on a circuit board with a finned heat sink" },
 };
+
+/** Further stock views for an industry page's gallery, labelled like the photos above. */
+const INDUSTRY_GALLERY: Record<string, ProductImage[]> = {
+  pharmaceutical: [
+    { src: "/images/industries/pharmaceutical-plant.webp", thumb: "/images/industries/pharmaceutical-plant-sm.webp", alt: "A stainless steel process vessel with sanitary pipework and valves" },
+  ],
+};
+
+export const industryGallery = (slug: string) =>
+  (INDUSTRY_GALLERY[slug] ?? []).map((image) => ({
+    ...image, src: assetPath(image.src), thumb: assetPath(image.thumb), illustrative: true as const,
+  }));
 
 export const industryPhoto = (slug: string) => {
   const image = INDUSTRY_PHOTOS[slug];

@@ -118,7 +118,7 @@ export const INDUSTRY_PROFILES: Record<string, IndustryProfile> = {
       { slug: "hastelloy-c276", why: "Process equipment handling reducing acids." },
       { slug: "titanium-grade-2", why: "Chloride-bearing process equipment." },
     ],
-    imageSets: ["stainless-steel", "hastelloy"],
+    imageSets: ["hastelloy"],
     faqs: [
       {
         question: "Why is 316L specified instead of 316 for pharmaceutical equipment?",

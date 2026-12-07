@@ -11,7 +11,7 @@ import {
   getCategories, getIndustries, getIndustry, getProducts, productPath,
   type Category,
 } from "@/lib/data";
-import { categoryImage, categoryImages, industryPhoto, type ProductImage } from "@/lib/images";
+import { categoryImage, categoryImages, industryGallery, industryPhoto, type ProductImage } from "@/lib/images";
 import { industryProfile } from "@/lib/industries";
 import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
 import { INDUSTRY_SEO } from "@/lib/seo-pages";
@@ -89,7 +89,7 @@ export default async function IndustryPage({ params }: Params) {
   const brochureHero = industryPhoto(slug);
   const [ownHero, ...ownRest] = images;
   const hero = brochureHero ?? ownHero;
-  const gallery = brochureHero ? images : ownRest;
+  const gallery: (ProductImage & { illustrative?: boolean })[] = [...industryGallery(slug), ...(brochureHero ? images : ownRest)];
 
   const others = industries.filter((i) => i.slug !== slug);
 
@@ -197,6 +197,11 @@ export default async function IndustryPage({ params }: Params) {
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover"
                 />
+                {image.illustrative && (
+                  <figcaption className="absolute bottom-2 left-2 rounded bg-steel-900/75 px-2 py-1 text-xs text-white">
+                    Illustrative image
+                  </figcaption>
+                )}
               </figure>
             ))}
           </div>
