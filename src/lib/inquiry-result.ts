@@ -42,6 +42,18 @@ export function normalisePhone(phone: string): string {
   return phone.trim().replace(/^\(\s*(\+?\d+)\s*\)\s*/, "$1 ").trim();
 }
 
+/**
+ * What the brochure form asks for on top of every other form's rules: a company
+ * name and an email address. Both enquiry actions call this, so they cannot drift.
+ */
+export function brochureErrors(kind: string, company: string, email: string): Record<string, string> {
+  const errors: Record<string, string> = {};
+  if (kind !== "download") return errors;
+  if (company.trim().length < 2) errors.company = "Please enter your company name.";
+  if (!email.trim()) errors.email = "Please enter your email address.";
+  return errors;
+}
+
 /** A mailto: link that carries what the buyer typed, for when sending fails. */
 export function enquiryMailto(to: string, formData: FormData): string {
   const get = (key: string) => {

@@ -44,7 +44,7 @@ export default function BrochurePage() {
           as="h1"
           eyebrow="Brochure"
           title="Download our company brochure"
-          description={`The ${SITE.name} company brochure, a four-page PDF you can keep or forward to your purchase team. Leave your mobile number and the download opens straight away.`}
+          description={`The ${SITE.name} company brochure, a four-page PDF you can keep or forward to your purchase team. Enter your company name, email and mobile number, and the download opens straight away.`}
         />
         <div className="mt-8">
           <BrochureGate />

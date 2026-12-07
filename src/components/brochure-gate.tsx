@@ -10,7 +10,9 @@ import { FORMS_UNAVAILABLE, assetPath } from "@/lib/build-mode";
 import { BROCHURE_PATH } from "@/lib/site";
 import type { InquiryResult } from "@/lib/inquiry-result";
 
-const UNLOCK_KEY = "rsh-brochure-unlocked";
+// Changed when company and email became required, so a browser unlocked by the old
+// phone-only form is asked once more.
+const UNLOCK_KEY = "rsh-brochure-unlocked-2";
 
 /** Has this browser already submitted? Read from storage without a render-time mismatch. */
 function useRemembered(): boolean {
@@ -31,7 +33,7 @@ function useRemembered(): boolean {
 }
 
 /**
- * The brochure, released once the visitor leaves a contact number.
+ * The brochure, released once the visitor leaves company name, email and mobile.
  *
  * Be clear about what this is. The site is static files, so the PDF is an
  * ordinary public file: the gate is a prompt for a lead, not access control.
@@ -119,46 +121,9 @@ function GateForm() {
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div>
-        <label htmlFor="brochure-phone" className="text-sm font-semibold text-steel-700">
-          Your mobile number
-        </label>
-        <input
-          id="brochure-phone"
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          required
-          defaultValue={kept("phone")}
-          placeholder="+91 81234 56789"
-          aria-invalid={errors.phone ? true : undefined}
-          aria-describedby={errors.phone ? "brochure-phone-error" : undefined}
-          className="mt-1.5 min-h-11 w-full rounded-md border border-steel-300 bg-surface px-3 text-base aria-invalid:border-danger"
-        />
-        {errors.phone && (
-          <p id="brochure-phone-error" className="mt-1 text-sm text-danger">
-            {errors.phone}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="brochure-email" className="text-sm font-semibold text-steel-700">
-          Email address <span className="font-normal text-muted">(optional)</span>
-        </label>
-        <input
-          id="brochure-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          defaultValue={kept("email")}
-          placeholder="you@company.com"
-          aria-invalid={errors.email ? true : undefined}
-          className="mt-1.5 min-h-11 w-full rounded-md border border-steel-300 bg-surface px-3 text-base aria-invalid:border-danger"
-        />
-        {errors.email && <p className="mt-1 text-sm text-danger">{errors.email}</p>}
-      </div>
+      <Field name="company" label="Company name" autoComplete="organization" placeholder="Your company" kept={kept("company")} error={errors.company} />
+      <Field name="email" label="Email address" type="email" autoComplete="email" placeholder="you@company.com" kept={kept("email")} error={errors.email} />
+      <Field name="phone" label="Your mobile number" type="tel" autoComplete="tel" placeholder="+91 81234 56789" kept={kept("phone")} error={errors.phone} />
 
       {state && !state.ok && !state.fieldErrors && (
         <p className="text-sm text-danger">
@@ -180,6 +145,44 @@ function GateForm() {
         Rest assured, your details are secure with us. We use them only to reply to you.
       </p>
     </form>
+  );
+}
+
+function Field({
+  name, label, type = "text", autoComplete, placeholder, kept, error,
+}: {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "tel";
+  autoComplete: string;
+  placeholder: string;
+  kept?: string;
+  error?: string;
+}) {
+  const id = `brochure-${name}`;
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-semibold text-steel-700">
+        {label} <span aria-hidden="true" className="text-danger">*</span>
+      </label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required
+        defaultValue={kept}
+        placeholder={placeholder}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className="mt-1.5 min-h-11 w-full rounded-md border border-steel-300 bg-surface px-3 text-base aria-invalid:border-danger"
+      />
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 
