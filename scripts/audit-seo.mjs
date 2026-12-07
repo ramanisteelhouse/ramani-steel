@@ -39,7 +39,10 @@ const pages = walk(root)
   .filter((f) => f.endsWith("index.html") || f.endsWith(".html"))
   .map((file) => ({ file, rel: path.relative(root, file).replace(/\\/g, "/"), html: fs.readFileSync(file, "utf8") }))
   // Redirect stubs for old URLs are not content pages.
-  .filter((p) => !p.html.includes('http-equiv="refresh"'));
+  .filter((p) => !p.html.includes('http-equiv="refresh"'))
+  // Legacy copies of real pages (contact.html and similar) are noindex and carry the
+  // slash URL's canonical. They are alternates, so the duplicate checks skip them.
+  .filter((p) => !/<meta name="robots" content="[^"]*noindex/.test(p.html));
 
 const errors = [];
 const warnings = [];

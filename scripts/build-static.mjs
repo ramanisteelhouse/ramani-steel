@@ -151,6 +151,28 @@ if (mode === "production") {
     const target = new URL(rule.destination.replace(/\/?$/, "/"), siteUrl).toString();
     const file = join(out, rule.source.replace(/^\//, ""));
     mkdirSync(dirname(file), { recursive: true });
+
+    // GitHub Pages serves out/contact.html for the bare URL /contact as well as for
+    // /contact.html. Where a real page folder has the same name (contact/, about/,
+    // quality/), a stub there hides the page behind a "Moved" redirect, and Search
+    // Console reports the bare URL as a page with a redirect. Copy the real page
+    // instead: its canonical already names the slash URL, so the copy adds no
+    // competing address.
+    const realPage = join(out, rule.source.replace(/\.html$/, "").replace(/^\//, ""), "index.html");
+    if (existsSync(realPage)) {
+      // Served but not indexed: the slash URL is the one that ranks.
+      const robots = '<meta name="robots" content="noindex, follow"/>';
+      const html = readFileSync(realPage, "utf8");
+      writeFileSync(
+        file,
+        /<meta name="robots"[^>]*>/.test(html)
+          ? html.replace(/<meta name="robots"[^>]*>/, robots)
+          : html.replace("<head>", `<head>${robots}`),
+      );
+      stubs++;
+      continue;
+    }
+
     writeFileSync(
       file,
       `<!doctype html>
