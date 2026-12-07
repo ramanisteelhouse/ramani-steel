@@ -120,6 +120,7 @@ export default function QualityPage() {
 
 function CertificateCard({ cert }: { cert: Certification }) {
   const issued = formatDate(cert.issuedOn);
+  const validUntil = formatDate(cert.expiresOn);
 
   return (
     <div className="flex flex-col rounded-lg border border-line bg-surface p-6">
@@ -130,6 +131,11 @@ function CertificateCard({ cert }: { cert: Certification }) {
         {cert.relevance}
       </p>
 
+      <div className="mt-4 text-sm leading-relaxed text-muted">
+        <h3 className="font-semibold text-steel-900">Scope</h3>
+        <p className="mt-1">{cert.scope}</p>
+      </div>
+
       <dl className="mt-5 space-y-2 border-t border-line pt-5 text-sm">
         {/* Rows are omitted, not blanked, when a value is genuinely unknown. */}
         {cert.certificateNumber && (
@@ -137,6 +143,7 @@ function CertificateCard({ cert }: { cert: Certification }) {
         )}
         {cert.issuedBy && <Row label="Issued by" value={cert.issuedBy} />}
         {issued && <Row label="Issued" value={issued} />}
+        {validUntil && <Row label="Valid until" value={validUntil} />}
       </dl>
 
       {!cert.certificateNumber && (

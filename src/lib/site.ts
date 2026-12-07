@@ -295,8 +295,8 @@ export type Certification = {
   issuedBy: string | null;
   issuedOn: string | null;
   /**
-   * Kept for our own records only. Deliberately not shown on the site or sent in
-   * schema: a static page would keep printing a lapsed date after renewal.
+   * Shown on the Quality page as "Valid until", and omitted when null. Update it
+   * with every renewal: a static page keeps printing whatever date it was given.
    */
   expiresOn: string | null;
   scope: string;
