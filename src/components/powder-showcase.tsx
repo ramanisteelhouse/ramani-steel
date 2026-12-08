@@ -70,9 +70,9 @@ export function PowderShowcase({
             {rest.length > 0 && (
               <ul className={`grid gap-px border-t border-line bg-line ${rest.length === 1 ? "grid-cols-1" : rest.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                 {rest.map((image) => (
-                  <li key={image.src} className={`relative bg-surface-subtle ${rest.length === 1 ? "aspect-2/1" : "aspect-square"}`}>
+                  <li key={image.src} className={`relative bg-surface-subtle ${rest.length === 1 ? "aspect-4/3" : "aspect-square"}`}>
                     <a href={image.src} target="_blank" rel="noopener" className="absolute inset-0" aria-label={`Open the photograph: ${image.alt}`}>
-                      <Image src={image.thumb} alt={image.alt} fill sizes="140px" className="object-contain" />
+                      <Image src={image.thumb} alt={image.alt} fill sizes={rest.length === 1 ? "(max-width: 576px) 100vw, 505px" : "180px"} className="object-contain" />
                     </a>
                   </li>
                 ))}

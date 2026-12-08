@@ -309,7 +309,7 @@ export const PAGE_SEO = {
   about: {
     titles: ["About Ramani Steel House | Metal Stockist in Mumbai Since 1974", "About Ramani Steel House | Metal Stockists Since 1974"],
     description:
-      "Family-owned Mumbai firm importing and stockholding nickel alloys, stainless steel and titanium since 1974, working with Nippon Steel Stainless Corporation.",
+      "Family-owned Mumbai firm importing and stockholding nickel alloys, stainless steel and titanium since 1974, working with Nippon Steel Stainless Steel Corporation.",
   },
   quality: {
     titles: ["AS9120 & ISO 9001 Certified Metal Stockist | Mumbai", "AS9120, ISO 9001 Certified Stockist, Mumbai"],

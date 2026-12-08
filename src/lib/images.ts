@@ -90,7 +90,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
   ],
   "duplex-super-duplex": [
     { src: "/images/products/duplex-super-duplex-1.webp", thumb: "/images/products/duplex-super-duplex-1-sm.webp",
-      alt: "Super duplex plate carrying Nippon Steel Stainless Corporation mill marking" },
+      alt: "Super duplex plate carrying Nippon Steel Stainless Steel Corporation mill marking" },
     { src: "/images/products/duplex-super-duplex-2.webp", thumb: "/images/products/duplex-super-duplex-2-sm.webp",
       alt: "Super duplex stainless plate in stock" },
   ],
@@ -115,7 +115,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
 export const NSSC_IMAGE: ProductImage = {
   src: assetPath("/images/products/nssc-plate.webp"),
   thumb: assetPath("/images/products/nssc-plate-sm.webp"),
-  alt: "Super duplex plate stamped with Nippon Steel Stainless Corporation mill markings",
+  alt: "Super duplex plate stamped with Nippon Steel Stainless Steel Corporation mill markings",
 };
 
 /**
@@ -127,7 +127,7 @@ export const VISIT_IMAGES = {
   plaque: {
     src: assetPath("/images/visits/nssc-plaque-visit.webp"),
     thumb: assetPath("/images/visits/nssc-plaque-visit-sm.webp"),
-    alt: "Nippon Steel Stainless Corporation representatives with the Ramani Steel House team, holding a commemorative plate marking 50 years of the company",
+    alt: "Nippon Steel Stainless Steel Corporation representatives with the Ramani Steel House team, holding a commemorative plate marking 50 years of the company",
     width: 1400,
     height: 1283,
   },
@@ -422,7 +422,7 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "super-duplex-32750": [{
     src: "/images/products/duplex-super-duplex-1.webp",
     thumb: "/images/products/duplex-super-duplex-1-sm.webp",
-    alt: "Super duplex plate stamped GRADE 2507, 10 x 2000 x 6000 mm, with Nippon Steel Stainless Corporation mill markings",
+    alt: "Super duplex plate stamped GRADE 2507, 10 x 2000 x 6000 mm, with Nippon Steel Stainless Steel Corporation mill markings",
   }],
   "stainless-steel-304": [
     {
@@ -481,7 +481,7 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
   ],
   "powder-inconel-718": [
     named("inconel-718-powder-10kg-pack-front", "A 10 kg pack of Inconel 718 spherical alloy powder with a Ramani Steel House label"),
-    named("inconel-718-powder-10kg-packs", "Four 10 kg packs of Inconel 718 powder"),
+    named("inconel-718-powder-10kg-pack-label-close", "Close-up of the Inconel 718 15/53 powder label showing product number, size, lot and 10 kg quantity"),
   ],
   "powder-alsi10mg": [grade("powder-alsi10mg", 1, "AlSi10Mg aluminium alloy metal powder for additive manufacturing, illustrative image")],
 };

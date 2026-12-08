@@ -11,7 +11,7 @@ import {
   submittedValues,
   type InquiryResult,
 } from "@/lib/validation";
-import { companyEmailErrors } from "@/lib/inquiry-result";
+import { requiredFieldErrors } from "@/lib/inquiry-result";
 
 /**
  * Enquiry submission.
@@ -65,9 +65,10 @@ export async function submitInquiry(
 ): Promise<InquiryResult> {
   const parsed = inquirySchema.safeParse(Object.fromEntries(formData));
 
-  if (!parsed.success) {
-    const fieldErrors: Record<string, string> = {};
-    for (const issue of parsed.error.issues) {
+  const missing = requiredFieldErrors(formData);
+  if (!parsed.success || Object.keys(missing).length > 0) {
+    const fieldErrors: Record<string, string> = { ...missing };
+    for (const issue of parsed.error?.issues ?? []) {
       const key = String(issue.path[0] ?? "form");
       fieldErrors[key] ??= issue.message;
     }
@@ -80,16 +81,6 @@ export async function submitInquiry(
   }
 
   const data = parsed.data;
-
-  const missing = companyEmailErrors(formData, data.company ?? "", data.email ?? "");
-  if (Object.keys(missing).length > 0) {
-    return {
-      ok: false,
-      message: "Please check the highlighted fields.",
-      fieldErrors: missing,
-      values: submittedValues(formData),
-    };
-  }
 
   // Honeypot: a real user never sees this field, so any value means a bot. Answer
   // as though it succeeded rather than revealing that the check exists.

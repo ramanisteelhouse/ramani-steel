@@ -143,6 +143,8 @@ export default async function HomePage() {
     <>
       <JsonLd json={jsonLdGraph(faqSchema(FAQS))} />
 
+      <PowderLaunchBanner />
+
       {/* ---------------------------------------------------------------- Hero */}
       <HeroSlider slides={HERO_SLIDES}>
       <section className="relative isolate overflow-hidden bg-carbon">
@@ -317,25 +319,17 @@ export default async function HomePage() {
               Mill collaboration
             </p>
             <h2 className="text-display-sm text-steel-900">
-              In collaboration with Nippon Steel Stainless Corporation, Japan
+              A letter of intention from Nippon Steel Stainless Steel Corporation, Japan
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              On {NIPPON_PARTNERSHIP.letter.date}, {NIPPON_PARTNERSHIP.letter.from}{" "}
-              issued a letter of intent to collaborate with {SITE.name} on{" "}
-              {NIPPON_PARTNERSHIP.activitiesText}, and to jointly promote and
-              expand the business of its stainless steel and nickel alloy plates.
-            </p>
-            <p className="mt-4 leading-relaxed text-muted">
-              The collaboration covers {NIPPON_PARTNERSHIP.scope.toLowerCase()}. Our
-              other grades come through our wider mill network, and material is
-              supplied with the mill test certificate for the heat you receive.
+              On {NIPPON_PARTNERSHIP.letter.date}, NSSC expressed its firm intention to
+              collaborate with {SITE.name} on the {NIPPON_PARTNERSHIP.activitiesText} of
+              its stainless steel and nickel alloy plates in India.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/about#nippon-letter">Read the letter</ButtonLink>
               <ButtonLink href="/about" variant="secondary">
-                About the company
-              </ButtonLink>
-              <ButtonLink href="/brochure" variant="secondary">
-                Download the brochure
+                About us
               </ButtonLink>
             </div>
           </div>
@@ -488,6 +482,34 @@ export default async function HomePage() {
         </div>
       </Section>
     </>
+  );
+}
+
+/** Announces the powder range. The whole banner is one link to the powder page. */
+function PowderLaunchBanner() {
+  const photo = rangeImage("metal-powder");
+  return (
+    <aside aria-label="New launch: metal powders" className="border-b border-white/10 bg-brand-800">
+      <Link href="/products/metal-powder" className="group container-page flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-5">
+        {photo && (
+          <Image src={photo.thumb} alt="" aria-hidden="true" width={96} height={72} className="hidden h-18 w-24 shrink-0 rounded-md object-cover sm:block" />
+        )}
+        <span className="flex-1">
+          <span className="inline-block rounded-full bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-steel-900">
+            New launch
+          </span>
+          <span className="mt-1.5 block text-lg font-bold leading-snug text-white">
+            We have launched metal powders for additive manufacturing
+          </span>
+          <span className="block text-sm text-white/85">
+            Nickel, titanium, stainless steel, cobalt-chrome and aluminium alloy powders.
+          </span>
+        </span>
+        <span className="shrink-0 self-start rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-steel-900 transition-colors group-hover:bg-steel-100 sm:self-auto">
+          Explore metal powders →
+        </span>
+      </Link>
+    </aside>
   );
 }
 

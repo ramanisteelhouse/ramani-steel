@@ -196,7 +196,7 @@ export const POWDER_SHEETS: Record<string, PowderSheet> = {
       cuts: [
         { application: "Laser PBF", cut: "15 – 45 µm", d10: "21.0", d50: "37.0", d90: "50.0" },
         { application: "Laser PBF", cut: "15 – 53 µm", d10: "24.0", d50: "38.0", d90: "60.0" },
-        { application: "Electron beam PBF / DED", cut: "45 – 106 µm", d10: "60.7", d50: "80.3", d90: "106.0" },
+        { application: "Electron beam PBF / DED", cut: "45 – 105 µm", d10: "60.7", d50: "80.3", d90: "106.0" },
       ],
     },
     properties: {

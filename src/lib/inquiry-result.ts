@@ -43,16 +43,29 @@ export function normalisePhone(phone: string): string {
 }
 
 /**
- * What the brochure form and the popup ask for on top of every other form's rules:
- * a company name and an email address. Both enquiry actions call this, so they
- * cannot drift. The brochure is known by its kind; the popup shares its kind with
- * the short "Get price" box, so it says so with a hidden "needsCompany" field.
+ * What a form insists on beyond the name and phone every form checks. Both enquiry
+ * actions call this, so they cannot drift.
+ *
+ *  - The full enquiry form ("needsAll"): every field on it.
+ *  - The brochure (known by its kind) and the popup ("needsCompany", as it shares
+ *    its kind with the short "Get price" box): company name and email address.
  */
-export function companyEmailErrors(formData: FormData, company: string, email: string): Record<string, string> {
+export function requiredFieldErrors(formData: FormData): Record<string, string> {
   const errors: Record<string, string> = {};
-  if (formData.get("kind") !== "download" && !formData.get("needsCompany")) return errors;
-  if (company.trim().length < 2) errors.company = "Please enter your company name.";
-  if (!email.trim()) errors.email = "Please enter your email address.";
+  const all = Boolean(formData.get("needsAll"));
+  if (!all && formData.get("kind") !== "download" && !formData.get("needsCompany")) return errors;
+
+  const empty = (key: string, least = 1) => String(formData.get(key) ?? "").trim().length < least;
+  if (empty("company", 2)) errors.company = "Please enter your company name.";
+  if (empty("email")) errors.email = "Please enter your email address.";
+  if (!all) return errors;
+
+  if (empty("quantity")) errors.quantity = "Please enter the quantity you need.";
+  if (empty("country")) errors.country = "Please enter your country.";
+  if (empty("specification")) errors.specification = "Please enter the size or specification.";
+  if (empty("message")) errors.message = "Please tell us your requirement.";
+  // Only the powder pages ask for an application, so only they are held to it.
+  if (formData.has("application") && empty("application")) errors.application = "Please choose your application.";
   return errors;
 }
 

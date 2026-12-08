@@ -69,7 +69,7 @@ export default function AboutPage() {
       <Section tone="subtle">
         <SectionHeading
           eyebrow="Partnership"
-          title="Nippon Steel Stainless Corporation, Japan"
+          title="Nippon Steel Stainless Steel Corporation, Japan"
         />
         <div className="mt-6 max-w-3xl space-y-4 text-muted">
           <p>
@@ -85,13 +85,30 @@ export default function AboutPage() {
           </p>
         </div>
 
+        {/* The letter's words, set out as a letter. A transcription, not a scan, so it
+            carries no signature, seal or logo of NSSC's. */}
+        <figure id="nippon-letter" className="mt-10 max-w-3xl scroll-mt-28">
+          <div className="rounded-lg border border-line border-t-4 border-t-brand-600 bg-surface p-6 shadow-sm sm:p-10">
+            <p className="text-lg font-bold text-steel-900">NIPPON STEEL Stainless Steel Corporation</p>
+            <p className="text-sm text-muted">Japan</p>
+            <p className="mt-6 text-sm text-muted sm:text-right">{NIPPON_PARTNERSHIP.letter.date}</p>
+            <p className="mt-4 font-semibold text-steel-900">Subject: {NIPPON_PARTNERSHIP.letter.subject}</p>
+            <blockquote className="mt-5 leading-loose text-steel-800">
+              <p>{NIPPON_PARTNERSHIP.letter.body}</p>
+            </blockquote>
+          </div>
+          <figcaption className="mt-3 text-sm text-muted">
+            Text of the letter of intention to {SITE.name}.
+          </figcaption>
+        </figure>
+
         {/* The visit itself. A photograph of the delegation and the commemorative
             plate is a stronger signal than the sentence above it. */}
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <figure className="overflow-hidden rounded-lg border border-line bg-surface">
             <Image
               src={VISIT_IMAGES.plaque.src}
-              alt="Nippon Steel Stainless Corporation delegation presenting a commemorative plate to the Ramani Steel House partners marking 50 years"
+              alt="Nippon Steel Stainless Steel Corporation delegation presenting a commemorative plate to the Ramani Steel House partners marking 50 years"
               width={VISIT_IMAGES.plaque.width}
               height={VISIT_IMAGES.plaque.height}
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -106,7 +123,7 @@ export default function AboutPage() {
           <figure className="overflow-hidden rounded-lg border border-line bg-surface">
             <Image
               src={assetPath("/images/about/nssc-visit-1.webp")}
-              alt="Representatives of Nippon Steel Stainless Corporation with the Ramani Steel House team at the Mumbai office"
+              alt="Representatives of Nippon Steel Stainless Steel Corporation with the Ramani Steel House team at the Mumbai office"
               width={1200}
               height={900}
               sizes="(max-width: 768px) 100vw, 50vw"

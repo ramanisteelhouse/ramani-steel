@@ -22,12 +22,9 @@ const UTM_KEYS = [
 /**
  * Quote / enquiry form.
  *
- * Nine fields, two of them required: name and phone, the only two the server checks
- * (see inquirySchema). Every additional required field on a B2B quote form costs
- * conversions, so email, quantity, specification and the message are optional
- * prompts that help the sales team rather than gates on the buyer. They were once
- * marked required here while the server accepted them empty, so the asterisks
- * promised a check that never happened.
+ * Every field is required, as the company asks. The hidden "needsAll" field is what
+ * makes the enquiry actions check them (requiredFieldErrors), so an asterisk here
+ * is always backed by a check.
  *
  * UTM parameters are read from the URL and passed through as hidden fields so the
  * sales team can see which campaign produced a lead.
@@ -126,6 +123,7 @@ function QuoteFormFields({
   return (
     <form ref={formRef} action={formAction} className="flex flex-col gap-4" noValidate>
       <input type="hidden" name="kind" value={kind} />
+      <input type="hidden" name="needsAll" value="1" />
       {productName && <input type="hidden" name="productName" value={productName} />}
       {productSlug && <input type="hidden" name="productSlug" value={productSlug} />}
 
@@ -158,8 +156,8 @@ function QuoteFormFields({
 
       <div className={cx("grid gap-4", !compact && "sm:grid-cols-2")}>
         <Field id={`${baseId}-name`} name="fullName" defaultValue={kept("fullName")} label="Your name" required error={errors.fullName} autoComplete="name" />
-        <Field id={`${baseId}-company`} name="company" defaultValue={kept("company")} label="Company" error={errors.company} autoComplete="organization" />
-        <Field id={`${baseId}-email`} name="email" defaultValue={kept("email")} label="Work email" type="email" error={errors.email} autoComplete="email" inputMode="email" />
+        <Field id={`${baseId}-company`} name="company" defaultValue={kept("company")} required label="Company" error={errors.company} autoComplete="organization" />
+        <Field id={`${baseId}-email`} name="email" defaultValue={kept("email")} required label="Work email" type="email" error={errors.email} autoComplete="email" inputMode="email" />
         <Field id={`${baseId}-phone`} name="phone" defaultValue={kept("phone")} label="Phone" type="tel" required error={errors.phone} autoComplete="tel" inputMode="tel" />
       </div>
 
@@ -171,14 +169,14 @@ function QuoteFormFields({
       )}
 
       <div className={cx("grid gap-4", !compact && "sm:grid-cols-2")}>
-        <Field id={`${baseId}-quantity`} name="quantity" defaultValue={kept("quantity")} label="Quantity required" hint="e.g. 500 kg, 2 MT" error={errors.quantity} />
-        <Field id={`${baseId}-country`} name="country" defaultValue={kept("country")} label="Country" error={errors.country} autoComplete="country-name" />
+        <Field id={`${baseId}-quantity`} name="quantity" defaultValue={kept("quantity")} required label="Quantity required" hint="e.g. 500 kg, 2 MT" error={errors.quantity} />
+        <Field id={`${baseId}-country`} name="country" defaultValue={kept("country")} required label="Country" error={errors.country} autoComplete="country-name" />
       </div>
 
       {applicationOptions && (
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${baseId}-application`} className="text-sm font-semibold text-steel-800">
-            Your application
+            Your application <span className="text-danger">*</span>
           </label>
           {/* A select ignores a changed defaultValue once mounted, so after a failed
               submit it is remounted with the kept choice as its key. */}
@@ -186,22 +184,31 @@ function QuoteFormFields({
             key={`application-${kept("application") ?? ""}`}
             id={`${baseId}-application`}
             name="application"
+            required
             defaultValue={kept("application") ?? ""}
-            className="min-h-11 rounded-md border border-steel-300 bg-surface px-3 py-2.5 text-base text-ink"
+            aria-invalid={errors.application ? true : undefined}
+            aria-describedby={errors.application ? `${baseId}-application-error` : undefined}
+            className={cx(
+              "min-h-11 rounded-md border bg-surface px-3 py-2.5 text-base text-ink",
+              errors.application ? "border-danger" : "border-steel-300",
+            )}
           >
             <option value="">Choose one</option>
             {applicationOptions.map((option) => (
               <option key={option} value={option}>{option}</option>
             ))}
           </select>
+          {errors.application && (
+            <p id={`${baseId}-application-error`} className="text-sm text-danger">{errors.application}</p>
+          )}
         </div>
       )}
 
-      <Field id={`${baseId}-spec`} name="specification" defaultValue={kept("specification")} label="Size or specification" hint="Thickness, width, length, grade or standard" error={errors.specification} />
+      <Field id={`${baseId}-spec`} name="specification" defaultValue={kept("specification")} required label="Size or specification" hint="Thickness, width, length, grade or standard" error={errors.specification} />
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${baseId}-message`} className="text-sm font-semibold text-steel-800">
-          Your requirement
+          Your requirement <span className="text-danger">*</span>
         </label>
         {applicationOptions && (
           <p className="text-xs text-muted">
@@ -211,6 +218,7 @@ function QuoteFormFields({
         <textarea
           id={`${baseId}-message`}
           name="message"
+          required
           defaultValue={kept("message")}
           rows={4}
           aria-describedby={errors.message ? `${baseId}-message-error` : undefined}

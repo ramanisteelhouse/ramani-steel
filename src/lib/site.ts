@@ -102,7 +102,7 @@ export const SITE = {
 
   phones: ["+91 22 6636 2224", "+91 22 2242 1388"],
   /** Sales mobiles, listed after the landlines. */
-  mobiles: ["+91 83697 24730", "+91 80976 53930", "+91 81691 82418"],
+  mobiles: ["+91 80976 53930", "+91 81691 82418"],
   email: "mac@ramanisteel.com",
   /** Every address that takes enquiries; the first is the main one. */
   emails: ["mac@ramanisteel.com", "mayank@ramanisteel.com", "ramanioffice@gmail.com"],
@@ -195,9 +195,15 @@ export const NIPPON_PARTNERSHIP = {
    * statement of intent to collaborate, not an appointment or an agency, and the
    * site's wording must not say more than that.
    */
-  letter: { from: "Nippon Steel Stainless Corporation (NSSC)", date: "8 June 2023" },
+  letter: {
+    from: "Nippon Steel Stainless Steel Corporation (NSSC)",
+    date: "8 June 2023",
+    subject: "Letter of Intention",
+    /** The company's own transcription. Quoted as written; do not polish it. */
+    body: "We, NIPPON STEEL Stainless Steel Corporation, hereby express our firm intention to collaborate with RAMANI STEEL HOUSE to Stockholding & Distribution, Sales, jointly promote and expand the business of Stainless Steel Plates and Nickel Alloys Plates produced by us in India establishing mutual and tight relationship between the both companies.",
+  },
   partners: [
-    "Nippon Steel Stainless Corporation (NSSC)",
+    "Nippon Steel Stainless Steel Corporation (NSSC)",
     "Nippon Steel Trading Corporation (NST)",
   ],
   country: "Japan",
