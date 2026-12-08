@@ -41,9 +41,12 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   authors: [{ name: SITE.name }],
   formatDetection: { telephone: true, address: true, email: true },
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION && {
-    verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION },
-  }),
+  // Ownership proofs for the search engines' webmaster tools. Bing asks that its
+  // tag (and public/BingSiteAuth.xml) stay in place after verification.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION && { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }),
+    other: { "msvalidate.01": "76798CF82C9D5D5538A6308DA3D94687" },
+  },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

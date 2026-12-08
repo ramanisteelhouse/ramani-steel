@@ -31,6 +31,7 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from "
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { changedUrls, isProduction, liveManifest, submit, waitUntilLive, writeManifest } from "./indexnow.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const target = process.argv[2];
@@ -66,6 +67,11 @@ const offenders = files.filter((f) => FORBIDDEN.some((re) => re.test(f)));
 if (offenders.length) {
   fail(`refusing to publish — these files must never go to a public repository:\n  ${offenders.slice(0, 8).join("\n  ")}`);
 }
+
+// --- Note what is live now, so IndexNow hears only about what changes --------
+const notify = isProduction(sourceDir);
+const before = notify ? await liveManifest() : {};
+const after = notify ? writeManifest(sourceDir) : {};
 
 // --- Assemble the commit in a directory that has no parent repository -------
 const work = mkdtempSync(join(tmpdir(), "rsh-pages-"));
@@ -115,4 +121,16 @@ try {
   console.log(`\nPublished ${staged.length} files to https://github.com/${target}`);
 } finally {
   rmSync(work, { recursive: true, force: true });
+}
+
+// --- Tell search engines. The site is already published, so never fail here --
+if (notify) {
+  const urls = changedUrls(before, after);
+  try {
+    if (!urls.length) console.log("IndexNow: no page changed, nothing sent.");
+    else if (!(await waitUntilLive(after))) console.warn("IndexNow: the live site has not updated yet, nothing sent. Later: node scripts/indexnow.mjs");
+    else console.log(`IndexNow: sent ${urls.length} changed pages (HTTP ${await submit(urls)})`);
+  } catch (error) {
+    console.warn(`IndexNow: ${error.message}. The site is published. Retry: node scripts/indexnow.mjs`);
+  }
 }
