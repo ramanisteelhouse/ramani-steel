@@ -356,7 +356,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ------------------------------------------------ Forms and processing */}
-      <Section tone="dark" className="bg-carbon defer-render" id="forms">
+      <Section tone="dark" className="bg-carbon" id="forms">
         <SectionHeading
           tone="dark"
           eyebrow="Forms and processing"
@@ -408,7 +408,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ----------------------------------------------------- Popular grades */}
-      <Section tone="subtle" className="defer-render">
+      <Section tone="subtle">
         <SectionHeading eyebrow="Frequently requested" title="Popular grades" />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {POPULAR_SLUGS.map((slug) => {
