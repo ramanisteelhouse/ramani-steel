@@ -126,6 +126,7 @@ export function HeroSlides() {
               fill
               sizes="100vw"
               priority={i === 0}
+              fetchPriority={i === 0 ? "high" : "auto"}
               className="object-cover object-center"
             />
           )}
