@@ -69,7 +69,7 @@ export function ContactPanel({
         </a>
       </div>
 
-      <p className={`mt-4 text-xs leading-relaxed ${dark ? "text-steel-400" : "text-muted"}`}>
+      <p className={`mt-4 text-xs leading-relaxed ${dark ? "text-steel-300" : "text-muted"}`}>
         This is a static preview of the site, so the online enquiry form is not
         available here. On the live site the form sends straight to the sales desk.
       </p>

@@ -142,7 +142,7 @@ export function HeroSlideTabs({ className }: { className?: string }) {
   return (
     <div className={className}>
       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-steel-300">
-        Forms we supply <span className="ml-1 font-normal normal-case tracking-normal text-steel-400">· Illustrative images</span>
+        Forms we supply <span className="ml-1 font-normal normal-case tracking-normal text-steel-300">· Illustrative images</span>
       </p>
       <ul className="flex flex-wrap gap-2">
         {slides.map((slide, i) => (

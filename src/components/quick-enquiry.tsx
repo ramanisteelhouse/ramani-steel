@@ -226,7 +226,7 @@ function QuickField({
         className={cx(
           "min-h-11 w-full rounded-md border px-3 text-base",
           dark
-            ? "border-white/20 bg-white/10 text-white placeholder:text-steel-400"
+            ? "border-white/20 bg-white/10 text-white placeholder:text-steel-300"
             : "border-steel-300 bg-surface text-ink placeholder:text-muted",
           error && "border-danger",
         )}

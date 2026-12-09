@@ -118,7 +118,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
             setActive(0);
           }}
           onKeyDown={onKeyDown}
-          className="min-h-14 w-full bg-transparent py-3 text-base outline-none placeholder:text-steel-400"
+          className="min-h-14 w-full bg-transparent py-3 text-base outline-none placeholder:text-steel-500"
         />
         <button type="button" onClick={onClose} className="shrink-0 rounded-md border border-line px-2 py-1 text-xs font-semibold text-steel-600 hover:bg-steel-50">
           Esc

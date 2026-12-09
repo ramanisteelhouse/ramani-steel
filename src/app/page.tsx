@@ -376,10 +376,10 @@ export default async function HomePage() {
               >
                 <PhotoTile photo={form} ratio="aspect-square" sizes="(max-width: 640px) 50vw, 25vw" />
               </Link>
-              <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+              <ul className="mt-1 flex flex-wrap gap-x-4 text-sm">
                 {form.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-steel-300 underline-offset-4 hover:text-white hover:underline">
+                    <Link href={link.href} className="inline-block py-2.5 text-steel-300 underline-offset-4 hover:text-white hover:underline">
                       {link.label}
                     </Link>
                   </li>
@@ -469,7 +469,7 @@ export default async function HomePage() {
               <a
                 href={`mailto:${SITE.email}`}
                 data-analytics="email_click"
-                className="mt-1 text-steel-300 hover:text-white"
+                className="mt-1 inline-block py-1.5 text-steel-300 hover:text-white"
               >
                 {SITE.email}
               </a>
@@ -531,7 +531,7 @@ function Stat({
           suffix={suffix}
           className="block text-4xl font-bold tracking-tight text-white md:text-5xl"
         />
-        <span className="mt-2 block text-sm text-steel-400">{label}</span>
+        <span className="mt-2 block text-sm text-steel-300">{label}</span>
       </dd>
     </div>
   );

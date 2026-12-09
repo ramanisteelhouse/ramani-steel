@@ -39,13 +39,13 @@ export async function SiteFooter() {
               {address.state}, {address.country}
             </address>
 
-            <div className="mt-4 flex flex-col gap-1.5 text-sm">
+            <div className="mt-3 flex flex-col text-sm">
               {[...SITE.phones, ...SITE.mobiles].map((phone) => (
                 <a
                   key={phone}
                   href={`tel:${phone.replace(/[^+\d]/g, "")}`}
                   data-analytics="phone_click"
-                  className="text-steel-200 hover:text-white"
+                  className="inline-block py-1.5 text-steel-200 hover:text-white"
                 >
                   {phone}
                 </a>
@@ -55,7 +55,7 @@ export async function SiteFooter() {
                   key={email}
                   href={`mailto:${email}`}
                   data-analytics="email_click"
-                  className="text-steel-200 hover:text-white"
+                  className="inline-block py-1.5 text-steel-200 hover:text-white"
                 >
                   {email}
                 </a>
@@ -98,14 +98,14 @@ export async function SiteFooter() {
         </div>
 
         <div className="mt-12 border-t border-steel-700 pt-8">
-          <p className="text-xs leading-relaxed text-steel-400">
+          <p className="text-xs leading-relaxed text-steel-300">
             {TRADEMARK_DISCLAIMER}
           </p>
 
           {/* Statutory registrations. Indian B2B buyers look for these, and each
               is verified against its government certificate. */}
           {(SITE.gstNumber || SITE.iecCode) && (
-            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xs text-steel-400">
+            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xs text-steel-300">
               {SITE.gstNumber && (
                 <div className="flex gap-2">
                   <dt>GSTIN</dt>
@@ -137,7 +137,7 @@ export async function SiteFooter() {
             company's own documents before it was listed — see site.ts.
           */}
           <div className="mt-6">
-            <p className="text-xs uppercase tracking-wider text-steel-400">
+            <p className="text-xs uppercase tracking-wider text-steel-300">
               Also listed on
             </p>
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
@@ -146,7 +146,7 @@ export async function SiteFooter() {
                   <a
                     href={listing.url}
                     rel="noopener"
-                    className="text-xs text-steel-300 underline-offset-2 hover:text-white hover:underline"
+                    className="inline-block py-2 text-xs text-steel-300 underline-offset-2 hover:text-white hover:underline"
                   >
                     {listing.platform}
                   </a>
@@ -154,14 +154,14 @@ export async function SiteFooter() {
               ))}
             </ul>
           </div>
-          <div className="mt-6 flex flex-col gap-3 text-xs text-steel-400 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 text-xs text-steel-300 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {year} {SITE.name}. {yearsInBusiness()} years in metals.
             </p>
             <div className="flex gap-4">
-              <Link href="/privacy" className="hover:text-white">Privacy</Link>
-              <Link href="/terms" className="hover:text-white">Terms</Link>
-              <Link href="/cookies" className="hover:text-white">Cookies</Link>
+              <Link href="/privacy" className="inline-block py-2 hover:text-white">Privacy</Link>
+              <Link href="/terms" className="inline-block py-2 hover:text-white">Terms</Link>
+              <Link href="/cookies" className="inline-block py-2 hover:text-white">Cookies</Link>
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@ function FooterLink({
 }) {
   return (
     <li>
-      <Link href={href} className="text-sm text-steel-300 hover:text-white">
+      <Link href={href} className="inline-block py-1.5 text-sm text-steel-300 hover:text-white">
         {children}
       </Link>
     </li>
