@@ -260,11 +260,13 @@ export function breadcrumbSchema(
 }
 
 /**
- * Product.
+ * A grade's identity, as a generic Thing rather than schema.org Product.
  *
- * Deliberately carries no `offers`, `aggregateRating` or `review`. There is no
- * verified price and there are no collected reviews, and emitting either would be
- * fabricated markup. See SEO_STRATEGY.md §6.
+ * Google's Product rich result needs `offers`, `review` or `aggregateRating`, and
+ * this site has no verified prices or collected reviews. Declaring Product without
+ * them made every grade page "invalid" in Search Console, and adding any of the
+ * three would be fabricated markup (SEO_STRATEGY.md §6). Thing keeps the name,
+ * description, identifiers and image without claiming a rich result.
  */
 export function productSchema(input: {
   name: string;
@@ -276,12 +278,6 @@ export function productSchema(input: {
   image?: string | null;
   /** Further designations, e.g. the DIN Werkstoff number. */
   extraIdentifiers?: { name: string; value: string }[] | null;
-  /**
-   * True only for products the company makes itself (nickel strips, busbars).
-   * Mill products are stocked, not manufactured, and naming the company as the
-   * manufacturer of an Inconel plate would be a false statement in the markup.
-   */
-  manufactured?: boolean;
 }): JsonLd {
   const identifiers = [
     ...(input.uns ? [{ "@type": "PropertyValue", name: "UNS", value: input.uns }] : []),
@@ -298,15 +294,13 @@ export function productSchema(input: {
   ];
 
   return {
-    "@type": "Product",
+    "@type": "Thing",
     name: input.name,
     description: input.description,
     url: absoluteUrl(input.path),
     ...(input.category && { category: input.category }),
     ...(input.image && { image: absoluteUrl(input.image) }),
     ...(identifiers.length > 0 && { additionalProperty: identifiers }),
-    brand: { "@id": ORGANIZATION_ID },
-    ...(input.manufactured && { manufacturer: { "@id": ORGANIZATION_ID } }),
   };
 }
 

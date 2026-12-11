@@ -22,7 +22,7 @@ import {
 import {
   formsFromStandards, searchNames, withAsmeEquivalents,
 } from "@/lib/designations";
-import { photoCaption, productPhotos } from "@/lib/images";
+import { boxProps, photoCaption, productPhotos } from "@/lib/images";
 import { industriesForGrade } from "@/lib/industries";
 import { barWeights, materialStandard, plateWeights, tensileKsi, yieldKsi } from "@/lib/material-standards";
 import {
@@ -434,7 +434,6 @@ export default async function ProductPage({ params }: Params) {
             standards: spec?.standards ?? null,
             image: photos?.scope === "representative" ? null : (photos?.images[0]?.src ?? null),
             extraIdentifiers: std?.werkstoff ? [{ name: "Werkstoff Nr.", value: std.werkstoff }] : null,
-            manufactured: MANUFACTURED_CATEGORIES.has(categorySlug),
           }),
           // Only emitted where real FAQs are rendered on the page. Never
           // fabricated to win the rich result.
@@ -514,10 +513,10 @@ export default async function ProductPage({ params }: Params) {
                       <Image
                         src={photos.images.length > 1 ? image.thumb : image.src}
                         alt={image.alt}
-                        fill
+                        {...boxProps(photos.images.length > 1 ? image.thumb : image.src)}
                         priority={i === 0}
                         sizes={photos.images.length > 1 ? "(max-width: 640px) 100vw, 30vw" : "(max-width: 1024px) 100vw, 55vw"}
-                        className="object-cover"
+                        className="absolute inset-0 h-full w-full object-cover"
                       />
                     </div>
                   ))}

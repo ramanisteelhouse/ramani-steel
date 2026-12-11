@@ -10,7 +10,7 @@ import { CountUp } from "@/components/count-up";
 import { ButtonLink, Card, Designation, Section, SectionHeading } from "@/components/ui";
 import { getIndustries, getProducts, productPath } from "@/lib/data";
 import {
-  FORM_PHOTOS, HERO_SLIDES, industryCardImage, PROCESSING_PHOTOS, rangeImage, VISIT_IMAGES,
+  boxProps, FORM_PHOTOS, HERO_SLIDES, industryCardImage, PROCESSING_PHOTOS, rangeImage, VISIT_IMAGES,
 } from "@/lib/images";
 import {
   NIPPON_PARTNERSHIP, PROCESSING, PRODUCT_FORMS, SITE,
@@ -492,7 +492,7 @@ function PowderLaunchBanner() {
     <aside aria-label="New launch: metal powders" className="border-b border-white/10 bg-brand-800">
       <Link href="/products/metal-powder" className="group container-page flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-5">
         {photo && (
-          <Image src={photo.thumb} alt="" aria-hidden="true" width={96} height={72} className="hidden h-18 w-24 shrink-0 rounded-md object-cover sm:block" />
+          <Image src={photo.thumb} alt="" aria-hidden="true" width={96} height={72} loading="eager" className="hidden h-18 w-24 shrink-0 rounded-md object-cover sm:block" />
         )}
         <span className="flex-1">
           <span className="inline-block rounded-full bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-steel-900">
@@ -547,7 +547,7 @@ function PhotoTile({
 }) {
   return (
     <figure className={`relative overflow-hidden rounded-lg border border-white/10 ${ratio}`}>
-      <Image src={photo.thumb} alt={photo.alt} fill sizes={sizes} className="object-cover transition-transform duration-500 hover:scale-105 group-focus-visible:scale-105" />
+      <Image src={photo.thumb} alt={photo.alt} {...boxProps(photo.thumb)} sizes={sizes} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105 group-focus-visible:scale-105" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/75 to-transparent" />
       <figcaption className="absolute inset-x-0 bottom-0 px-3 pb-2.5 text-sm font-semibold text-white">
         {photo.label}
@@ -589,9 +589,9 @@ function RangeTile({
           <Image
             src={image.thumb}
             alt={image.alt}
-            fill
+            {...boxProps(image.thumb)}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           {image.illustrative && <IllustrativeTag />}
         </div>

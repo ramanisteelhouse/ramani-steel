@@ -15,6 +15,7 @@
  */
 
 import { assetPath } from "@/lib/build-mode";
+import imageSizes from "@/lib/image-sizes.json";
 
 export type ProductImage = {
   /** 1200px wide. */
@@ -22,7 +23,29 @@ export type ProductImage = {
   /** 600px wide, for cards and grids. */
   thumb: string;
   alt: string;
+  /** Pixel size of `src`, from image-sizes.json. Absent when the file is not in the table. */
+  width?: number;
+  height?: number;
 };
+
+const IMAGE_SIZES: Record<string, number[]> = imageSizes;
+
+/** Adds the pixel size of the image's `src` (the unprefixed served path), when known. */
+function sized<T extends ProductImage>(image: T): T {
+  const dims = IMAGE_SIZES[image.src];
+  return dims ? { ...image, width: dims[0], height: dims[1] } : image;
+}
+
+/**
+ * Props for next/image inside a positioned box. When the file's pixel size is in
+ * image-sizes.json the image gets width and height attributes, so the browser
+ * knows its shape before it loads; otherwise it falls back to `fill`. Pair with
+ * `absolute inset-0 h-full w-full` so the box still sets the displayed size.
+ */
+export function boxProps(src: string): { fill: true } | { width: number; height: number } {
+  const dims = IMAGE_SIZES[src];
+  return dims ? { width: dims[0], height: dims[1] } : { fill: true };
+}
 
 const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
   "pure-nickel": [
@@ -112,10 +135,15 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
  * Genuine photographic evidence of the Nippon Steel partnership, which is a far
  * stronger trust signal than restating the claim in prose.
  */
-export const NSSC_IMAGE: ProductImage = {
-  src: assetPath("/images/products/nssc-plate.webp"),
-  thumb: assetPath("/images/products/nssc-plate-sm.webp"),
+const NSSC_PLATE = {
+  src: "/images/products/nssc-plate.webp",
+  thumb: "/images/products/nssc-plate-sm.webp",
   alt: "Super duplex plate stamped with Nippon Steel Stainless Steel Corporation mill markings",
+};
+export const NSSC_IMAGE: ProductImage = {
+  ...sized(NSSC_PLATE),
+  src: assetPath(NSSC_PLATE.src),
+  thumb: assetPath(NSSC_PLATE.thumb),
 };
 
 /**
@@ -293,7 +321,7 @@ export const rangeImage = (slug: string) => {
  * every caller gets it without thinking about it.
  */
 function based(image: ProductImage): ProductImage {
-  return { ...image, src: assetPath(image.src), thumb: assetPath(image.thumb) };
+  return { ...sized(image), src: assetPath(image.src), thumb: assetPath(image.thumb) };
 }
 
 export function categoryImages(slug: string): ProductImage[] {

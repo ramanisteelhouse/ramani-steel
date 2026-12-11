@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Designation } from "@/components/ui";
-import type { ProductImage } from "@/lib/images";
+import { boxProps, type ProductImage } from "@/lib/images";
 import { powderSheet } from "@/lib/powder-datasheets";
 import { astmText, POWDER_PACKS, powderDesignation, unsText } from "@/lib/powder-designations";
 
@@ -65,14 +65,14 @@ export function PowderShowcase({
         {lead && (
           <div className="min-w-0 border-b border-line bg-surface-subtle @xl:border-r @xl:border-b-0">
             <a href={lead.src} target="_blank" rel="noopener" className="relative mx-auto block aspect-4/5 w-full max-w-md" aria-label={`Open the photograph: ${lead.alt}`}>
-              <Image src={lead.src} alt={lead.alt} fill priority sizes="(max-width: 768px) 100vw, 448px" className="object-contain" />
+              <Image src={lead.src} alt={lead.alt} {...boxProps(lead.src)} priority sizes="(max-width: 768px) 100vw, 448px" className="absolute inset-0 h-full w-full object-contain" />
             </a>
             {rest.length > 0 && (
               <ul className={`grid gap-px border-t border-line bg-line ${rest.length === 1 ? "grid-cols-1" : rest.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                 {rest.map((image) => (
                   <li key={image.src} className={`relative bg-surface-subtle ${rest.length === 1 ? "aspect-4/3" : "aspect-square"}`}>
                     <a href={image.src} target="_blank" rel="noopener" className="absolute inset-0" aria-label={`Open the photograph: ${image.alt}`}>
-                      <Image src={image.thumb} alt={image.alt} fill sizes={rest.length === 1 ? "(max-width: 576px) 100vw, 505px" : "180px"} className="object-contain" />
+                      <Image src={image.thumb} alt={image.alt} {...boxProps(image.thumb)} sizes={rest.length === 1 ? "(max-width: 576px) 100vw, 505px" : "180px"} className="absolute inset-0 h-full w-full object-contain" />
                     </a>
                   </li>
                 ))}

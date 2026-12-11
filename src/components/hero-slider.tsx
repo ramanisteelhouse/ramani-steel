@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/components/ui";
+import { boxProps } from "@/lib/images";
 
 /**
  * The home page hero's image slider.
@@ -123,11 +124,11 @@ export function HeroSlides() {
             <Image
               src={slide.src}
               alt={slide.alt}
-              fill
+              {...boxProps(slide.src)}
               sizes="100vw"
               priority={i === 0}
               fetchPriority={i === 0 ? "high" : "auto"}
-              className="object-cover object-center"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
           )}
         </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { rangeImage } from "@/lib/images";
+import { boxProps, rangeImage } from "@/lib/images";
 
 /**
  * A six-photograph mosaic of the material families, for the About page.
@@ -24,9 +24,9 @@ export function RangeMosaic() {
             <Image
               src={image.thumb}
               alt={image.alt}
-              fill
+              {...boxProps(image.thumb)}
               sizes="(max-width: 1024px) 50vw, 20vw"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
         ))}

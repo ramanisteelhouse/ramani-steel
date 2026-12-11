@@ -1,0 +1,858 @@
+{
+ "/images/about/nssc-visit-1-sm.webp": [
+  600,
+  450
+ ],
+ "/images/about/nssc-visit-1.webp": [
+  1200,
+  900
+ ],
+ "/images/about/nssc-visit-2-sm.webp": [
+  600,
+  455
+ ],
+ "/images/about/nssc-visit-2.webp": [
+  1200,
+  910
+ ],
+ "/images/brand/logo-horizontal-1x.webp": [
+  320,
+  67
+ ],
+ "/images/brand/logo-horizontal-2x.webp": [
+  640,
+  135
+ ],
+ "/images/forms/coils-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/coils.webp": [
+  360,
+  360
+ ],
+ "/images/forms/flat-bar-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/flat-bar.webp": [
+  360,
+  360
+ ],
+ "/images/forms/pipe-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/pipe.webp": [
+  360,
+  360
+ ],
+ "/images/forms/precision-strip-coils-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/precision-strip-coils.webp": [
+  360,
+  360
+ ],
+ "/images/forms/round-bar-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/round-bar.webp": [
+  360,
+  360
+ ],
+ "/images/forms/sheets-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/sheets.webp": [
+  360,
+  360
+ ],
+ "/images/forms/tubes-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/tubes.webp": [
+  360,
+  360
+ ],
+ "/images/forms/wires-sm.webp": [
+  360,
+  360
+ ],
+ "/images/forms/wires.webp": [
+  360,
+  360
+ ],
+ "/images/grades/aluminium-busbar-bent-and-flat-plate-sm.webp": [
+  600,
+  450
+ ],
+ "/images/grades/aluminium-busbar-bent-and-flat-plate.webp": [
+  1152,
+  864
+ ],
+ "/images/grades/aluminium-busbar-bent-section-sm.webp": [
+  600,
+  450
+ ],
+ "/images/grades/aluminium-busbar-bent-section.webp": [
+  1152,
+  864
+ ],
+ "/images/grades/aluminium-busbar-flat-plate-with-studs-sm.webp": [
+  600,
+  450
+ ],
+ "/images/grades/aluminium-busbar-flat-plate-with-studs.webp": [
+  1152,
+  864
+ ],
+ "/images/grades/aluminium-busbar-set-on-blue-surface-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/aluminium-busbar-set-on-blue-surface.webp": [
+  900,
+  900
+ ],
+ "/images/grades/cocrmo-53-15-cobalt-chrome-powder-three-5kg-bottles-sm.webp": [
+  600,
+  338
+ ],
+ "/images/grades/cocrmo-53-15-cobalt-chrome-powder-three-5kg-bottles.webp": [
+  1200,
+  675
+ ],
+ "/images/grades/cocrmo-powder-5kg-bottle-front-sm.webp": [
+  825,
+  1100
+ ],
+ "/images/grades/cocrmo-powder-5kg-bottle-front.webp": [
+  1200,
+  1600
+ ],
+ "/images/grades/cocrmo-powder-5kg-bottle-warning-label-sm.webp": [
+  825,
+  1100
+ ],
+ "/images/grades/cocrmo-powder-5kg-bottle-warning-label.webp": [
+  1000,
+  1333
+ ],
+ "/images/grades/cocrmo-powder-three-5kg-bottles-sm.webp": [
+  619,
+  1100
+ ],
+ "/images/grades/cocrmo-powder-three-5kg-bottles.webp": [
+  900,
+  1600
+ ],
+ "/images/grades/hastelloy-c22-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/hastelloy-c22-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/hastelloy-c22-2-sm.webp": [
+  600,
+  800
+ ],
+ "/images/grades/hastelloy-c22-2.webp": [
+  800,
+  1066
+ ],
+ "/images/grades/hastelloy-c276-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/hastelloy-c276-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/hastelloy-c276-2-sm.webp": [
+  600,
+  450
+ ],
+ "/images/grades/hastelloy-c276-2.webp": [
+  800,
+  600
+ ],
+ "/images/grades/inconel-600-1-sm.webp": [
+  600,
+  800
+ ],
+ "/images/grades/inconel-600-1.webp": [
+  1000,
+  1333
+ ],
+ "/images/grades/inconel-601-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/inconel-601-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/inconel-625-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/inconel-625-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/inconel-718-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/inconel-718-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/inconel-718-powder-10kg-pack-front-sm.webp": [
+  825,
+  1100
+ ],
+ "/images/grades/inconel-718-powder-10kg-pack-front.webp": [
+  1200,
+  1600
+ ],
+ "/images/grades/inconel-718-powder-10kg-pack-label-close-sm.webp": [
+  1100,
+  825
+ ],
+ "/images/grades/inconel-718-powder-10kg-pack-label-close.webp": [
+  1600,
+  1200
+ ],
+ "/images/grades/nickel-copper-sandwich-busbar-stamped-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/nickel-copper-sandwich-busbar-stamped-1.webp": [
+  900,
+  900
+ ],
+ "/images/grades/nickel-copper-sandwich-busbar-stamped-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/nickel-copper-sandwich-busbar-stamped-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/nickel-plated-copper-busbar-heat-shrink-sleeved-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/nickel-plated-copper-busbar-heat-shrink-sleeved.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/nickel-plated-copper-busbar-punched-plate-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/nickel-plated-copper-busbar-punched-plate.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/nickel-plated-copper-busbar-punched-strip-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/nickel-plated-copper-busbar-punched-strip.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/nickel-plated-copper-busbar-sleeved-set-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/nickel-plated-copper-busbar-sleeved-set.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/powder-alsi10mg-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/powder-alsi10mg-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/ss316l-powder-pail-studio-cream-sm.webp": [
+  600,
+  804
+ ],
+ "/images/grades/ss316l-powder-pail-studio-cream.webp": [
+  896,
+  1200
+ ],
+ "/images/grades/ss316l-powder-pail-studio-white-sm.webp": [
+  600,
+  804
+ ],
+ "/images/grades/ss316l-powder-pail-studio-white.webp": [
+  896,
+  1200
+ ],
+ "/images/grades/ti64-powder-5kg-pack-front-label-sm.webp": [
+  619,
+  1100
+ ],
+ "/images/grades/ti64-powder-5kg-pack-front-label.webp": [
+  900,
+  1600
+ ],
+ "/images/grades/ti64-powder-5kg-pack-label-close-sm.webp": [
+  619,
+  1100
+ ],
+ "/images/grades/ti64-powder-5kg-pack-label-close.webp": [
+  900,
+  1600
+ ],
+ "/images/grades/ti64-powder-5kg-pack-warning-label-sm.webp": [
+  619,
+  1100
+ ],
+ "/images/grades/ti64-powder-5kg-pack-warning-label.webp": [
+  900,
+  1600
+ ],
+ "/images/grades/titanium-grade-2-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/titanium-grade-2-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/titanium-grade-2-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/titanium-grade-2-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/titanium-grade-4-1-sm.webp": [
+  600,
+  797
+ ],
+ "/images/grades/titanium-grade-4-1.webp": [
+  1200,
+  1595
+ ],
+ "/images/grades/titanium-grade-5-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/titanium-grade-5-1.webp": [
+  1200,
+  1200
+ ],
+ "/images/grades/titanium-grade-7-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/titanium-grade-7-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/grades/titanium-sheet-gauge-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/grades/titanium-sheet-gauge-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/hero/coils-sm.webp": [
+  800,
+  375
+ ],
+ "/images/hero/coils.webp": [
+  1600,
+  750
+ ],
+ "/images/hero/round-bar-sm.webp": [
+  800,
+  375
+ ],
+ "/images/hero/round-bar.webp": [
+  1600,
+  750
+ ],
+ "/images/hero/sheets-sm.webp": [
+  800,
+  375
+ ],
+ "/images/hero/sheets.webp": [
+  1600,
+  750
+ ],
+ "/images/hero/wire-sm.webp": [
+  800,
+  375
+ ],
+ "/images/hero/wire.webp": [
+  1600,
+  750
+ ],
+ "/images/industries/aerospace-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/aerospace.webp": [
+  648,
+  486
+ ],
+ "/images/industries/automobile-sm.webp": [
+  625,
+  469
+ ],
+ "/images/industries/automobile.webp": [
+  625,
+  469
+ ],
+ "/images/industries/chemical-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/chemical.webp": [
+  1005,
+  754
+ ],
+ "/images/industries/construction-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/construction.webp": [
+  1024,
+  768
+ ],
+ "/images/industries/electrical-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/electrical.webp": [
+  810,
+  608
+ ],
+ "/images/industries/ev-battery-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/ev-battery.webp": [
+  1000,
+  750
+ ],
+ "/images/industries/medical-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/medical.webp": [
+  827,
+  620
+ ],
+ "/images/industries/oil-and-gas-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/oil-and-gas.webp": [
+  880,
+  660
+ ],
+ "/images/industries/pharmaceutical-plant-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/pharmaceutical-plant.webp": [
+  1200,
+  900
+ ],
+ "/images/industries/pharmaceutical-sm.webp": [
+  640,
+  480
+ ],
+ "/images/industries/pharmaceutical.webp": [
+  1200,
+  900
+ ],
+ "/images/processing/laser-cutting-sm.webp": [
+  600,
+  300
+ ],
+ "/images/processing/laser-cutting.webp": [
+  848,
+  424
+ ],
+ "/images/processing/shearing-sm.webp": [
+  600,
+  300
+ ],
+ "/images/processing/shearing.webp": [
+  848,
+  424
+ ],
+ "/images/processing/slitting-sm.webp": [
+  600,
+  300
+ ],
+ "/images/processing/slitting.webp": [
+  848,
+  424
+ ],
+ "/images/processing/waterjet-cutting-sm.webp": [
+  600,
+  300
+ ],
+ "/images/processing/waterjet-cutting.webp": [
+  848,
+  424
+ ],
+ "/images/products/busbars-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/busbars-1.webp": [
+  900,
+  900
+ ],
+ "/images/products/busbars-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/busbars-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/busbars-3-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/busbars-3.webp": [
+  900,
+  900
+ ],
+ "/images/products/duplex-super-duplex-1-sm.webp": [
+  600,
+  745
+ ],
+ "/images/products/duplex-super-duplex-1.webp": [
+  1185,
+  1471
+ ],
+ "/images/products/duplex-super-duplex-2-sm.webp": [
+  600,
+  427
+ ],
+ "/images/products/duplex-super-duplex-2.webp": [
+  1200,
+  854
+ ],
+ "/images/products/hastelloy-1-sm.webp": [
+  600,
+  800
+ ],
+ "/images/products/hastelloy-1.webp": [
+  800,
+  1066
+ ],
+ "/images/products/hastelloy-2-sm.webp": [
+  600,
+  450
+ ],
+ "/images/products/hastelloy-2.webp": [
+  800,
+  600
+ ],
+ "/images/products/hastelloy-3-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/hastelloy-3.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/incoloy-800-bars-sm.webp": [
+  600,
+  450
+ ],
+ "/images/products/incoloy-800-bars.webp": [
+  960,
+  720
+ ],
+ "/images/products/inconel-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/inconel-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/inconel-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/inconel-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/inconel-3-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/inconel-3.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/inconel-x750-bars-sm.webp": [
+  600,
+  450
+ ],
+ "/images/products/inconel-x750-bars.webp": [
+  1000,
+  750
+ ],
+ "/images/products/monel-400-bars-sm.webp": [
+  600,
+  450
+ ],
+ "/images/products/monel-400-bars.webp": [
+  1200,
+  900
+ ],
+ "/images/products/nickel-alloys-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/nickel-alloys-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/nickel-alloys-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/nickel-alloys-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/nickel-alloys-3-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/nickel-alloys-3.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/nimonic-80a-bar-sm.webp": [
+  600,
+  450
+ ],
+ "/images/products/nimonic-80a-bar.webp": [
+  1000,
+  750
+ ],
+ "/images/products/nssc-plate-sm.webp": [
+  600,
+  745
+ ],
+ "/images/products/nssc-plate.webp": [
+  1185,
+  1471
+ ],
+ "/images/products/pure-nickel-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/pure-nickel-1.webp": [
+  900,
+  900
+ ],
+ "/images/products/pure-nickel-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/pure-nickel-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/pure-nickel-3-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/pure-nickel-3.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/stainless-steel-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/stainless-steel-1.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/stainless-steel-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/stainless-steel-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/titanium-1-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/titanium-1.webp": [
+  1200,
+  1200
+ ],
+ "/images/products/titanium-2-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/titanium-2.webp": [
+  1000,
+  1000
+ ],
+ "/images/products/titanium-3-sm.webp": [
+  600,
+  600
+ ],
+ "/images/products/titanium-3.webp": [
+  1000,
+  1000
+ ],
+ "/images/range/6mo-stainless-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/6mo-stainless.webp": [
+  1200,
+  900
+ ],
+ "/images/range/brochure-bars-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/brochure-bars.webp": [
+  1200,
+  900
+ ],
+ "/images/range/brochure-coils-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/brochure-coils.webp": [
+  1000,
+  750
+ ],
+ "/images/range/brochure-strip-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/brochure-strip.webp": [
+  1200,
+  900
+ ],
+ "/images/range/busbars-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/busbars.webp": [
+  1000,
+  750
+ ],
+ "/images/range/duplex-super-duplex-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/duplex-super-duplex.webp": [
+  1200,
+  900
+ ],
+ "/images/range/metal-powder-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/metal-powder.webp": [
+  900,
+  675
+ ],
+ "/images/range/nickel-alloys-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/nickel-alloys.webp": [
+  1000,
+  750
+ ],
+ "/images/range/pure-nickel-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/pure-nickel.webp": [
+  1000,
+  750
+ ],
+ "/images/range/special-stainless-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/special-stainless.webp": [
+  1200,
+  900
+ ],
+ "/images/range/stainless-steel-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/stainless-steel.webp": [
+  1200,
+  900
+ ],
+ "/images/range/titanium-sm.webp": [
+  640,
+  480
+ ],
+ "/images/range/titanium.webp": [
+  1000,
+  750
+ ],
+ "/images/site/nickel-strip-coils-sm.webp": [
+  600,
+  303
+ ],
+ "/images/site/nickel-strip-coils.webp": [
+  1200,
+  606
+ ],
+ "/images/visits/nssc-plaque-visit-sm.webp": [
+  640,
+  587
+ ],
+ "/images/visits/nssc-plaque-visit.webp": [
+  1000,
+  916
+ ],
+ "/images/visits/stockroom-client-visit-sm.webp": [
+  640,
+  480
+ ],
+ "/images/visits/stockroom-client-visit.webp": [
+  1000,
+  750
+ ]
+}

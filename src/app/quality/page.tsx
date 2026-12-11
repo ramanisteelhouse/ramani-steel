@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import { Section, SectionHeading } from "@/components/ui";
-import { NSSC_IMAGE } from "@/lib/images";
+import { boxProps, NSSC_IMAGE } from "@/lib/images";
 import { PAGE_SEO } from "@/lib/seo-pages";
 import { fitTitle } from "@/lib/seo-title";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
@@ -80,9 +80,9 @@ export default function QualityPage() {
             <Image
               src={NSSC_IMAGE.src}
               alt={NSSC_IMAGE.alt}
-              fill
+              {...boxProps(NSSC_IMAGE.src)}
               sizes="(max-width: 1024px) 100vw, 48rem"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
           <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">

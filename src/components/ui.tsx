@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { boxProps } from "@/lib/images";
 
 /**
  * Design system primitives.
@@ -184,9 +185,9 @@ export function Card({
           <Image
             src={image.thumb}
             alt={image.alt}
-            fill
+            {...boxProps(image.thumb)}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
           {image.illustrative && (
             <span className="absolute bottom-2 left-2 rounded bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm">
