@@ -52,6 +52,13 @@ export async function GET() {
       s: "Titanium by form",
       k: "titanium ti sheet plate round bar rod",
     })),
+    {
+      t: "Material",
+      n: "Nickel strip patterns",
+      h: "/products/nickel-strip-patterns",
+      s: "H-type, zig-zag, honeycomb, fuse",
+      k: "nickel strip h type zigzag honeycomb fuse fused battery 18650 21700 32650 32700 price",
+    },
     ...industries.map((i): SearchItem => ({
       t: "Industry",
       n: i.name,

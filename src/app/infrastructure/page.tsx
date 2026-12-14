@@ -4,7 +4,8 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
-import { PROCESSING_PHOTOS } from "@/lib/images";
+import { assetPath } from "@/lib/build-mode";
+import { boxProps, PROCESSING_PHOTOS, SHIPMENT_PHOTOS } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
 import { EQUIPMENT, PROCESSING, PRODUCT_FORMS, SITE } from "@/lib/site";
 
@@ -102,6 +103,26 @@ export default function InfrastructurePage() {
             </tbody>
           </table>
         </div>
+      </Section>
+
+      <Section>
+        <h2 className="text-2xl font-bold text-steel-900">Packing and despatch</h2>
+        <p className="mt-2 max-w-3xl text-muted">
+          Plate, sheet and coil are crated or strapped for the road and for shipping containers.
+        </p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SHIPMENT_PHOTOS.map((photo) => (
+            <li key={photo.src} className="relative aspect-4/3 overflow-hidden rounded-lg border border-line">
+              <Image
+                src={assetPath(photo.thumb)}
+                alt={photo.alt}
+                {...boxProps(photo.thumb)}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section>

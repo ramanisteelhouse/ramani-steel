@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import { Section, SectionHeading } from "@/components/ui";
-import { boxProps, NSSC_IMAGE } from "@/lib/images";
+import { boxProps, INSPECTION_PHOTOS, NSSC_IMAGE } from "@/lib/images";
 import { PAGE_SEO } from "@/lib/seo-pages";
 import { fitTitle } from "@/lib/seo-title";
 import { breadcrumbSchema, buildMetadata, jsonLdGraph } from "@/lib/seo";
@@ -90,6 +90,24 @@ export default function QualityPage() {
             readable on the material itself.
           </figcaption>
         </figure>
+
+        <h2 className="mt-12 text-2xl font-bold text-steel-900">Checking the material</h2>
+        <p className="mt-2 max-w-3xl text-muted">
+          Thickness measured with a micrometer and composition read with a handheld XRF analyser.
+        </p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {INSPECTION_PHOTOS.map((photo) => (
+            <li key={photo.src} className="relative aspect-4/3 overflow-hidden rounded-lg border border-line">
+              <Image
+                src={assetPath(photo.thumb)}
+                alt={photo.alt}
+                {...boxProps(photo.thumb)}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section tone="subtle">

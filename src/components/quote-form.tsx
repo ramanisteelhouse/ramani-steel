@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef } from "react";
 import { FormErrorSummary, useFocusFirstError } from "@/components/form-errors";
+import { POWDER_MOQ } from "@/lib/powder-buyers";
 import { useFormStatus } from "react-dom";
 import { submitInquiry } from "@/lib/actions";
 import type { InquiryResult } from "@/lib/inquiry-result";
@@ -169,7 +170,7 @@ function QuoteFormFields({
       )}
 
       <div className={cx("grid gap-4", !compact && "sm:grid-cols-2")}>
-        <Field id={`${baseId}-quantity`} name="quantity" defaultValue={kept("quantity")} required label="Quantity required" hint="e.g. 500 kg, 2 MT" error={errors.quantity} />
+        <Field id={`${baseId}-quantity`} name="quantity" defaultValue={kept("quantity")} required label="Quantity required" hint={applicationOptions ? `Minimum order ${POWDER_MOQ}` : "e.g. 500 kg, 2 MT"} error={errors.quantity} />
         <Field id={`${baseId}-country`} name="country" defaultValue={kept("country")} required label="Country" error={errors.country} autoComplete="country-name" />
       </div>
 

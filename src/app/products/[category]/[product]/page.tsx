@@ -32,6 +32,12 @@ import {
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
 import { PowderSections } from "@/components/powder-sections";
 import { PowderShowcase } from "@/components/powder-showcase";
+import { PowderOrderNote } from "@/components/powder-order-note";
+import {
+  rupees, stripRows, STRIP_DESPATCH, STRIP_MOQ, STRIP_PRICES_AS_OF, STRIP_PURITY,
+  STRIP_SLUGS, STRIP_THICKNESSES, STRIP_WIDTHS,
+} from "@/lib/strip-data";
+import { POWDER_MOQ } from "@/lib/powder-buyers";
 import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
 import { TrademarkNotice } from "@/components/trademark-notice";
 import { powderSheet } from "@/lib/powder-datasheets";
@@ -274,6 +280,9 @@ export default async function ProductPage({ params }: Params) {
 
   const spec = gradeSpec(product.slug);
   const std = materialStandard(product.slug);
+  // Nickel strip and nickel busbar are made here: see strip-data.ts.
+  const isStrip = STRIP_SLUGS.has(product.slug);
+  const patterns = stripRows(product.slug);
   const isPowder = product.categorySlug === "metal-powder";
   // The company's own datasheet for a powder grade, where there is one. Powder is
   // sold by particle size and checked by a Certificate of Analysis, so it takes the
@@ -316,6 +325,7 @@ export default async function ProductPage({ params }: Params) {
     forms: isPowder ? [] : forms.length > 0 ? forms : standardForms,
     character: spec?.character,
     powder: isPowder,
+    made: isStrip,
   });
 
   // The six grades that follow this one in the category, wrapping round at the end.
@@ -369,7 +379,19 @@ export default async function ProductPage({ params }: Params) {
               ? [...new Set(sheet.psd.cuts.map((c) => c.cut.replace(/ \*$/, "")))].join(" · ")
               : "Cut chosen to suit your process",
           },
+          { label: "Minimum order", value: POWDER_MOQ },
           { label: "Traceability", value: "Batch Certificate of Analysis with every lot" },
+        ]
+      : isStrip
+      ? [
+          { label: "Forms", value: forms.length > 0 ? forms.join(" · ") : "Strip · Coil" },
+          { label: "Purity", value: STRIP_PURITY },
+          { label: "Thickness", value: STRIP_THICKNESSES },
+          { label: "Width", value: STRIP_WIDTHS },
+          { label: "Custom design", value: "Punched to your drawing, with tooling made for new pack layouts" },
+          { label: "Minimum order", value: STRIP_MOQ },
+          { label: "Despatch", value: STRIP_DESPATCH },
+          { label: "Traceability", value: "Material test certificate on request · made under ISO 9001:2015" },
         ]
       : [
           {
@@ -388,10 +410,10 @@ export default async function ProductPage({ params }: Params) {
       // scope of the AS9120 and ISO 9001 certificates. "Manufacturer" is
       // deliberately absent — it is true only of the busbar and sheet-metal
       // work, never of the mill products stocked on this page.
-      value: `${SUPPLY_ROLES.join(" · ")} in ${SITE.address.city}, ${SITE.address.country}`,
+      value: `${isStrip ? "Manufacturer · Supplier · Exporter" : SUPPLY_ROLES.join(" · ")} in ${SITE.address.city}, ${SITE.address.country}`,
     },
     { label: "Availability", value: "Ex-stock and against order, confirmed on enquiry" },
-    ...(isPowder
+    ...(isPowder || isStrip
       ? []
       : [{ label: "Cut to size", value: PROCESSING.slice(0, 4).join(" · ") + " (no minimum length)" }]),
   ];
@@ -405,6 +427,7 @@ export default async function ProductPage({ params }: Params) {
    */
   const toc = [
     { id: "supply", label: "Supply information", show: true },
+    { id: "patterns", label: "Patterns and prices", show: patterns.length > 0 },
     { id: "sizes", label: isPowder ? "Particle size cuts" : "Sizes", show: Boolean(spec?.sizes.length) && !sheet },
     { id: "designations", label: "Designations", show: Boolean(sheet) },
     { id: "equivalents", label: "Equivalent grades", show: Boolean(std) },
@@ -451,7 +474,7 @@ export default async function ProductPage({ params }: Params) {
           <div className="min-w-0">
             <SectionHeading
               as="h1"
-              eyebrow={`Supplier & stockist · ${categoryName}`}
+              eyebrow={`${isStrip ? "Manufacturer & supplier" : "Supplier & stockist"} · ${categoryName}`}
               title={
                 h1Forms.length > 0
                   ? `${product.name} ${joinForms(h1Forms)}`
@@ -505,6 +528,7 @@ export default async function ProductPage({ params }: Params) {
                 caption={photos ? photoCaption(photos.scope, product.name, photos.of, photos.drawn) : null}
               />
             )}
+            {isPowder && <PowderOrderNote className="mt-5" />}
             {!isPowder && photos && photos.images.length > 0 && (
               <figure className="mt-8 overflow-hidden rounded-lg border border-line bg-surface">
                 <div className={`grid gap-px bg-line ${photos.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
@@ -522,7 +546,9 @@ export default async function ProductPage({ params }: Params) {
                   ))}
                 </div>
                 <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
-                  {photoCaption(photos.scope, product.name)}
+                  {isStrip
+                    ? "Strip we make. The photographs show typical patterns, so send your layout for the exact one."
+                    : photoCaption(photos.scope, product.name)}
                 </figcaption>
               </figure>
             )}
@@ -568,7 +594,7 @@ export default async function ProductPage({ params }: Params) {
                 Every line is a true designation for this grade, generated from
                 data already verified — see designations.ts.
               */}
-              {alsoCalled.length > 1 && (
+              {!isStrip && alsoCalled.length > 1 && (
                 <div className="mt-6 rounded-md border border-line bg-surface-subtle p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                     Also specified as
@@ -613,11 +639,31 @@ export default async function ProductPage({ params }: Params) {
               )}
 
               <CtaBand heading={isPowder ? `Need ${product.name} in a particular cut?` : `Need ${product.name} in a specific size?`}>
-                {isPowder
+                {isStrip
+                  ? `Send the cell format, parallel count, cell distance, thickness and quantity (${STRIP_MOQ} minimum).`
+                  : isPowder
                   ? "Send the particle size cut or your machine and process, and the quantity. We will confirm stock and price."
                   : "Send the form, dimensions and quantity. We will confirm stock, what we can cut, and the price."}
               </CtaBand>
             </PageSection>
+
+            {patterns.length > 0 && (
+              <PageSection id="patterns" title={`${product.name} patterns and prices`}>
+                <p className="-mt-2 mb-4 text-sm text-muted">
+                  Indicative rates per kg as of {STRIP_PRICES_AS_OF}, confirmed on quotation. See the{" "}
+                  <Link href="/products/nickel-strip-patterns" className="font-medium text-brand-700 underline">
+                    nickel strip pattern guide
+                  </Link>{" "}
+                  for how the patterns differ.
+                </p>
+                <DataTable
+                  caption={`${product.name} listed patterns, thickness and indicative price per kg`}
+                  minWidth="34rem"
+                  head={["Pattern", "Parallel", "Thickness", "Size", "Price per kg"]}
+                  rows={patterns.map((r) => [r.pattern, r.layout, r.thickness, r.size, rupees(r.price)])}
+                />
+              </PageSection>
+            )}
 
             {/* Powder with a datasheet: designations, chemistry, particle size and
                 properties, from powder-datasheets.ts. */}

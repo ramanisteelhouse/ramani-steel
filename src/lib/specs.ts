@@ -22,6 +22,7 @@
  */
 
 import { powderSheet } from "@/lib/powder-datasheets";
+import { STRIP_COPY } from "@/lib/strip-data";
 
 export type SizeRow = {
   form: string;
@@ -849,7 +850,7 @@ Object.assign(GRADE_SPECS, {
       {
         question: "Which nickel strip thickness should I use?",
         answer:
-          "We produce at 0.15 mm and 0.20 mm. Thicker strip carries more current and runs cooler, but needs more spot-welding energy and is less forgiving of electrode wear. The right choice depends on the current each parallel group has to carry, so send us the pack configuration and the continuous discharge you are designing for.",
+          "Standard thicknesses run from 0.10 to 0.30 mm, and punched cell strip is most often 0.15 or 0.20 mm. Thicker strip carries more current and runs cooler, but needs more spot-welding energy and is less forgiving of electrode wear. The right choice depends on the current each parallel group has to carry, so send us the pack configuration and the continuous discharge you are designing for.",
       },
       {
         question: "What is the difference between a fuse and a no-fuse strip pattern?",
@@ -980,7 +981,7 @@ for (const fit of BATTERY_STRIP_FITMENT) {
   GRADE_SPECS[`nickel-strip-${fit.format}`] = {
     // Name already contains "Strip"; appending the form gives "Strip Strip".
     seoForm: null,
-    character: `Pure nickel interconnect strip punched for ${fit.format} cylindrical cells at ${fit.cellDiameterMm} mm centre distance. We have produced ${fit.variants} size${fit.variants === 1 ? "" : "s"} in this format across ${fit.configurations.join(", ")} configurations.`,
+    character: STRIP_COPY[`nickel-strip-${fit.format}`]?.character ?? `Pure nickel interconnect strip punched for ${fit.format} cylindrical cells at ${fit.cellDiameterMm} mm centre distance. We have produced ${fit.variants} size${fit.variants === 1 ? "" : "s"} in this format across ${fit.configurations.join(", ")} configurations.`,
     standards: ["ASTM B162"],
     sizes: fit.forms.map((form) => ({
       form,
@@ -994,6 +995,7 @@ for (const fit of BATTERY_STRIP_FITMENT) {
       { sector: "Power tools & e-mobility", detail: "Compact packs where the strip pattern has to carry current in a tight footprint." },
     ],
     faqs: [
+      ...(STRIP_COPY[`nickel-strip-${fit.format}`]?.faqs ?? []),
       {
         question: `Which strip patterns are available for ${fit.format} cells?`,
         answer: `We have produced ${fit.patterns.join(", ")} for this format. Fuse patterns narrow the link at each cell tab so a failed cell burns its own connection open instead of drawing from the rest of the parallel group; no-fuse patterns carry more current without that protection.`,
@@ -1005,6 +1007,22 @@ for (const fit of BATTERY_STRIP_FITMENT) {
     ],
   };
 }
+
+GRADE_SPECS["plain-nickel-strip"] = {
+  seoForm: null,
+  character: STRIP_COPY["plain-nickel-strip"].character,
+  standards: ["ASTM B162"],
+  sizes: [
+    { form: "Coil", thicknessMm: "0.10 – 1.0", widthMm: "2 – 50", lengthMm: "Continuous" },
+    { form: "Cut lengths", thicknessMm: "0.10 – 1.0", widthMm: "2 – 50", lengthMm: "Cut to order" },
+  ],
+  applications: [
+    { sector: "Battery packs", detail: "Series links, tabs and balance leads where a punched pattern does not fit." },
+    { sector: "Prototypes and repair", detail: "Short runs and one-off layouts cut by hand from coil." },
+    { sector: "Electrical parts", detail: "Contacts and terminals that need a weldable, corrosion-resistant conductor." },
+  ],
+  faqs: STRIP_COPY["plain-nickel-strip"].faqs,
+};
 
 /**
  * Metal powder for additive manufacturing.

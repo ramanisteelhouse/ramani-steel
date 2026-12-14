@@ -47,6 +47,30 @@ export function boxProps(src: string): { fill: true } | { width: number; height:
   return dims ? { width: dims[0], height: dims[1] } : { fill: true };
 }
 
+/** A photograph from public/images/stock (scripts/import-stock-photos.mjs). */
+const shot = (name: string, alt: string): ProductImage => ({
+  src: `/images/stock/${name}.webp`,
+  thumb: `/images/stock/${name}-sm.webp`,
+  alt,
+});
+
+/** A strip or busbar photograph from public/images/strip (scripts/import-strip-photos.mjs). */
+const strip = (name: string, alt: string): ProductImage => ({
+  src: `/images/strip/${name}.webp`,
+  thumb: `/images/strip/${name}-sm.webp`,
+  alt,
+});
+
+/** One picture per strip pattern, for the pattern guide and the strip family page. */
+export const STRIP_PATTERN_PHOTOS = {
+  hType: strip("nickel-strip-18650-2p-h-type", "H-type punched nickel strip with square windows between the two rows of weld points"),
+  zigZag: strip("nickel-strip-18650-2p-zig-zag", "Zig-zag nickel strip with a wavy edge and staggered weld slots"),
+  honeycomb: strip("honeycomb-fuse-nickel-strip", "Honeycomb fuse nickel strip laid over cell holders"),
+  fuse: strip("fuse-type-nickel-strip-21700", "Fuse-type nickel strip with curved cuts around each weld point"),
+  custom: strip("custom-nickel-strip-ring", "A long length of custom-punched nickel strip curled into a ring"),
+  plain: strip("plain-nickel-strip-coils", "Two coils of plain unpunched nickel strip"),
+};
+
 const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
   "pure-nickel": [
     { src: "/images/products/pure-nickel-1.webp", thumb: "/images/products/pure-nickel-1-sm.webp",
@@ -55,6 +79,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Pure nickel strip coil, close view of the rolled edge" },
     { src: "/images/products/pure-nickel-3.webp", thumb: "/images/products/pure-nickel-3-sm.webp",
       alt: "Two banded pure nickel strip coils" },
+    shot("nickel-201-sheet-mill-stamp", "Nickel 201 sheet stamped ASTM B162 UNS N02201"),
   ],
   "nickel-alloys": [
     { src: "/images/products/nickel-alloys-1.webp", thumb: "/images/products/nickel-alloys-1-sm.webp",
@@ -71,14 +96,19 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Inconel round bar cut ends showing the cross-section" },
     { src: "/images/products/inconel-3.webp", thumb: "/images/products/inconel-3-sm.webp",
       alt: "Inconel sheet and plate stacked in stock" },
+    shot("inconel-625-round-bars-mill-tag", "Inconel 625 round bars with the mill's tag"),
   ],
   incoloy: [
     { src: "/images/products/incoloy-800-bars.webp", thumb: "/images/products/incoloy-800-bars-sm.webp",
       alt: "Incoloy 800 round bars of several diameters, marked I 800 on the ends" },
+    shot("incoloy-825-plate-nippon-steel", "Incoloy 825 plate with Nippon Steel mill marking"),
+    shot("incoloy-800ht-plate-nippon-steel", "Alloy 800HT plate with Nippon Steel Stainless Steel Corporation marking"),
+    shot("incoloy-825-plate-edges", "Two Incoloy 825 plates, cut edges stamped with the plate number"),
   ],
   monel: [
     { src: "/images/products/monel-400-bars.webp", thumb: "/images/products/monel-400-bars-sm.webp",
       alt: "Monel 400 round bars on the rack, ends colour-coded orange and blue" },
+    shot("monel-400-plate-nippon-steel", "Monel 400 plate with Nippon Steel mill marking for UNS N04400"),
   ],
   nimonic: [
     { src: "/images/products/nimonic-80a-bar.webp", thumb: "/images/products/nimonic-80a-bar-sm.webp",
@@ -91,6 +121,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Hastelloy plate surface and edge detail" },
     { src: "/images/products/hastelloy-3.webp", thumb: "/images/products/hastelloy-3-sm.webp",
       alt: "Hastelloy plate stacked for despatch" },
+    shot("hastelloy-c22-plate-mill-stamp", "Hastelloy C-22 plate with its mill marking"),
   ],
   titanium: [
     { src: "/images/products/titanium-1.webp", thumb: "/images/products/titanium-1-sm.webp",
@@ -99,6 +130,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Titanium round bar ends showing grade marking" },
     { src: "/images/products/titanium-3.webp", thumb: "/images/products/titanium-3-sm.webp",
       alt: "Titanium round bar with its end marked for grade identification" },
+    shot("titanium-plates-stacked-edges", "Edges of titanium plates stacked in stock"),
   ],
   "stainless-steel": [
     { src: "/images/products/stainless-steel-1.webp", thumb: "/images/products/stainless-steel-1-sm.webp",
@@ -116,6 +148,7 @@ const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
       alt: "Super duplex plate carrying Nippon Steel Stainless Steel Corporation mill marking" },
     { src: "/images/products/duplex-super-duplex-2.webp", thumb: "/images/products/duplex-super-duplex-2-sm.webp",
       alt: "Super duplex stainless plate in stock" },
+    shot("super-duplex-32760-round-bar", "Super duplex F55 round bar, UNS S32760, with its label"),
   ],
   busbars: [
     { src: "/images/products/busbars-1.webp", thumb: "/images/products/busbars-1-sm.webp",
@@ -424,6 +457,26 @@ const named = (file: string, alt: string): ProductImage => ({
 });
 
 const GRADE_IMAGES: Record<string, ProductImage[]> = {
+  "nickel-strip-18650": [
+    strip("nickel-strip-18650-2p-h-type", "H-type punched nickel strip for 18650 cells in 2P"),
+    strip("nickel-strip-18650-3p-h-type-coils", "Coils of H-type nickel strip for 18650 cells in 3P"),
+    strip("nickel-strip-18650-4p-h-type-coils", "Coils of H-type nickel strip for 18650 cells in 4P"),
+    strip("nickel-strip-18650-2p-zig-zag", "Zig-zag nickel strip for 18650 cells in 2P, without fuse necks"),
+  ],
+  "nickel-strip-21700": [
+    strip("nickel-strip-21700-2p-h-type", "H-type punched nickel strip for 21700 cells in 2P"),
+    strip("nickel-strip-21700-4p-h-type", "Stacked lengths of H-type nickel strip for 21700 cells in 4P"),
+    strip("fuse-type-nickel-strip-21700", "Double-fuse nickel strip for 21700 cells"),
+    strip("h-type-nickel-strip-coil", "A coil of H-type punched nickel strip"),
+  ],
+  "nickel-strip-32650": [strip("h-type-nickel-strip-coil", "A coil of H-type punched nickel strip")],
+  "nickel-strip-32700": [strip("honeycomb-fuse-nickel-strip", "Honeycomb fuse nickel strip laid over cell holders")],
+  "plain-nickel-strip": [strip("plain-nickel-strip-coils", "Two coils of plain unpunched nickel strip")],
+  "nickel-busbar": [
+    strip("custom-nickel-strip-ring", "A long length of custom-punched nickel interconnect curled into a ring"),
+    strip("custom-nickel-strip-roll", "A roll of custom-punched nickel interconnect with round openings"),
+  ],
+  "copper-busbar": [strip("copper-busbar-punched-set", "Four punched copper busbars with a bolted right-angle connection")],
   // Busbar pages show their own product, not the family's copper photographs
   // (scripts/import-busbar-photos.mjs).
   "aluminium-busbar": [
@@ -464,21 +517,49 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
       alt: "Stainless steel 304 block with a sawn face, from stock",
     },
   ],
-  "inconel-718": [grade("inconel-718", 1, "Inconel 718 sheet, 1.8 mm, with mill marking for UNS N07718 visible across the surface")],
+  "inconel-718": [
+    grade("inconel-718", 1, "Inconel 718 sheet, 1.8 mm, with mill marking for UNS N07718 visible across the surface"),
+    shot("inconel-718-round-bar-101mm", "Inconel 718 round bar, 101.6 mm, with the mill label for UNS N07718"),
+    shot("inconel-718-round-bars-crated", "Inconel 718 round bars packed in a wooden crate"),
+    shot("inconel-718-round-bar-ends", "Ends of two large Inconel 718 round bars with mill labels"),
+  ],
   "inconel-600": [grade("inconel-600", 1, "Alloy 600 sheet stamped UNS N06600, 3 mm thick")],
   "inconel-601": [grade("inconel-601", 1, "Inconel 601 sheet with its grade marked by hand for identification in stock")],
-  "inconel-625": [grade("inconel-625", 1, "Inconel 625 sheet, 0.5 mm, with its grade marked by hand for identification in stock")],
+  "inconel-625": [
+    grade("inconel-625", 1, "Inconel 625 sheet, 0.5 mm, with its grade marked by hand for identification in stock"),
+    shot("inconel-625-round-bars-mill-tag", "Inconel 625 round bars, 25.4 mm, with the mill's tag"),
+    shot("inconel-625-round-bar-ends", "Stamped ends of Inconel 625 round bars stacked on the rack"),
+    shot("inconel-625-round-bars-15mm", "Inconel 625 round bars, 15.88 mm, with the mill's tag"),
+  ],
   "inconel-x750": [{ src: "/images/products/inconel-x750-bars.webp", thumb: "/images/products/inconel-x750-bars-sm.webp", alt: "Inconel X-750 round bars, grade and size written on each end" }],
   "incoloy-800": [{ src: "/images/products/incoloy-800-bars.webp", thumb: "/images/products/incoloy-800-bars-sm.webp", alt: "Incoloy 800 round bars marked I 800 on the ends" }],
-  "monel-k400": [{ src: "/images/products/monel-400-bars.webp", thumb: "/images/products/monel-400-bars-sm.webp", alt: "Monel 400 round bars with colour-coded ends" }],
+  "monel-k400": [
+    { src: "/images/products/monel-400-bars.webp", thumb: "/images/products/monel-400-bars-sm.webp", alt: "Monel 400 round bars with colour-coded ends" },
+    shot("monel-400-plate-nippon-steel", "Monel 400 plate with Nippon Steel mill marking for UNS N04400"),
+  ],
+  "incoloy-825": [
+    shot("incoloy-825-plate-nippon-steel", "Incoloy 825 plate with Nippon Steel mill marking for UNS N08825"),
+    shot("incoloy-825-plate-edges", "Two Incoloy 825 plates, cut edges stamped with the plate number"),
+  ],
+  "incoloy-800ht": [shot("incoloy-800ht-plate-nippon-steel", "Alloy 800HT plate with Nippon Steel Stainless Steel Corporation marking")],
+  "nickel-201": [shot("nickel-201-sheet-mill-stamp", "Nickel 201 sheet stamped ASTM B162 UNS N02201, 1.5 mm")],
+  "super-duplex-32760": [shot("super-duplex-32760-round-bar", "Super duplex F55 round bar, UNS S32760, with its label")],
+  "titanium-grade-23": [
+    shot("titanium-grade-23-round-bar-marking", "Titanium round bar marked ASTM B348 Grade 23 and ASTM F136"),
+    shot("titanium-ti6al4v-eli-round-bar", "Titanium round bar marked Ti6Al4V(E)"),
+  ],
   "nimonic-80a": [{ src: "/images/products/nimonic-80a-bar.webp", thumb: "/images/products/nimonic-80a-bar-sm.webp", alt: "Nimonic 80A round bar with its grade written on the end" }],
   "hastelloy-c276": [
     grade("hastelloy-c276", 1, "Hastelloy C276 round bars with colour-coded ends on the stock rack"),
     grade("hastelloy-c276", 2, "Hastelloy C276 coil packed for despatch"),
+    shot("hastelloy-c276-plate-mill-stamp", "Alloy C-276 plate stamped UNS N10276, ASTM B575, 3 mm"),
+    shot("hastelloy-c276-plates-on-pallets", "Hastelloy C276 plates on wooden pallets"),
   ],
   "hastelloy-c22": [
     grade("hastelloy-c22", 1, "Hastelloy C22 round bars in stock"),
     grade("hastelloy-c22", 2, "Hastelloy C22 coil packed for despatch"),
+    shot("hastelloy-c22-plate-mill-stamp", "Hastelloy C-22 plate with its mill marking"),
+    shot("hastelloy-c22-plate-thickness-check", "Thickness of a Hastelloy C-22 plate being measured with a micrometer"),
   ],
   // Titanium: photographs from the company's own sheet and bar folders, each
   // grade-marked in the frame (hand-written on the plate or the bar end) or named
@@ -529,14 +610,21 @@ const TITANIUM_SHEET_GAUGE = grade(
 
 const TITANIUM_FORM_PHOTOS: Record<string, { images: ProductImage[]; caption: string }> = {
   "titanium-sheets": {
-    images: [GRADE_IMAGES["titanium-grade-2"][0], TITANIUM_SHEET_GAUGE],
+    images: [
+      GRADE_IMAGES["titanium-grade-2"][0],
+      TITANIUM_SHEET_GAUGE,
+      shot("titanium-sheet-crates-from-japan", "Crated titanium sheet from Japan labelled for Ramani Steel"),
+      shot("titanium-sheet-crate-label", "Crate label reading Ramani Steel, made in Japan"),
+    ],
     caption:
-      "Titanium sheet from our stock: Grade 2 on the racks, and thin-gauge sheet unrolled from a coil.",
+      "Titanium sheet from our stock: Grade 2 on the racks, thin-gauge sheet unrolled from a coil, and crated sheet from Japan.",
   },
   "titanium-plates": {
-    images: [GRADE_IMAGES["titanium-grade-4"][0]],
-    caption:
-      "Flat titanium stock on our racks, with Grade 4 sheets shown. A photograph of heavy plate on its own is not yet available.",
+    images: [
+      shot("titanium-grade-2-plate-marking", "Titanium plate marked Grade 2, ASTM B265, 4 x 1250 x 2500 mm"),
+      shot("titanium-plates-stacked-edges", "Edges of titanium plates stacked in stock"),
+    ],
+    caption: "Titanium plate from our stock: a Grade 2 plate with its marking, and stacked plate edges.",
   },
   "titanium-round-bars": {
     images: [GRADE_IMAGES["titanium-grade-7"][0], GRADE_IMAGES["titanium-grade-5"][0]],
@@ -557,6 +645,22 @@ export const STOCK_IMAGE: ProductImage = {
   thumb: assetPath("/images/range/brochure-bars-sm.webp"),
   alt: "Round bars racked in a warehouse",
 };
+
+/** Checks on material, for the quality page. */
+export const INSPECTION_PHOTOS: ProductImage[] = [
+  shot("plate-thickness-micrometer", "A micrometer measuring the thickness of a plate"),
+  shot("titanium-plate-16mm-xrf-check", "A handheld XRF analyser reading a 16 mm titanium plate marked ASTM B265"),
+  shot("hastelloy-c22-plate-thickness-check", "Thickness of a Hastelloy C-22 plate being measured with a micrometer"),
+  shot("round-bar-xrf-check", "A handheld XRF analyser reading the composition of a round bar"),
+];
+
+/** Material being packed and moved, for the capability page. */
+export const SHIPMENT_PHOTOS: ProductImage[] = [
+  shot("nickel-alloy-plate-at-port", "Crated nickel alloy plate on a truck at a container port"),
+  shot("crates-loading-on-truck", "Wooden crates being secured on a truck"),
+  shot("sheet-pallets-at-container", "Pallets of sheet stacked beside a shipping container"),
+  shot("coils-on-trailer", "Coils strapped on a flatbed trailer"),
+];
 
 /** Our own stock photographs for the company pages (no shop or premises photographs). */
 export const SITE_PHOTOS = {

@@ -10,6 +10,8 @@ import { PowderTiles } from "@/components/powder-tiles";
 import { QuickEnquiry } from "@/components/quick-enquiry";
 import { QuoteForm } from "@/components/quote-form";
 import { POWDER_APPLICATIONS, POWDER_BUYERS } from "@/lib/powder-buyers";
+import { PowderOrderNote } from "@/components/powder-order-note";
+import { POWDER_MOQ } from "@/lib/powder-buyers";
 import {
   ButtonLink, Card, Designation, Section, SectionHeading,
 } from "@/components/ui";
@@ -17,10 +19,12 @@ import {
   getCategories, getCategory, getProducts, getProductsByCategory, getSubcategories,
   productPath,
 } from "@/lib/data";
-import { categoryImage, categoryPhotos, photoCaption, productPhotos } from "@/lib/images";
+import { categoryImage, categoryPhotos, photoCaption, productPhotos, boxProps, STRIP_PATTERN_PHOTOS } from "@/lib/images";
 import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
 import { BATTERY_STRIP_FITMENT, POWDER_PSD } from "@/lib/specs";
+import { assetPath } from "@/lib/build-mode";
+import { STRIP_MOQ } from "@/lib/strip-data";
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
@@ -119,6 +123,10 @@ function powderFaqs(): { question: string; answer: string }[] {
     {
       question: "What size is powder for directed energy deposition?",
       answer: `Directed energy deposition and thermal spray use ${cut(/Directed energy/)}, and blown-powder DED a ${cut(/DED, blown/)} cut.`,
+    },
+    {
+      question: "What is the minimum order quantity for metal powder?",
+      answer: `The minimum order quantity for our metal powder is ${POWDER_MOQ}. Send the grade, particle size cut and quantity and we will confirm availability and price.`,
     },
     {
       question: "How is the metal powder packed?",
@@ -264,6 +272,7 @@ export default async function CategoryPage({ params }: Params) {
               <ButtonLink href="/request-quote">Request a quote</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">Talk to sales</ButtonLink>
             </div>
+            {isPowder && <PowderOrderNote className="mt-5" />}
           </div>
 
           {/* Our own stock, captioned by what it actually shows. */}
@@ -621,6 +630,29 @@ export default async function CategoryPage({ params }: Params) {
               </div>
             ))}
           </div>
+
+          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              STRIP_PATTERN_PHOTOS.hType, STRIP_PATTERN_PHOTOS.zigZag,
+              STRIP_PATTERN_PHOTOS.fuse, STRIP_PATTERN_PHOTOS.plain,
+            ].map((photo) => (
+              <li key={photo.src} className="relative aspect-4/3 overflow-hidden rounded-md border border-line bg-surface">
+                <Image
+                  src={assetPath(photo.thumb)}
+                  alt={photo.alt}
+                  {...boxProps(photo.thumb)}
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 max-w-3xl text-muted">
+            Minimum order {STRIP_MOQ}.{" "}
+            <Link href="/products/nickel-strip-patterns" className="font-medium text-brand-700 underline">
+              Compare the strip patterns, thicknesses and prices
+            </Link>
+          </p>
         </Section>
       )}
 

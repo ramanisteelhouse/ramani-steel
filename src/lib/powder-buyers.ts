@@ -57,3 +57,12 @@ export const POWDER_APPLICATIONS: string[] = [
   "Research or university",
   "Other",
 ];
+
+/** The smallest metal powder order the company takes. */
+export const POWDER_MOQ = "5 kg";
+
+/** The powder brochure, served from public/documents. */
+export const POWDER_BROCHURE = {
+  href: "/documents/ramani-steel-metal-powder-brochure.pdf",
+  label: "Metal powder brochure (PDF, 8 pages, 2.7 MB)",
+} as const;

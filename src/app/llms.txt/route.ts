@@ -1,4 +1,5 @@
 import { getIndustries, getProducts, getTopCategories, productPath } from "@/lib/data";
+import { POWDER_BROCHURE, POWDER_MOQ } from "@/lib/powder-buyers";
 import { absoluteUrl } from "@/lib/seo";
 import { TITANIUM_FORM_SLUGS, TITANIUM_FORMS, titaniumFormPath } from "@/lib/titanium-forms";
 import { CERTIFICATIONS, SITE, yearsInBusiness } from "@/lib/site";
@@ -92,6 +93,14 @@ ${certified}
 ## Product categories
 
 ${categoryLines}
+
+## Metal powder
+
+Spherical metal powder for additive manufacturing. Minimum order quantity: ${POWDER_MOQ}. Brochure: ${absoluteUrl(POWDER_BROCHURE.href)}
+
+## Nickel strip
+
+- [Nickel strip patterns](${absoluteUrl("/products/nickel-strip-patterns")}): H-type, zig-zag, honeycomb, fuse-type and plain strip, listed by cell size. Minimum order 5 kg.
 
 ## Titanium by form
 

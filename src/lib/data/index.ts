@@ -141,6 +141,11 @@ const fixCategory = <T extends Category>(c: T): T => ({
 const UNS_OVERRIDES: Record<string, string> = {
   "hastelloy-g": "N06007",
   "inconel-626": "N06626",
+  // Punched cell strip is Nickel 201 in the company's strip catalogue.
+  "nickel-strip-18650": "N02201",
+  "nickel-strip-21700": "N02201",
+  "nickel-strip-32650": "N02201",
+  "nickel-strip-32700": "N02201",
 };
 
 /** Powder names and UNS numbers follow powder-designations.ts. */
