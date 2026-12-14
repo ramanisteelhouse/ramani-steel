@@ -650,7 +650,7 @@ export default async function CategoryPage({ params }: Params) {
           <p className="mt-4 max-w-3xl text-muted">
             Minimum order {STRIP_MOQ}.{" "}
             <Link href="/products/nickel-strip-patterns" className="font-medium text-brand-700 underline">
-              Compare the strip patterns, thicknesses and prices
+              Compare the strip patterns and thicknesses
             </Link>
           </p>
         </Section>

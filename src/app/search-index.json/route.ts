@@ -57,7 +57,7 @@ export async function GET() {
       n: "Nickel strip patterns",
       h: "/products/nickel-strip-patterns",
       s: "H-type, zig-zag, honeycomb, fuse",
-      k: "nickel strip h type zigzag honeycomb fuse fused battery 18650 21700 32650 32700 price",
+      k: "nickel strip h type zigzag honeycomb fuse fused battery 18650 21700 32650 32700",
     },
     ...industries.map((i): SearchItem => ({
       t: "Industry",

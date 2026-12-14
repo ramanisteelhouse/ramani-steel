@@ -34,7 +34,7 @@ import { PowderSections } from "@/components/powder-sections";
 import { PowderShowcase } from "@/components/powder-showcase";
 import { PowderOrderNote } from "@/components/powder-order-note";
 import {
-  rupees, stripRows, STRIP_DESPATCH, STRIP_MOQ, STRIP_PRICES_AS_OF, STRIP_PURITY,
+  stripRows, STRIP_DESPATCH, STRIP_MOQ, STRIP_PURITY,
   STRIP_SLUGS, STRIP_THICKNESSES, STRIP_WIDTHS,
 } from "@/lib/strip-data";
 import { POWDER_MOQ } from "@/lib/powder-buyers";
@@ -427,7 +427,7 @@ export default async function ProductPage({ params }: Params) {
    */
   const toc = [
     { id: "supply", label: "Supply information", show: true },
-    { id: "patterns", label: "Patterns and prices", show: patterns.length > 0 },
+    { id: "patterns", label: "Strip patterns", show: patterns.length > 0 },
     { id: "sizes", label: isPowder ? "Particle size cuts" : "Sizes", show: Boolean(spec?.sizes.length) && !sheet },
     { id: "designations", label: "Designations", show: Boolean(sheet) },
     { id: "equivalents", label: "Equivalent grades", show: Boolean(std) },
@@ -648,19 +648,19 @@ export default async function ProductPage({ params }: Params) {
             </PageSection>
 
             {patterns.length > 0 && (
-              <PageSection id="patterns" title={`${product.name} patterns and prices`}>
+              <PageSection id="patterns" title={`${product.name} patterns`}>
                 <p className="-mt-2 mb-4 text-sm text-muted">
-                  Indicative rates per kg as of {STRIP_PRICES_AS_OF}, confirmed on quotation. See the{" "}
+                  Listed layouts and gauges. See the{" "}
                   <Link href="/products/nickel-strip-patterns" className="font-medium text-brand-700 underline">
                     nickel strip pattern guide
                   </Link>{" "}
                   for how the patterns differ.
                 </p>
                 <DataTable
-                  caption={`${product.name} listed patterns, thickness and indicative price per kg`}
+                  caption={`${product.name} listed patterns, thickness and size`}
                   minWidth="34rem"
-                  head={["Pattern", "Parallel", "Thickness", "Size", "Price per kg"]}
-                  rows={patterns.map((r) => [r.pattern, r.layout, r.thickness, r.size, rupees(r.price)])}
+                  head={["Pattern", "Parallel", "Thickness", "Size"]}
+                  rows={patterns.map((r) => [r.pattern, r.layout, r.thickness, r.size])}
                 />
               </PageSection>
             )}

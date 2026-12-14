@@ -11,7 +11,7 @@ import { assetPath } from "@/lib/build-mode";
 import { boxProps, STRIP_PATTERN_PHOTOS } from "@/lib/images";
 import { breadcrumbSchema, buildMetadata, faqSchema, jsonLdGraph } from "@/lib/seo";
 import {
-  rupees, STRIP_DESPATCH, STRIP_MOQ, STRIP_PRICES_AS_OF, STRIP_ROWS,
+  STRIP_DESPATCH, STRIP_MOQ, STRIP_ROWS,
   STRIP_THICKNESSES, STRIP_WIDTHS,
 } from "@/lib/strip-data";
 
@@ -29,7 +29,7 @@ const TRAIL = [
 export const metadata: Metadata = buildMetadata({
   title: "Nickel Strip Patterns: H-Type, Zig-Zag, Fuse",
   description:
-    "How H-type, zig-zag, honeycomb, fuse-type and plain nickel strip differ, which cells each suits, and listed thicknesses and prices per kg. Made in Mumbai.",
+    "How H-type, zig-zag, honeycomb, fuse-type and plain nickel strip differ, which cells each suits, and listed thicknesses. Made to your cell layout in Mumbai.",
   path: PATH,
   ogImage: STRIP_PATTERN_PHOTOS.hType.src,
 });
@@ -137,13 +137,12 @@ export default function NickelStripPatternsPage() {
         <PageSection id="sizes" title="Listed patterns by cell size">
           <p className="-mt-2 mb-4 max-w-3xl text-sm text-muted">
             Thickness: {STRIP_THICKNESSES}. Width: {STRIP_WIDTHS}. Minimum order {STRIP_MOQ}.{" "}
-            {STRIP_DESPATCH}. Rates are indicative per kg as of {STRIP_PRICES_AS_OF} and are
-            confirmed on quotation.
+            {STRIP_DESPATCH}.
           </p>
           <DataTable
-            caption="Listed nickel strip patterns by cell size, with thickness and indicative price per kg"
+            caption="Listed nickel strip patterns by cell size, with thickness"
             minWidth="40rem"
-            head={["Cell", "Pattern", "Parallel", "Thickness", "Price per kg"]}
+            head={["Cell", "Pattern", "Parallel", "Thickness"]}
             rows={STRIP_ROWS.map((r) => {
               const cell = CELL_LABEL[r.cells];
               return [
@@ -157,7 +156,6 @@ export default function NickelStripPatternsPage() {
                 r.pattern,
                 r.layout,
                 r.thickness,
-                rupees(r.price),
               ];
             })}
           />
