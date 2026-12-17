@@ -92,7 +92,7 @@ export async function SiteFooter() {
             <FooterLink href="/glossary">Glossary</FooterLink>
             <FooterLink href="/infrastructure">Capability</FooterLink>
             <FooterLink href="/contact">Contact</FooterLink>
-            <FooterLink href="/request-quote">Request a quote</FooterLink>
+            <FooterLink href="/request-quote">Request an Offer</FooterLink>
             <FooterLink href="/brochure">Download brochure</FooterLink>
           </FooterColumn>
         </div>

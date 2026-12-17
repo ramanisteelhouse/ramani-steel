@@ -17,7 +17,7 @@ const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`;
 export function CtaBand({
   heading,
   children,
-  action = "Request a quote",
+  action = "Request an Offer",
   href = "#enquire",
 }: {
   heading: string;
@@ -26,7 +26,7 @@ export function CtaBand({
   href?: string;
 }) {
   return (
-    <aside className="mt-8 rounded-lg border border-brand-200 bg-brand-50 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+    <aside className="mt-8 rounded-lg border border-cta-200 bg-cta-50 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
       <div className="min-w-0">
         <p className="font-semibold text-steel-900">{heading}</p>
         {children && (
@@ -64,9 +64,10 @@ export function StickyEnquiryBar({ label }: { label: string }) {
         <div className="flex gap-2">
           <Link
             href="#enquire"
-            className="flex-1 rounded-md bg-brand-700 px-4 py-3 text-center text-sm font-semibold text-white"
+            aria-label={`Request an Offer for ${label}`}
+            className="flex-1 rounded-md bg-cta-600 px-4 py-3 text-center text-sm font-semibold text-white"
           >
-            Get price for {label}
+            Request an Offer
           </Link>
           <a
             href={telHref(SITE.phones[0])}

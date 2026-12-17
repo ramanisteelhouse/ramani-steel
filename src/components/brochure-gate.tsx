@@ -93,7 +93,7 @@ function GateForm() {
           <a
             href={assetPath(BROCHURE_PATH)}
             download
-            className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-700 px-6 text-base font-semibold text-white transition-colors hover:bg-brand-800"
+            className="inline-flex min-h-12 items-center justify-center rounded-md bg-cta-600 px-6 text-base font-semibold text-white transition-colors hover:bg-cta-700"
           >
             Download the brochure (PDF)
           </a>
@@ -192,7 +192,7 @@ function Submit() {
     <button
       type="submit"
       disabled={pending}
-      className="min-h-12 w-full rounded-md bg-brand-700 text-base font-semibold text-white transition-colors hover:bg-brand-800 disabled:opacity-60"
+      className="min-h-12 w-full rounded-md bg-cta-600 text-base font-semibold text-white transition-colors hover:bg-cta-700 disabled:opacity-60"
     >
       {pending ? "Sending…" : "Get the brochure"}
     </button>

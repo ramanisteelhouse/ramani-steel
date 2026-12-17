@@ -19,12 +19,10 @@ import {
   getCategories, getCategory, getProducts, getProductsByCategory, getSubcategories,
   productPath,
 } from "@/lib/data";
-import { categoryImage, categoryPhotos, photoCaption, productPhotos, boxProps, STRIP_PATTERN_PHOTOS } from "@/lib/images";
+import { categoryImage, categoryPhotos, photoCaption, productPhotos } from "@/lib/images";
 import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
 import { MATERIAL_STANDARDS } from "@/lib/material-standards";
-import { BATTERY_STRIP_FITMENT, POWDER_PSD } from "@/lib/specs";
-import { assetPath } from "@/lib/build-mode";
-import { STRIP_MOQ } from "@/lib/strip-data";
+import { POWDER_PSD } from "@/lib/specs";
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema, jsonLdGraph } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/seo-pages";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
@@ -89,7 +87,7 @@ function Ss316lPowder() {
 function describeCategory(summary: string): string {
   return summary.length >= 110
     ? summary
-    : `${summary} Stocked in Mumbai and cut to size. Send the grade, size and quantity for a quote.`;
+    : `${summary} Stocked in Mumbai and cut to size. Send the grade, size and quantity for an offer.`;
 }
 
 /** The packs shown as photo tiles on the metal powder page. */
@@ -162,8 +160,8 @@ function categoryFaqs(
         : `We supply ${PRODUCT_FORMS.join(", ").toLowerCase()}, subject to grade and current stock. Cutting is available by ${PROCESSING.join(", ").toLowerCase()}.`,
     },
     {
-      question: `How do I get a price for ${lower}?`,
-      answer: `Send the grade, ${powder ? "particle size cut" : "form, size"} and quantity through the quote form, or call the sales desk. We confirm availability and price against that requirement.`,
+      question: `How do I get an offer for ${lower}?`,
+      answer: `Send the grade, ${powder ? "particle size cut" : "form, size"} and quantity through the enquiry form, or call the sales desk. We confirm availability and send an offer against that requirement.`,
     },
     {
       question: `Where is ${lower} supplied from?`,
@@ -269,7 +267,7 @@ export default async function CategoryPage({ params }: Params) {
               </div>
             )}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/request-quote">Request a quote</ButtonLink>
+              <ButtonLink href="/request-quote">Request an Offer</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">Talk to sales</ButtonLink>
             </div>
             {isPowder && <PowderOrderNote className="mt-5" />}
@@ -391,7 +389,7 @@ export default async function CategoryPage({ params }: Params) {
                   {buyer.grades.join(", ")}
                 </p>
                 <a href="#enquire" className="mt-auto pt-4 text-sm font-semibold text-brand-700 hover:underline">
-                  Request a quote →
+                  Request an Offer →
                 </a>
               </li>
             ))}
@@ -563,95 +561,17 @@ export default async function CategoryPage({ params }: Params) {
         </Section>
       )}
 
-      {/*
-        Cell-format fitment table, busbars only.
-
-        This is the deliberate point of difference from nickelbusbar.com, which
-        indexes the same products by material (pure / plated / custom). Indexing by
-        cell format answers the question a pack designer actually arrives with, so
-        the two sites rank for different queries instead of competing. See
-        ARCHITECTURE.md §0 and the note in src/lib/specs.ts.
-      */}
+      {/* Busbar is this site's subject; strip detail is on nickelbusbar.com. */}
       {category.slug === "busbars" && (
         <Section tone="subtle" className="pt-0">
-          <h2 className="text-2xl font-bold text-steel-900">
-            Find the strip for your cell
-          </h2>
+          <h2 className="text-2xl font-bold text-steel-900">Nickel strip</h2>
           <p className="mt-2 max-w-3xl text-muted">
-            Nickel strip is punched to a centre distance, and that is what has to
-            match your pack layout. Sizes below are formats we have produced.
-            We can make tooling outside this range. Just send the drawing.
-          </p>
-
-          <div className="table-scroll mt-6 rounded-lg border border-line bg-surface">
-            <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
-              <caption className="sr-only">
-                Nickel strip fitment by lithium-ion cell format
-              </caption>
-              <thead>
-                <tr className="border-b border-line bg-surface-subtle">
-                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Cell format</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Centre distance (mm)</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Width (mm)</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Thickness (mm)</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Parallel</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-steel-800">Form</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BATTERY_STRIP_FITMENT.map((fit, i) => (
-                  <tr key={fit.format} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
-                    <th scope="row" className="border-b border-line px-4 py-3">
-                      <span className="designation font-semibold text-steel-900">{fit.format}</span>
-                      <span className="mt-0.5 block text-xs font-normal text-muted">
-                        {fit.variants} size{fit.variants === 1 ? "" : "s"} produced
-                      </span>
-                    </th>
-                    <td className="designation border-b border-line px-4 py-3 text-ink">{fit.cellDiameterMm}</td>
-                    <td className="designation border-b border-line px-4 py-3 text-ink">{fit.widthMm}</td>
-                    <td className="designation border-b border-line px-4 py-3 text-ink">{fit.thicknessMm}</td>
-                    <td className="border-b border-line px-4 py-3 text-muted">{fit.configurations.join(", ")}</td>
-                    <td className="border-b border-line px-4 py-3 text-muted">{fit.forms.join(", ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {BATTERY_STRIP_FITMENT.map((fit) => (
-              <div key={fit.format} className="rounded-md border border-line bg-surface p-4">
-                <h3 className="designation font-semibold text-steel-900">
-                  {fit.format} patterns
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {fit.patterns.join(" · ")}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {[
-              STRIP_PATTERN_PHOTOS.hType, STRIP_PATTERN_PHOTOS.zigZag,
-              STRIP_PATTERN_PHOTOS.fuse, STRIP_PATTERN_PHOTOS.plain,
-            ].map((photo) => (
-              <li key={photo.src} className="relative aspect-4/3 overflow-hidden rounded-md border border-line bg-surface">
-                <Image
-                  src={assetPath(photo.thumb)}
-                  alt={photo.alt}
-                  {...boxProps(photo.thumb)}
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 max-w-3xl text-muted">
-            Minimum order {STRIP_MOQ}.{" "}
-            <Link href="/products/nickel-strip-patterns" className="font-medium text-brand-700 underline">
-              Compare the strip patterns and thicknesses
-            </Link>
+            We also make pure nickel strip for lithium-ion cells. Patterns, cell sizes and buying
+            guides are at{" "}
+            <a href="https://www.nickelbusbar.com/products" className="font-medium text-brand-700 underline">
+              nickelbusbar.com
+            </a>
+            .
           </p>
         </Section>
       )}
@@ -726,7 +646,7 @@ export default async function CategoryPage({ params }: Params) {
 
         <CtaBand
           heading={isPowder ? "Tell us the grade, particle size and quantity" : "Tell us the grade, size and quantity"}
-          action="Get a quote"
+          action="Request an Offer"
           href="#enquire"
         >
           {isPowder
@@ -754,19 +674,19 @@ export default async function CategoryPage({ params }: Params) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <SectionHeading
             tone="dark"
-            eyebrow="Get pricing"
+            eyebrow="Enquiry"
             title={`Enquire about ${category.name}`}
             description={
               isPowder
-                ? "Tell us the alloy, the process, the particle size cut and the quantity. We will confirm availability and price."
-                : "Tell us the grade, form, size and quantity. We will confirm availability and price."
+                ? "Tell us the alloy, the process, the particle size cut and the quantity. We will confirm availability and send an offer."
+                : "Tell us the grade, form, size and quantity. We will confirm availability and send an offer."
             }
           />
           <div>
             {isPowder ? (
               // The full form, not the two-field one: a powder enquiry is useless without the
               // process and the application, and the email to sales carries both.
-              <div className="rounded-lg bg-surface p-6">
+              <div className="enquiry-panel rounded-lg p-6">
                 <QuoteForm
                   productName={category.name}
                   kind="product_enquiry"

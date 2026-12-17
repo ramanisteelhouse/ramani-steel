@@ -207,7 +207,7 @@ export default function InfrastructurePage() {
         />
         <div className="mt-8">
           <ButtonLink href="/request-quote" variant="onDark">
-            Request a quote
+            Request an Offer
           </ButtonLink>
         </div>
       </Section>

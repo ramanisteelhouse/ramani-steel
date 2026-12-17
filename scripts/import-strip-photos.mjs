@@ -1,60 +1,36 @@
 /**
- * Nickel strip and busbar photographs from the company's strip catalogue
- * (the Nickel-Busbar-Web repository, checked out next to this one). All carry the
- * Ramani Steel House watermark only.
+ * One photograph for each nickel strip page, each a different design.
  *
  *   node scripts/import-strip-photos.mjs
- *   node scripts/build-image-sizes.mjs
  *
- * The catalogue reuses one photograph across several listings, so each picture is
- * taken once and described by what it shows.
+ * Sources are RSH-watermarked photographs in the company's "Nickel Strips +
+ * Busbar" folder. The folders marked NDA hold customer designs and are never
+ * used. No photograph here is one that nickelbusbar.com shows.
+ *
+ * public/images/strip/copper-busbar-punched-set.webp was imported earlier and is
+ * not rebuilt by this script.
  */
-import { existsSync } from "node:fs";
-import { mkdir } from "node:fs/promises";
+
 import sharp from "sharp";
 
-const SRC = "../Nickel-Busbar-Web/public/img/products";
+const ROOT = "Z:/Photos - Stock, Infra/Product-wise Photos/Nickel & Nickel Alloys/Nickel Strips + Busbar/";
+const FUSED = "Nickel Busbars/Fused Busbars/Fused Busbars - RSH watermark/";
 const OUT = "public/images/strip";
 
-/** [source, output name, vertical centre of the 4:3 crop, 0 to 1] */
-const PHOTOS = [
-  ["ni-32650-2p-h-type-nickel-strip", "h-type-nickel-strip-coil"],
-  ["ni-18650-2p-h-type-nickel-strip", "nickel-strip-18650-2p-h-type"],
-  ["ni-18650-2p-zig-zag-no-fuse-type-nickel-strip", "nickel-strip-18650-2p-zig-zag", 0.45],
-  ["ni-18650-3p-h-type-nickel-strip", "nickel-strip-18650-3p-h-type-coils"],
-  ["ni-18650-4p-h-type-nickel-strip", "nickel-strip-18650-4p-h-type-coils"],
-  ["ni-21700-2p-h-type-nickel-strip-v3", "nickel-strip-21700-2p-h-type"],
-  ["ni-21700-4p-h-type-nickel-strip", "nickel-strip-21700-4p-h-type"],
-  ["ni-fuse-type-21700-2p-h-double-nickel-strip", "fuse-type-nickel-strip-21700"],
-  ["ni-fuse-type-18650-h-type-honeycomb-2p-nickel-strip", "honeycomb-fuse-nickel-strip"],
-  ["ni-custom-customizable-nickel-strip", "custom-nickel-strip-ring", 0.55],
-  ["ni-custom-nickel-strip", "custom-nickel-strip-roll"],
-  ["plain-nickel-strips", "plain-nickel-strip-coils"],
-  ["copper-busbar", "copper-busbar-punched-set", 0],
+const JOBS = [
+  { name: "fused-3p-nickel-strip-18650", file: FUSED + "Fuse type 18650 3P (1).jpg" },
+  { name: "fused-nickel-strip-coil-21700", file: "Nickel Busbars/New Photos/21700  Nickel Strip H type fuse/H Type 21700 CD 22.5 mm X 40 mm.jpg" },
+  { name: "h-type-4p-nickel-strip-coil", file: "H-Type Strips - RSH watermarked/H Type 4P (2).jpg" },
+  { name: "h-type-nickel-strip-coils-2p-3p", file: "H-Type Strips - RSH watermarked/H Type 2P &  3P.jpg" },
+  { name: "honeycomb-fused-nickel-plate", file: FUSED + "Zig Zag/2.jpg" },
+  { name: "fused-4p-nickel-interconnect-plates", file: FUSED + "Fuse Type 4P - (2).jpg" },
 ];
 
-await mkdir(OUT, { recursive: true });
-for (const [source, name, y = 0.5] of PHOTOS) {
-  const file = `${SRC}/${source}.webp`;
-  if (!existsSync(file)) {
-    console.log("skipped (source not found)", file);
-    continue;
-  }
-  const { width, height } = await sharp(file).metadata();
-  const w = Math.min(width, Math.floor((height * 4) / 3));
-  const h = Math.floor((w * 3) / 4);
-  const box = {
-    left: Math.floor((width - w) / 2),
-    top: Math.max(0, Math.min(Math.round(y * height - h / 2), height - h)),
-    width: w,
-    height: h,
-  };
-  for (const [suffix, size, quality] of [["", 900, 74], ["-sm", 600, 64]]) {
-    await sharp(file)
-      .extract(box)
-      .resize({ width: size, withoutEnlargement: true })
-      .webp({ quality, effort: 6, smartSubsample: true })
-      .toFile(`${OUT}/${name}${suffix}.webp`);
-  }
-  console.log("wrote", name);
+for (const job of JOBS) {
+  const input = sharp(ROOT + job.file).rotate();
+  const make = (width) =>
+    input.clone().resize({ width, height: (width * 3) / 4, fit: "cover" }).sharpen({ sigma: 0.6 });
+  const full = await make(1000).webp({ quality: 66 }).toFile(`${OUT}/${job.name}.webp`);
+  const small = await make(600).webp({ quality: 62 }).toFile(`${OUT}/${job.name}-sm.webp`);
+  console.log(`${job.name}: ${(full.size / 1024) | 0} KB, small ${(small.size / 1024) | 0} KB`);
 }

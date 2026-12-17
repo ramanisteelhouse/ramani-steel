@@ -28,7 +28,7 @@ export default function PrivacyPage() {
     >
       <LegalSection title="Information you give us">
         <p>
-          When you submit an enquiry or quote request we collect the name, company,
+          When you submit an enquiry or offer request we collect the name, company,
           email address, phone number and country you enter, together with the
           product, quantity, specification and message you provide. We ask for this
           only so that our sales team can respond to your enquiry.
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="How we use it">
         <p>
-          To respond to your enquiry, to quote for the material you asked about, to
+          To respond to your enquiry, to send an offer for the material you asked about, to
           keep a record of our correspondence with you, and to understand which
           parts of this website are useful. We do not sell your information, and we
           do not use it for advertising unrelated to your enquiry.

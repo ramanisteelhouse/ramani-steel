@@ -34,7 +34,7 @@ export const HOME_SEO: PageSeo = {
     "Nickel, Titanium & Stainless Steel Stockist, Mumbai",
   ],
   description:
-    "Stockist and supplier of Inconel, Hastelloy, titanium, duplex and stainless steel since 1974, and manufacturer of nickel strip and busbars. Mumbai. Get a quote.",
+    "Stockist and supplier of Inconel, Hastelloy, titanium, duplex and stainless steel since 1974, and manufacturer of nickel strip and busbars. Mumbai. Request an offer.",
 };
 
 /** Category pages, by category slug. */
@@ -46,7 +46,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Titanium Stockist in Mumbai, India",
     ],
     description:
-      "Titanium Grade 1 to 23 as sheet, plate and round bar (ASTM B265, B348), plus Ti-6Al-4V and CP Grade 2 powder. Mumbai stock, mill test certificates. Get a quote.",
+      "Titanium Grade 1 to 23 as sheet, plate and round bar (ASTM B265, B348), plus Ti-6Al-4V and CP Grade 2 powder. Mumbai stock, mill test certificates. Request an offer.",
     h1: "Titanium Stockist in Mumbai: Sheet, Plate, Round Bar & Powder",
   },
   "nickel-alloys": {
@@ -55,7 +55,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Nickel Alloys Stockist in Mumbai, India",
     ],
     description:
-      "Inconel, Incoloy, Monel, Hastelloy and Nimonic for high-temperature and corrosive service, from Mumbai stock with mill test certificates. Get a quote.",
+      "Inconel, Incoloy, Monel, Hastelloy and Nimonic for high-temperature and corrosive service, from Mumbai stock with mill test certificates. Request an offer.",
     h1: "Nickel Alloys Stockist in Mumbai: Inconel, Monel, Hastelloy & More",
   },
   inconel: {
@@ -65,7 +65,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Inconel Stockist in Mumbai, India",
     ],
     description:
-      "Inconel 600, 601, 625, 718, X-750 and other grades from Mumbai stock, with mill test certificates and cut-to-size service. Send grade and size for a quote.",
+      "Inconel 600, 601, 625, 718, X-750 and other grades from Mumbai stock, with mill test certificates and cut-to-size service. Send grade and size for an offer.",
     h1: "Inconel Stockist in Mumbai: 625, 718, 600, 601 & More",
   },
   incoloy: {
@@ -75,7 +75,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Incoloy Stockist in Mumbai, India",
     ],
     description:
-      "Incoloy 330, 800, 800H, 800HT, 825, 909 and 925 for high-temperature and sour-service duty, from Mumbai stock with mill test certificates. Get a quote.",
+      "Incoloy 330, 800, 800H, 800HT, 825, 909 and 925 for high-temperature and sour-service duty, from Mumbai stock with mill test certificates. Request an offer.",
     h1: "Incoloy Stockist in Mumbai: 800H, 825 & Other Grades",
   },
   monel: {
@@ -95,7 +95,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Hastelloy Stockist in Mumbai, India",
     ],
     description:
-      "Hastelloy C276, C22, C4, C2000, X, B3 and G for the most aggressive acids, from Mumbai stock with mill test certificates. Send grade and size for a quote.",
+      "Hastelloy C276, C22, C4, C2000, X, B3 and G for the most aggressive acids, from Mumbai stock with mill test certificates. Send grade and size for an offer.",
     h1: "Hastelloy Stockist in Mumbai: C276, C22 & Other Grades",
   },
   nimonic: {
@@ -104,7 +104,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Nimonic Stockist in Mumbai, India",
     ],
     description:
-      "Nimonic 75, 80A and 90 nickel-chromium alloys for creep-resistant service at temperature. Supplied from Mumbai with mill test certificates. Get a quote.",
+      "Nimonic 75, 80A and 90 nickel-chromium alloys for creep-resistant service at temperature. Supplied from Mumbai with mill test certificates. Request an offer.",
     h1: "Nimonic Stockist in Mumbai: 75, 80A & 90",
   },
   "pure-nickel": {
@@ -114,7 +114,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Pure Nickel Stockist in Mumbai, India",
     ],
     description:
-      "Nickel 200, 201, N6 and 270 for chemical, chlor-alkali, electrical and battery use, held in Mumbai stock. Mill test certificates supplied. Get a quote.",
+      "Nickel 200, 201, N6 and 270 for chemical, chlor-alkali, electrical and battery use, held in Mumbai stock. Mill test certificates supplied. Request an offer.",
     h1: "Pure Nickel 200 & 201 Stockist in Mumbai",
   },
   "stainless-steel": {
@@ -134,7 +134,7 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Duplex & Super Duplex Stockist in Mumbai, India",
     ],
     description:
-      "Duplex 2205, super duplex 2507 and S32760, plus 17-4PH, 15-5PH and XM-19, from Mumbai stock with mill test certificates. Send grade and size for a quote.",
+      "Duplex 2205, super duplex 2507 and S32760, plus 17-4PH, 15-5PH and XM-19, from Mumbai stock with mill test certificates. Send grade and size for an offer.",
     h1: "Duplex & Super Duplex Stockist in Mumbai: 2205, 2507, S32760",
   },
   "6mo-stainless": {
@@ -159,13 +159,12 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
   },
   busbars: {
     titles: [
-      "Nickel Strip & Busbar Manufacturer, Mumbai | EV Battery Packs",
-      "Nickel Strip & Busbar Manufacturer in Mumbai, India",
-      "Nickel Strip & Busbar Maker in India",
+      "Copper & Aluminium Busbar Manufacturer in Mumbai",
+      "Copper Busbar Manufacturer in Mumbai",
     ],
     description:
-      "We make nickel strip for 18650, 21700, 26650, 32650 and 32700 cells, and nickel, copper, aluminium, plated and clad busbars for EV, solar and storage packs.",
-    h1: "Nickel Strip & Busbar Manufacturer in Mumbai for Battery Packs",
+      "Copper, aluminium, nickel-plated and clad busbars made to your drawing for EV, solar and storage battery packs. Cut, punched and finished in Mumbai.",
+    h1: "Copper, Aluminium & Clad Busbar Manufacturer in Mumbai",
   },
   "metal-powder": {
     titles: [
@@ -262,12 +261,12 @@ export const INDUSTRY_SEO: Record<string, PageSeo> = {
   },
   "ev-battery": {
     titles: [
-      "Lithium-Ion Battery Nickel Strip & Busbar Maker | Mumbai",
-      "Lithium-Ion & EV Battery Nickel Strip, Mumbai",
+      "Lithium-Ion Battery Busbar Maker | Mumbai",
+      "Lithium-Ion & EV Battery Busbars, Mumbai",
     ],
     description:
-      "Nickel strip and busbars for lithium-ion battery manufacturers in EV, solar and energy storage, made to your cell layout for 18650, 21700, 26650, 32650 and 32700 formats.",
-    h1: "Nickel Strip and Busbars for Lithium-Ion Battery Manufacturers",
+      "Copper, aluminium, plated and clad busbars for lithium-ion battery packs in EV, solar and energy storage, made to your drawing in Mumbai.",
+    h1: "Busbars for Lithium-Ion Battery Manufacturers",
   },
   medical: {
     titles: [

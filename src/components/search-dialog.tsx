@@ -160,7 +160,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
               No page on this site mentions <strong className="text-steel-900">{query}</strong>. Check the spelling, or send us the grade and we will confirm.
             </p>
             <Link href="/request-quote" onClick={onClose} className="mt-3 inline-block font-semibold text-brand-700 hover:underline">
-              Request a quote →
+              Request an Offer →
             </Link>
           </div>
         )}

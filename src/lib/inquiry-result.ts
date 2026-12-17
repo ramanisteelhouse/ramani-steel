@@ -77,7 +77,7 @@ export function enquiryMailto(to: string, formData: FormData): string {
   };
   const field = (label: string, key: string) => (get(key) ? `${label}: ${get(key)}` : null);
   const lines = [
-    get("message") || "Please quote for the material below.",
+    get("message") || "Please send an offer for the material below.",
     "",
     field("Product", "productName"),
     field("Quantity", "quantity"),

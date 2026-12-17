@@ -61,14 +61,10 @@ const strip = (name: string, alt: string): ProductImage => ({
   alt,
 });
 
-/** One picture per strip pattern, for the pattern guide and the strip family page. */
-export const STRIP_PATTERN_PHOTOS = {
-  hType: strip("nickel-strip-18650-2p-h-type", "H-type punched nickel strip with square windows between the two rows of weld points"),
-  zigZag: strip("nickel-strip-18650-2p-zig-zag", "Zig-zag nickel strip with a wavy edge and staggered weld slots"),
-  honeycomb: strip("honeycomb-fuse-nickel-strip", "Honeycomb fuse nickel strip laid over cell holders"),
-  fuse: strip("fuse-type-nickel-strip-21700", "Fuse-type nickel strip with curved cuts around each weld point"),
-  custom: strip("custom-nickel-strip-ring", "A long length of custom-punched nickel strip curled into a ring"),
-  plain: strip("plain-nickel-strip-coils", "Two coils of plain unpunched nickel strip"),
+const NICKEL_COILS: ProductImage = {
+  src: "/images/site/nickel-strip-coils.webp",
+  thumb: "/images/site/nickel-strip-coils-sm.webp",
+  alt: "Three coils of nickel strip, bound with steel clips",
 };
 
 const CATEGORY_IMAGES: Record<string, ProductImage[]> = {
@@ -457,25 +453,13 @@ const named = (file: string, alt: string): ProductImage => ({
 });
 
 const GRADE_IMAGES: Record<string, ProductImage[]> = {
-  "nickel-strip-18650": [
-    strip("nickel-strip-18650-2p-h-type", "H-type punched nickel strip for 18650 cells in 2P"),
-    strip("nickel-strip-18650-3p-h-type-coils", "Coils of H-type nickel strip for 18650 cells in 3P"),
-    strip("nickel-strip-18650-4p-h-type-coils", "Coils of H-type nickel strip for 18650 cells in 4P"),
-    strip("nickel-strip-18650-2p-zig-zag", "Zig-zag nickel strip for 18650 cells in 2P, without fuse necks"),
-  ],
-  "nickel-strip-21700": [
-    strip("nickel-strip-21700-2p-h-type", "H-type punched nickel strip for 21700 cells in 2P"),
-    strip("nickel-strip-21700-4p-h-type", "Stacked lengths of H-type nickel strip for 21700 cells in 4P"),
-    strip("fuse-type-nickel-strip-21700", "Double-fuse nickel strip for 21700 cells"),
-    strip("h-type-nickel-strip-coil", "A coil of H-type punched nickel strip"),
-  ],
-  "nickel-strip-32650": [strip("h-type-nickel-strip-coil", "A coil of H-type punched nickel strip")],
-  "nickel-strip-32700": [strip("honeycomb-fuse-nickel-strip", "Honeycomb fuse nickel strip laid over cell holders")],
-  "plain-nickel-strip": [strip("plain-nickel-strip-coils", "Two coils of plain unpunched nickel strip")],
-  "nickel-busbar": [
-    strip("custom-nickel-strip-ring", "A long length of custom-punched nickel interconnect curled into a ring"),
-    strip("custom-nickel-strip-roll", "A roll of custom-punched nickel interconnect with round openings"),
-  ],
+  "nickel-strip-18650": [strip("fused-3p-nickel-strip-18650", "Flat 3P fused nickel strip for 18650 cells with ringed weld points, on a black surface")],
+  "nickel-strip-21700": [strip("fused-nickel-strip-coil-21700", "Coil of fused nickel strip for 21700 cells with two rows of ringed weld points")],
+  "nickel-strip-26650": [strip("h-type-4p-nickel-strip-coil", "Wide coil of 4P H-type nickel strip standing on edge, with the slotted tail unrolled")],
+  "nickel-strip-32650": [strip("h-type-nickel-strip-coils-2p-3p", "Three coils of H-type nickel strip in different widths with their ends unrolled")],
+  "nickel-strip-32700": [strip("honeycomb-fused-nickel-plate", "Fused honeycomb nickel plate with triangular openings on a black hexagonal cell holder")],
+  "plain-nickel-strip": [NICKEL_COILS],
+  "nickel-busbar": [strip("fused-4p-nickel-interconnect-plates", "Three flat fused nickel interconnect plates with a grid of ringed weld points")],
   "copper-busbar": [strip("copper-busbar-punched-set", "Four punched copper busbars with a bolted right-angle connection")],
   // Busbar pages show their own product, not the family's copper photographs
   // (scripts/import-busbar-photos.mjs).
@@ -490,10 +474,6 @@ const GRADE_IMAGES: Record<string, ProductImage[]> = {
     named("nickel-plated-copper-busbar-sleeved-set", "A set of five heat-shrink sleeved nickel-plated copper busbars"),
     named("nickel-plated-copper-busbar-punched-strip", "A nickel-plated copper busbar strip punched with a column of round holes"),
     named("nickel-plated-copper-busbar-punched-plate", "A nickel-plated copper busbar plate punched with round and square openings"),
-  ],
-  "nickel-copper-sandwich-busbar": [
-    named("nickel-copper-sandwich-busbar-stamped-1", "A stamped nickel-copper sandwich busbar with copper tabs and ring terminals"),
-    named("nickel-copper-sandwich-busbar-stamped-2", "A stamped nickel-copper sandwich busbar, nickel side with copper tabs"),
   ],
 
   // Both reuse photographs already imported for their family. The super duplex
@@ -699,6 +679,9 @@ const REPRESENTATIVE_PACK: Record<string, { from: string; name: string }> = {
   "powder-ms1": { from: "powder-ss316l", name: "SS316L" },
 };
 
+/** Pages that show no photograph at all, not even a family one. */
+const NO_PHOTO = new Set(["nickel-copper-sandwich-busbar"]);
+
 /**
  * Photographs for a product page, most specific first.
  *
@@ -706,6 +689,8 @@ const REPRESENTATIVE_PACK: Record<string, { from: string; name: string }> = {
  * page would misrepresent the product more than an empty space does.
  */
 export function productPhotos(slug: string, categorySlug: string): PhotoSet | null {
+  if (NO_PHOTO.has(slug)) return null;
+
   const own = GRADE_IMAGES[slug];
   if (own?.length) {
     const scope: PhotoScope = !isPowder(slug)

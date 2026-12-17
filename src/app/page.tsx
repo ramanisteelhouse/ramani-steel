@@ -229,7 +229,7 @@ export default async function HomePage() {
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/request-quote" variant="onDark" className="px-7">
-                Request a quote
+                Request an Offer
               </ButtonLink>
               <ButtonLink
                 href="#range"
@@ -261,7 +261,7 @@ export default async function HomePage() {
         <SectionHeading
           eyebrow="What we supply"
           title="Nickel alloys, titanium, stainless steel, busbars and powder"
-          description="Nine material families, held in Mumbai. Each tile names the grades we supply; open one for sizes, specifications and a quote."
+          description="Nine material families, held in Mumbai. Each tile names the grades we supply; open one for sizes and specifications."
         />
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -278,7 +278,7 @@ export default async function HomePage() {
             will confirm what is in stock.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/request-quote">Request a quote</ButtonLink>
+            <ButtonLink href="/request-quote">Request an Offer</ButtonLink>
             <ButtonLink href="/products" variant="secondary">
               Browse all {products.length} grades
             </ButtonLink>
@@ -327,7 +327,7 @@ export default async function HomePage() {
               its stainless steel and nickel alloy plates in India.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/about#nippon-letter">Read the letter</ButtonLink>
+              <ButtonLink href="/about#nippon-letter" variant="brand">Read the letter</ButtonLink>
               <ButtonLink href="/about" variant="secondary">
                 About us
               </ButtonLink>
@@ -447,12 +447,12 @@ export default async function HomePage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-16">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent-500">
-              Get pricing
+              Enquiry
             </p>
             <h2 className="text-display-sm text-white">Send us your requirement</h2>
             <p className="mt-6 text-lg leading-relaxed text-steel-300">
               Tell us the grade, form and quantity. Our sales team will come back
-              with availability and pricing.
+              with availability and our offer.
             </p>
 
             <div className="mt-10 flex flex-col gap-2">
@@ -476,7 +476,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-lg bg-surface p-6 md:p-8">
+          <div className="enquiry-panel rounded-lg p-6 md:p-8">
             <QuoteForm compact />
           </div>
         </div>

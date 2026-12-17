@@ -132,7 +132,7 @@ export default async function IndustriesPage() {
             <span className="font-semibold text-steel-900">Help choosing a grade. </span>
             Describe the service conditions and we will suggest options.{" "}
             <Link href="/request-quote" className="font-semibold text-brand-700 hover:underline">
-              Request a quote
+              Request an Offer
             </Link>
             .
           </li>

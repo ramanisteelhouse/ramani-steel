@@ -122,7 +122,7 @@ export default async function IndustryPage({ params }: Params) {
               <p className="mt-5 max-w-2xl leading-relaxed text-muted">{profile.intro}</p>
             )}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="#enquire">Request a quote</ButtonLink>
+              <ButtonLink href="#enquire">Request an Offer</ButtonLink>
               <ButtonLink href="/products" variant="secondary">
                 Browse all grades
               </ButtonLink>
@@ -265,7 +265,7 @@ export default async function IndustryPage({ params }: Params) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <SectionHeading
             tone="dark"
-            eyebrow="Get pricing"
+            eyebrow="Enquiry"
             title={`${industry.name} enquiry`}
             description="Tell us the grade, form and quantity, or describe the service conditions and we will suggest options."
           />

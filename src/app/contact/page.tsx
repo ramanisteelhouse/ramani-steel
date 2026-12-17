@@ -148,14 +148,14 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-line bg-surface-subtle p-6 md:p-8">
+          <div className="enquiry-panel rounded-lg p-6 md:p-8">
             <h2 className="text-xl font-bold text-steel-900">Send a message</h2>
             <p className="mt-2 text-sm text-muted">
-              For pricing, use{" "}
+              For an offer, use{" "}
               <Link href="/request-quote" className="font-semibold text-brand-700 hover:underline">
-                request a quote
+                Request an Offer
               </Link>{" "}
-              instead. It asks for the details we need to quote quickly.
+              instead. It asks for the details we need to prepare it quickly.
             </p>
             <div className="mt-6">
               <QuoteForm kind="contact" compact />
@@ -227,7 +227,7 @@ export default function ContactPage() {
           </h2>
           <p className="mt-3 leading-relaxed text-muted">
             You do not need every detail to start. Send what you have and we will ask for
-            the rest. The quickest quote usually comes with these:
+            the rest. The quickest offer usually comes with these:
           </p>
           <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-muted">
             <li>The grade or the standard you buy to, for example ASTM A240 for stainless plate.</li>

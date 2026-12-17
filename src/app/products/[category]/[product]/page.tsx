@@ -34,8 +34,7 @@ import { PowderSections } from "@/components/powder-sections";
 import { PowderShowcase } from "@/components/powder-showcase";
 import { PowderOrderNote } from "@/components/powder-order-note";
 import {
-  stripRows, STRIP_DESPATCH, STRIP_MOQ, STRIP_PURITY,
-  STRIP_SLUGS, STRIP_THICKNESSES, STRIP_WIDTHS,
+  stripAbout, stripCaption, stripCatalogueUrl, STRIP_DESPATCH, STRIP_MOQ, STRIP_PURITY, STRIP_SLUGS,
 } from "@/lib/strip-data";
 import { POWDER_MOQ } from "@/lib/powder-buyers";
 import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
@@ -106,7 +105,7 @@ function describe(
   const base = `${name}${unsPart}${kind}${standardPart} from ${SITE.name}, ${made ? "manufacturer and supplier" : "supplier and stockist"} in Mumbai${since}.`;
   // The longest closing line that keeps the description inside the 160 characters
   // a result shows, rather than letting a long grade name cut it off mid-sentence.
-  const tail = [" Request current sizes, stock and pricing.", " Request sizes and pricing.", " Get a quote."].find(
+  const tail = [" Request current sizes and stock.", " Request sizes and stock.", " Request an offer."].find(
     (t) => base.length + t.length <= 160,
   );
   return base + (tail ?? "");
@@ -205,6 +204,11 @@ function titleFor(name: string, slug: string, forms: string[], categorySlug: str
     ]);
   }
 
+  // Strip searches belong to nickelbusbar.com (strip-data.ts).
+  if (STRIP_SLUGS.has(slug)) {
+    return fitTitle([`${name}: Supply Enquiries`, name]);
+  }
+
   // Nickel strip and busbars are made here, so they are "manufacturer", not "stockist".
   if (MANUFACTURED_CATEGORIES.has(categorySlug)) {
     return fitTitle([
@@ -282,7 +286,6 @@ export default async function ProductPage({ params }: Params) {
   const std = materialStandard(product.slug);
   // Nickel strip and nickel busbar are made here: see strip-data.ts.
   const isStrip = STRIP_SLUGS.has(product.slug);
-  const patterns = stripRows(product.slug);
   const isPowder = product.categorySlug === "metal-powder";
   // The company's own datasheet for a powder grade, where there is one. Powder is
   // sold by particle size and checked by a Certificate of Analysis, so it takes the
@@ -322,7 +325,7 @@ export default async function ProductPage({ params }: Params) {
     uns: product.uns,
     standard: std,
     standards: spec?.standards ?? [],
-    forms: isPowder ? [] : forms.length > 0 ? forms : standardForms,
+    forms: isPowder ? [] : isStrip ? ["strip", "coil"] : forms.length > 0 ? forms : standardForms,
     character: spec?.character,
     powder: isPowder,
     made: isStrip,
@@ -384,11 +387,8 @@ export default async function ProductPage({ params }: Params) {
         ]
       : isStrip
       ? [
-          { label: "Forms", value: forms.length > 0 ? forms.join(" · ") : "Strip · Coil" },
+          { label: "Forms", value: "Strip · Coil" },
           { label: "Purity", value: STRIP_PURITY },
-          { label: "Thickness", value: STRIP_THICKNESSES },
-          { label: "Width", value: STRIP_WIDTHS },
-          { label: "Custom design", value: "Punched to your drawing, with tooling made for new pack layouts" },
           { label: "Minimum order", value: STRIP_MOQ },
           { label: "Despatch", value: STRIP_DESPATCH },
           { label: "Traceability", value: "Material test certificate on request · made under ISO 9001:2015" },
@@ -427,7 +427,6 @@ export default async function ProductPage({ params }: Params) {
    */
   const toc = [
     { id: "supply", label: "Supply information", show: true },
-    { id: "patterns", label: "Strip patterns", show: patterns.length > 0 },
     { id: "sizes", label: isPowder ? "Particle size cuts" : "Sizes", show: Boolean(spec?.sizes.length) && !sheet },
     { id: "designations", label: "Designations", show: Boolean(sheet) },
     { id: "equivalents", label: "Equivalent grades", show: Boolean(std) },
@@ -547,10 +546,18 @@ export default async function ProductPage({ params }: Params) {
                 </div>
                 <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">
                   {isStrip
-                    ? "Strip we make. The photographs show typical patterns, so send your layout for the exact one."
+                    ? stripCaption(product.slug)
                     : photoCaption(photos.scope, product.name)}
                 </figcaption>
               </figure>
+            )}
+
+            {isStrip && (
+              <div className="mt-6 space-y-4 leading-relaxed text-muted">
+                {stripAbout(product.slug).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             )}
 
             {toc.length >= 4 && (
@@ -638,32 +645,24 @@ export default async function ProductPage({ params }: Params) {
                 </div>
               )}
 
+              {isStrip && (
+                <p className="mt-6 leading-relaxed text-muted">
+                  Patterns, sizes and buying guides are on our nickel strip site,{" "}
+                  <a href={stripCatalogueUrl(product.slug)} className="font-medium text-brand-700 underline">
+                    nickelbusbar.com
+                  </a>
+                  .
+                </p>
+              )}
+
               <CtaBand heading={isPowder ? `Need ${product.name} in a particular cut?` : `Need ${product.name} in a specific size?`}>
                 {isStrip
                   ? `Send the cell format, parallel count, cell distance, thickness and quantity (${STRIP_MOQ} minimum).`
                   : isPowder
-                  ? "Send the particle size cut or your machine and process, and the quantity. We will confirm stock and price."
-                  : "Send the form, dimensions and quantity. We will confirm stock, what we can cut, and the price."}
+                  ? "Send the particle size cut or your machine and process, and the quantity. We will confirm stock and send an offer."
+                  : "Send the form, dimensions and quantity. We will confirm stock and what we can cut, and send an offer."}
               </CtaBand>
             </PageSection>
-
-            {patterns.length > 0 && (
-              <PageSection id="patterns" title={`${product.name} patterns`}>
-                <p className="-mt-2 mb-4 text-sm text-muted">
-                  Listed layouts and gauges. See the{" "}
-                  <Link href="/products/nickel-strip-patterns" className="font-medium text-brand-700 underline">
-                    nickel strip pattern guide
-                  </Link>{" "}
-                  for how the patterns differ.
-                </p>
-                <DataTable
-                  caption={`${product.name} listed patterns, thickness and size`}
-                  minWidth="34rem"
-                  head={["Pattern", "Parallel", "Thickness", "Size"]}
-                  rows={patterns.map((r) => [r.pattern, r.layout, r.thickness, r.size])}
-                />
-              </PageSection>
-            )}
 
             {/* Powder with a datasheet: designations, chemistry, particle size and
                 properties, from powder-datasheets.ts. */}
@@ -931,7 +930,7 @@ export default async function ProductPage({ params }: Params) {
             )}
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="#enquire">Request a quote</ButtonLink>
+              <ButtonLink href="#enquire">Request an Offer</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">
                 Ask a technical question
               </ButtonLink>
@@ -956,7 +955,7 @@ export default async function ProductPage({ params }: Params) {
                 Know your exact specification?
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Send the grade, form, dimensions and quantity and we will quote
+                Send the grade, form, dimensions and quantity and we will send an offer
                 against it directly.
               </p>
               <Link

@@ -2,7 +2,7 @@ import { SITE } from "@/lib/site";
 
 /**
  * Floating contact buttons: WhatsApp and email, fixed to the right edge of every
- * page, above the "Get a quote" button.
+ * page, above the "Request an Offer" button.
  *
  * Plain links with inline icons and no script, so they cost no JavaScript and work
  * before the page has hydrated. The WhatsApp link opens a chat with a first line
@@ -18,7 +18,7 @@ import { SITE } from "@/lib/site";
  */
 export function FloatingContact() {
   const whatsapp = SITE.whatsapp?.replace(/\D/g, "");
-  const greeting = encodeURIComponent("Hello Ramani Steel House, I would like a quote.");
+  const greeting = encodeURIComponent("Hello Ramani Steel House, I would like an offer.");
 
   const button =
     "group relative isolate grid size-12 place-items-center rounded-full text-white shadow-lg ring-1 ring-black/5 transition-transform duration-200 hover:scale-110 focus-visible:scale-110 fab-in";

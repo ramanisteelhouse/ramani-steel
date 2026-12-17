@@ -250,7 +250,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" disabled={pending} className="w-full sm:w-auto">
-      {pending ? "Sending…" : "Send enquiry"}
+      {pending ? "Sending…" : "Request an Offer"}
     </Button>
   );
 }

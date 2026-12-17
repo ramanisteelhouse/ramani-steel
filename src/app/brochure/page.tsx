@@ -52,7 +52,7 @@ export default function BrochurePage() {
         <p className="mt-8 max-w-xl text-sm text-muted">
           Prefer to talk first? Call {SITE.phones[0]} or{" "}
           <Link href="/request-quote" className="font-semibold text-brand-700 hover:underline">
-            send a quote request
+            send an enquiry
           </Link>
           .
         </p>

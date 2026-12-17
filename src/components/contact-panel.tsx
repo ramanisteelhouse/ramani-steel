@@ -24,7 +24,7 @@ export function ContactPanel({
     ? `Enquiry: ${productName}`
     : "Enquiry from your website";
   const body = productName
-    ? `Please quote for ${productName}.\n\nForm / size:\nQuantity:\nStandard:\nDelivery location:\n`
+    ? `Please send an offer for ${productName}.\n\nForm / size:\nQuantity:\nStandard:\nDelivery location:\n`
     : "";
 
   return (
@@ -34,10 +34,10 @@ export function ContactPanel({
       } ${className ?? ""}`}
     >
       <h2 className={`text-lg font-semibold ${dark ? "text-white" : "text-steel-900"}`}>
-        {productName ? `Ask for a price on ${productName}` : "Ask for a price"}
+        {productName ? `Request an offer for ${productName}` : "Request an offer"}
       </h2>
       <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-steel-300" : "text-muted"}`}>
-        Call or email and we will confirm stock, sizes and price. Please include
+        Call or email and we will confirm stock and sizes and send an offer. Please include
         the form, dimensions, quantity and the standard you work to.
       </p>
 
@@ -48,7 +48,7 @@ export function ContactPanel({
             href={`tel:${phone.replace(/[^+\d]/g, "")}`}
             data-analytics="phone_click"
             className={`rounded-md px-4 py-3 text-center text-sm font-semibold ${
-              dark ? "bg-white text-steel-900" : "bg-brand-700 text-white"
+              dark ? "bg-white text-steel-900" : "bg-cta-600 text-white"
             }`}
           >
             Call {phone}

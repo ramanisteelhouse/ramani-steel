@@ -284,9 +284,9 @@ export function SiteHeader({ menu, phone }: { menu: SiteMenu; phone: string | nu
             )}
             <Link
               href="/request-quote"
-              className="hidden whitespace-nowrap rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-md bg-cta-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-700 sm:inline-flex"
             >
-              Request a Quote
+              Request an Offer
             </Link>
 
             <button
@@ -366,9 +366,9 @@ export function SiteHeader({ menu, phone }: { menu: SiteMenu; phone: string | nu
               <Link
                 href="/request-quote"
                 onClick={closeAll}
-                className="flex min-h-12 items-center justify-center rounded-md bg-brand-600 px-4 font-semibold text-white"
+                className="flex min-h-12 items-center justify-center rounded-md bg-cta-600 px-4 font-semibold text-white"
               >
-                Request a Quote
+                Request an Offer
               </Link>
             </li>
           </ul>

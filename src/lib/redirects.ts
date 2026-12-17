@@ -34,6 +34,8 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   { source: "/duplex.html", destination: "/products/duplex-super-duplex", permanent: true },
   { source: "/Nickel_Alloys.html", destination: "/products/nickel-alloys", permanent: true },
   { source: "/titanium.html", destination: "/products/titanium", permanent: true },
+  // The strip pattern guide was withdrawn; strip topics are on nickelbusbar.com.
+  { source: "/products/nickel-strip-patterns/index.html", destination: "/products/busbars", permanent: true },
   { source: "/strips-busbars.html", destination: "/products/busbars", permanent: true },
 
   // The old form pages, sent to the page that now covers what each one was about (read

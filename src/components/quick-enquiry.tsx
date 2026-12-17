@@ -47,7 +47,6 @@ export function QuickEnquiry(props: Parameters<typeof QuickEnquiryForm>[0]) {
 function QuickEnquiryForm({
   productName,
   productSlug,
-  tone = "light",
   className,
 }: {
   /** What the buyer is enquiring about. Sent with the lead. */
@@ -75,24 +74,16 @@ function QuickEnquiryForm({
     if (state?.ok) doneRef.current?.focus();
   }, [state?.ok]);
 
-  const dark = tone === "dark";
-
   if (state?.ok) {
     return (
       <div
         ref={doneRef}
         tabIndex={-1}
         role="status"
-        className={cx(
-          "rounded-lg border p-5",
-          dark
-            ? "border-white/20 bg-white/10 text-white"
-            : "border-success/30 bg-success/5 text-steel-900",
-          className,
-        )}
+        className={cx("enquiry-panel rounded-lg p-5", className)}
       >
         <p className="font-semibold">Enquiry received</p>
-        <p className={cx("mt-1 text-sm", dark ? "text-steel-200" : "text-muted")}>
+        <p className={"mt-1 text-sm text-muted"}>
           Our sales team will call you shortly. For anything urgent, call{" "}
           <a href="tel:+912266362224" className="font-semibold underline">
             +91 22 6636 2224
@@ -114,11 +105,7 @@ function QuickEnquiryForm({
     <form
       ref={formRef}
       action={formAction}
-      className={cx(
-        "rounded-lg border p-5",
-        dark ? "border-white/15 bg-white/5" : "border-line bg-surface-subtle",
-        className,
-      )}
+      className={cx("enquiry-panel rounded-lg p-5", className)}
       noValidate
     >
       <input type="hidden" name="kind" value="quick_enquiry" />
@@ -131,21 +118,20 @@ function QuickEnquiryForm({
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className={cx("text-base font-semibold", dark ? "text-white" : "text-steel-900")}>
-        {productName ? `Get the best price on ${productName}` : "Get the best price"}
+      <p className={"text-base font-semibold text-steel-900"}>
+        {productName ? `Request an offer for ${productName}` : "Request an offer"}
       </p>
-      <p className={cx("mt-1 text-sm", dark ? "text-steel-300" : "text-muted")}>
+      <p className={"mt-1 text-sm text-muted"}>
         Name and mobile number is all we need. We will call you back.
       </p>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <QuickField
           name="fullName"
           defaultValue={kept("fullName")}
           label="Your name"
           autoComplete="name"
           error={errors.fullName}
-          dark={dark}
         />
         <QuickField
           name="phone"
@@ -155,13 +141,12 @@ function QuickEnquiryForm({
           inputMode="tel"
           autoComplete="tel"
           error={errors.phone}
-          dark={dark}
         />
-        <SubmitButton dark={dark} />
+        <SubmitButton />
       </div>
 
       {state && !state.ok && !state.fieldErrors && (
-        <p className={cx("mt-3 text-sm", dark ? "text-accent-400" : "text-danger")}>
+        <p className={"mt-3 text-sm text-danger"}>
           {state.message}
           {state.emailHref && (
             <>
@@ -178,20 +163,15 @@ function QuickEnquiryForm({
   );
 }
 
-function SubmitButton({ dark }: { dark: boolean }) {
+function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <button
       type="submit"
       disabled={pending}
-      className={cx(
-        "min-h-11 rounded-md px-6 text-base font-semibold transition-colors disabled:opacity-60",
-        dark
-          ? "bg-white text-steel-900 hover:bg-steel-100"
-          : "bg-brand-700 text-white hover:bg-brand-800",
-      )}
+      className="min-h-12 rounded-md bg-cta-600 text-white hover:bg-cta-700 px-6 text-base font-semibold transition-colors disabled:opacity-60 sm:col-span-2"
     >
-      {pending ? "Sending…" : "Get price"}
+      {pending ? "Sending…" : "Request an Offer"}
     </button>
   );
 }
@@ -200,13 +180,11 @@ function QuickField({
   name,
   label,
   error,
-  dark,
   ...rest
 }: {
   name: string;
   label: string;
   error?: string;
-  dark: boolean;
 } & React.InputHTMLAttributes<HTMLInputElement>) {
   const id = `quick-${name}`;
   return (
@@ -225,15 +203,13 @@ function QuickField({
         aria-describedby={error ? `${id}-error` : undefined}
         className={cx(
           "min-h-11 w-full rounded-md border px-3 text-base",
-          dark
-            ? "border-white/20 bg-white/10 text-white placeholder:text-steel-300"
-            : "border-steel-300 bg-surface text-ink placeholder:text-muted",
+          "border-steel-300 bg-surface text-ink placeholder:text-muted",
           error && "border-danger",
         )}
         {...rest}
       />
       {error && (
-        <p id={`${id}-error`} className={cx("mt-1 text-sm", dark ? "text-accent-400" : "text-danger")}>
+        <p id={`${id}-error`} className={"mt-1 text-sm text-danger"}>
           {error}
         </p>
       )}

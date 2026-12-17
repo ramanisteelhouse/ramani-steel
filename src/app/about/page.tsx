@@ -233,11 +233,11 @@ export default function AboutPage() {
         <SectionHeading
           tone="dark"
           title="Work with us"
-          description="Send us a requirement and our sales team will come back with availability and pricing."
+          description="Send us a requirement and our sales team will come back with availability and our offer."
         />
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/request-quote" variant="onDark">
-            Request a quote
+            Request an Offer
           </ButtonLink>
           <ButtonLink
             href="/contact"

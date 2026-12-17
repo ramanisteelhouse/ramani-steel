@@ -26,9 +26,9 @@ export default async function NotFound() {
         </p>
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/products">Browse products</ButtonLink>
+          <ButtonLink href="/products" variant="brand">Browse products</ButtonLink>
           <ButtonLink href="/request-quote" variant="secondary">
-            Request a quote
+            Request an Offer
           </ButtonLink>
         </div>
       </div>

@@ -98,10 +98,6 @@ ${categoryLines}
 
 Spherical metal powder for additive manufacturing. Minimum order quantity: ${POWDER_MOQ}. Brochure: ${absoluteUrl(POWDER_BROCHURE.href)}
 
-## Nickel strip
-
-- [Nickel strip patterns](${absoluteUrl("/products/nickel-strip-patterns")}): H-type, zig-zag, honeycomb, fuse-type and plain strip, listed by cell size. Minimum order 5 kg.
-
 ## Titanium by form
 
 Titanium is supplied as sheet, plate and round bar, and as titanium powder (Ti-6Al-4V and CP Grade 2) for additive manufacturing. It is not supplied as pipe or tube.
@@ -126,7 +122,7 @@ ${gradeLines}
 - [Quality and certifications](${absoluteUrl("/quality")})
 - [Infrastructure and processing](${absoluteUrl("/infrastructure")})
 - [Contact](${absoluteUrl("/contact")})
-- [Request a quote](${absoluteUrl("/request-quote")})
+- [Request an Offer](${absoluteUrl("/request-quote")})
 `;
 
   return new Response(body, {

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import {
   getCategories, getIndustries, getProducts, productPath,
 } from "@/lib/data";
-import { categoryPhotos, productPhotos, STRIP_PATTERN_PHOTOS, titaniumFormPhotos } from "@/lib/images";
+import { categoryPhotos, productPhotos, titaniumFormPhotos } from "@/lib/images";
 import { TITANIUM_FORM_SLUGS, titaniumFormPath } from "@/lib/titanium-forms";
 import { absoluteUrl } from "@/lib/seo";
 import { updatedOn } from "@/lib/site";
@@ -76,13 +76,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...(photos ? { images: photos.images.map((img) => absoluteUrl(img.src)) } : {}),
       };
     }),
-    {
-      url: absoluteUrl("/products/nickel-strip-patterns"),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-      images: Object.values(STRIP_PATTERN_PHOTOS).map((img) => absoluteUrl(img.src)),
-    },
     // Fixed pages, so no database timestamp — they take the content date.
     ...TITANIUM_FORM_SLUGS.map((slug) => ({
       url: absoluteUrl(titaniumFormPath(slug)),

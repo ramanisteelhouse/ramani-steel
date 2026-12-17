@@ -114,9 +114,8 @@ export async function buildMenu(): Promise<SiteMenu> {
     services: [
       { label: "Cut to size and processing", href: "/infrastructure", note: "Laser, waterjet, slitting, shearing, stamping" },
       { label: "Busbars and nickel strip", href: "/products/busbars", note: "Made in-house to your cell layout" },
-      { label: "Nickel strip patterns", href: "/products/nickel-strip-patterns", note: "H-type, zig-zag, honeycomb and fuse" },
       { label: "Metal Powders for Additive Manufacturing", href: "/products/metal-powder", note: "Datasheets for every grade" },
-      { label: "Request a quote", href: "/request-quote", note: "Grade, form and quantity" },
+      { label: "Request an Offer", href: "/request-quote", note: "Grade, form and quantity" },
       { label: "Download the brochure", href: "/brochure" },
     ],
     company: [

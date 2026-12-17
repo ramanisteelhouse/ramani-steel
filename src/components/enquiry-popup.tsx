@@ -22,7 +22,7 @@ import type { InquiryResult } from "@/lib/inquiry-result";
  * Never in the first 10 seconds, never twice in a session, and not again for
  * three days after it is closed (a month after an enquiry is sent).
  *
- * A "Get a quote" button stays at the corner of the page and opens the same form
+ * A "Request an Offer" button stays at the corner of the page and opens the same form
  * whenever the visitor wants it, so the form is always reachable even once the
  * popup has been dismissed.
  *
@@ -145,9 +145,9 @@ export function EnquiryPopup() {
         <button
           type="button"
           onClick={() => open(true)}
-          className="fab-quote fixed bottom-4 right-4 z-30 min-h-12 rounded-full bg-brand-700 px-5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-brand-800 print:hidden"
+          className="fab-quote fixed bottom-4 right-4 z-30 min-h-12 rounded-full bg-cta-600 px-5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-cta-700 print:hidden"
         >
-          Get a quote
+          Request an Offer
         </button>
       )}
       <dialog
@@ -158,14 +158,14 @@ export function EnquiryPopup() {
           // A click on the backdrop lands on the <dialog> itself, not on its content.
           if (event.target === dialogRef.current) close();
         }}
-        className="m-auto w-[min(92vw,30rem)] rounded-xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-steel-900/60 max-sm:m-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
+        className="m-auto w-[min(92vw,30rem)] rounded-xl border border-cta-200 bg-cta-50 p-0 text-ink shadow-2xl backdrop:bg-steel-900/60 max-sm:m-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
       >
         {opened && (
           <div className="max-h-[88vh] overflow-y-auto p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="popup-title" className="text-2xl font-bold text-steel-900">
-                  {requested ? "Get a quote" : "Leaving so soon?"}
+                  {requested ? "Request an Offer" : "Leaving so soon?"}
                 </h2>
                 <p className="mt-1 text-lg font-semibold text-brand-700">
                   {requested ? "Tell us what you need" : "Tell us what you were looking for"}
@@ -338,9 +338,9 @@ function Submit() {
     <button
       type="submit"
       disabled={pending}
-      className="min-h-12 w-full rounded-md bg-brand-700 text-base font-semibold text-white transition-colors hover:bg-brand-800 disabled:opacity-60"
+      className="min-h-12 w-full rounded-md bg-cta-600 text-base font-semibold text-white transition-colors hover:bg-cta-700 disabled:opacity-60"
     >
-      {pending ? "Sending…" : "Submit"}
+      {pending ? "Sending…" : "Request an Offer"}
     </button>
   );
 }

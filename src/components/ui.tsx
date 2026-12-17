@@ -89,17 +89,18 @@ export function SectionHeading({
 
 // --- Button ----------------------------------------------------------------
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "onDark";
+type ButtonVariant = "primary" | "brand" | "secondary" | "ghost" | "onDark";
 
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-base font-semibold transition-colors min-h-11 disabled:opacity-60 disabled:pointer-events-none";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700",
+  primary: "bg-cta-600 text-white hover:bg-cta-700",
+  brand: "bg-brand-600 text-white hover:bg-brand-700",
   secondary:
     "border border-steel-300 bg-surface text-steel-800 hover:bg-steel-50 hover:border-steel-400",
   ghost: "text-brand-600 hover:bg-brand-50",
-  onDark: "bg-white text-steel-900 hover:bg-steel-100",
+  onDark: "bg-cta-600 text-white hover:bg-cta-700",
 };
 
 export function ButtonLink({

@@ -231,22 +231,6 @@
   1600,
   1200
  ],
- "/images/grades/nickel-copper-sandwich-busbar-stamped-1-sm.webp": [
-  600,
-  600
- ],
- "/images/grades/nickel-copper-sandwich-busbar-stamped-1.webp": [
-  900,
-  900
- ],
- "/images/grades/nickel-copper-sandwich-busbar-stamped-2-sm.webp": [
-  600,
-  600
- ],
- "/images/grades/nickel-copper-sandwich-busbar-stamped-2.webp": [
-  1000,
-  1000
- ],
  "/images/grades/nickel-plated-copper-busbar-heat-shrink-sleeved-sm.webp": [
   600,
   600
@@ -1079,101 +1063,53 @@
   900,
   675
  ],
- "/images/strip/custom-nickel-strip-ring-sm.webp": [
+ "/images/strip/fused-3p-nickel-strip-18650-sm.webp": [
   600,
   450
  ],
- "/images/strip/custom-nickel-strip-ring.webp": [
-  900,
-  675
+ "/images/strip/fused-3p-nickel-strip-18650.webp": [
+  1000,
+  750
  ],
- "/images/strip/custom-nickel-strip-roll-sm.webp": [
+ "/images/strip/fused-4p-nickel-interconnect-plates-sm.webp": [
   600,
   450
  ],
- "/images/strip/custom-nickel-strip-roll.webp": [
-  900,
-  675
+ "/images/strip/fused-4p-nickel-interconnect-plates.webp": [
+  1000,
+  750
  ],
- "/images/strip/fuse-type-nickel-strip-21700-sm.webp": [
+ "/images/strip/fused-nickel-strip-coil-21700-sm.webp": [
   600,
   450
  ],
- "/images/strip/fuse-type-nickel-strip-21700.webp": [
-  900,
-  675
+ "/images/strip/fused-nickel-strip-coil-21700.webp": [
+  1000,
+  750
  ],
- "/images/strip/h-type-nickel-strip-coil-sm.webp": [
+ "/images/strip/h-type-4p-nickel-strip-coil-sm.webp": [
   600,
   450
  ],
- "/images/strip/h-type-nickel-strip-coil.webp": [
-  900,
-  675
+ "/images/strip/h-type-4p-nickel-strip-coil.webp": [
+  1000,
+  750
  ],
- "/images/strip/honeycomb-fuse-nickel-strip-sm.webp": [
+ "/images/strip/h-type-nickel-strip-coils-2p-3p-sm.webp": [
   600,
   450
  ],
- "/images/strip/honeycomb-fuse-nickel-strip.webp": [
-  900,
-  675
+ "/images/strip/h-type-nickel-strip-coils-2p-3p.webp": [
+  1000,
+  750
  ],
- "/images/strip/nickel-strip-18650-2p-h-type-sm.webp": [
+ "/images/strip/honeycomb-fused-nickel-plate-sm.webp": [
   600,
   450
  ],
- "/images/strip/nickel-strip-18650-2p-h-type.webp": [
-  900,
-  675
- ],
- "/images/strip/nickel-strip-18650-2p-zig-zag-sm.webp": [
-  600,
-  450
- ],
- "/images/strip/nickel-strip-18650-2p-zig-zag.webp": [
-  900,
-  675
- ],
- "/images/strip/nickel-strip-18650-3p-h-type-coils-sm.webp": [
-  600,
-  450
- ],
- "/images/strip/nickel-strip-18650-3p-h-type-coils.webp": [
-  900,
-  675
- ],
- "/images/strip/nickel-strip-18650-4p-h-type-coils-sm.webp": [
-  600,
-  450
- ],
- "/images/strip/nickel-strip-18650-4p-h-type-coils.webp": [
-  900,
-  675
- ],
- "/images/strip/nickel-strip-21700-2p-h-type-sm.webp": [
-  600,
-  450
- ],
- "/images/strip/nickel-strip-21700-2p-h-type.webp": [
-  900,
-  675
- ],
- "/images/strip/nickel-strip-21700-4p-h-type-sm.webp": [
-  600,
-  450
- ],
- "/images/strip/nickel-strip-21700-4p-h-type.webp": [
-  900,
-  675
- ],
- "/images/strip/plain-nickel-strip-coils-sm.webp": [
-  600,
-  450
- ],
- "/images/strip/plain-nickel-strip-coils.webp": [
-  900,
-  675
+ "/images/strip/honeycomb-fused-nickel-plate.webp": [
+  1000,
+  750
  ],
  "/images/visits/nssc-plaque-visit-sm.webp": [
   640,

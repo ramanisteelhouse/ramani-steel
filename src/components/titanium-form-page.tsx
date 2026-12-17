@@ -345,7 +345,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                   { label: "Supplied as", value: `${SUPPLY_ROLES.join(" · ")} in ${SITE.address.city}, ${SITE.address.country}` },
                 ]}
               />
-              <CtaBand heading="Buying to a specification?" action="Request a quote">
+              <CtaBand heading="Buying to a specification?" action="Request an Offer">
                 Tell us the standard, grade and condition and we will confirm the
                 certificate available for the heat in stock.
               </CtaBand>
@@ -476,7 +476,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             {/* ------------------------------------------------------- How to order */}
             <PageSection id="order" title={`How to order titanium ${form.word}`}>
               <p className="-mt-2 mb-4 text-sm leading-relaxed text-muted">
-                Tell us the following and we will reply with availability, a price and a
+                Tell us the following and we will reply with availability, an offer and a
                 lead time. A name and a phone number are enough to start. The rest can
                 follow on the call.
               </p>
@@ -490,8 +490,8 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
                 importer-exporter code is {SITE.iecCode}; say where the material is going
                 and we advise on documentation.
               </p>
-              <CtaBand heading={`Get a price on titanium ${form.word}`} action="Request a quote">
-                Grade, size and quantity is all we need to quote.
+              <CtaBand heading={`Request an offer for titanium ${form.word}`} action="Request an Offer">
+                Grade, size and quantity is all we need to send an offer.
               </CtaBand>
             </PageSection>
 
@@ -553,7 +553,7 @@ export async function TitaniumFormPage({ form }: { form: TitaniumForm }) {
             <div className="mt-4 rounded-lg border border-line p-5">
               <h2 className="text-base font-semibold text-steel-900">Know your exact specification?</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Send the grade, dimensions and quantity and we will quote against it directly.
+                Send the grade, dimensions and quantity and we will send an offer against it.
               </p>
               <Link
                 href="/request-quote"

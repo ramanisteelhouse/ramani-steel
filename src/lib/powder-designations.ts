@@ -109,6 +109,7 @@ export const PRODUCT_NAME_OVERRIDES: Record<string, string> = {
   "powder-cocrw": "CoCrW Alloy Powder",
 };
 export const CATEGORY_SUMMARY_OVERRIDES: Record<string, string> = {
+  busbars: "Copper, aluminium, nickel-plated and clad busbars made to your drawing for lithium-ion packs in EV, solar and energy storage, with pure nickel strip for the cell connections.",
   "metal-powder": "Gas-atomised and plasma-atomised spherical metal powder for additive manufacturing, in stainless and tool steel, nickel, titanium, cobalt, aluminium and tungsten grades. Seventeen come with technical datasheets, and we also supply an alumina nanopowder for composites and coatings.",
 };
 export const CATEGORY_NAME_OVERRIDES: Record<string, string> = {

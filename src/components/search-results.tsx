@@ -129,7 +129,7 @@ export function SearchResults() {
       {query.trim() && items && pages && total === 0 && (
         <p className="mt-4 text-muted">
           Nothing matches that. Send us the grade and we will confirm what we hold:{" "}
-          <Link href="/request-quote" className="font-semibold text-brand-700 underline">request a quote</Link>.
+          <Link href="/request-quote" className="font-semibold text-brand-700 underline">request an offer</Link>.
         </p>
       )}
     </div>

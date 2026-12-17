@@ -22,7 +22,7 @@
  */
 
 import { powderSheet } from "@/lib/powder-datasheets";
-import { STRIP_COPY } from "@/lib/strip-data";
+import { STRIP_SLUGS, stripSummary } from "@/lib/strip-data";
 
 export type SizeRow = {
   form: string;
@@ -832,39 +832,6 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
  * copper bar). Sizes come from `NICKEL CUSTOM SIZE AND DATA.xlsx`.
  */
 Object.assign(GRADE_SPECS, {
-  "nickel-busbar": {
-    character:
-      "Pure nickel interconnect for lithium-ion cells, punched to the centre distance of the pack layout. Nickel is used rather than copper at the cell tab because it spot welds cleanly to the can and resists the corrosion that would otherwise form at the joint.",
-    standards: ["ASTM B162"],
-    sizes: [
-      { form: "Strip", thicknessMm: "0.15 – 0.20", widthMm: "25.5 – 187.5", lengthMm: "Cut to pack length" },
-      { form: "Coil", thicknessMm: "0.15 – 0.20", widthMm: "27.3 – 76.5", lengthMm: "Continuous" },
-    ],
-    applications: [
-      { sector: "EV battery packs", detail: "Cell-to-cell interconnection in 18650, 21700, 26650, 32650 and 32700 formats, in 2P, 3P and 4P configurations." },
-      { sector: "Energy storage", detail: "Stationary storage modules where joint resistance over thousands of cycles decides pack life." },
-      { sector: "Solar storage", detail: "Battery banks assembled from cylindrical cells." },
-      { sector: "Power tools & e-mobility", detail: "Compact packs where the strip pattern has to carry current in a tight footprint." },
-    ],
-    faqs: [
-      {
-        question: "Which nickel strip thickness should I use?",
-        answer:
-          "Standard thicknesses run from 0.10 to 0.30 mm, and punched cell strip is most often 0.15 or 0.20 mm. Thicker strip carries more current and runs cooler, but needs more spot-welding energy and is less forgiving of electrode wear. The right choice depends on the current each parallel group has to carry, so send us the pack configuration and the continuous discharge you are designing for.",
-      },
-      {
-        question: "What is the difference between a fuse and a no-fuse strip pattern?",
-        answer:
-          "A fuse pattern has a deliberately narrowed section at each cell tab, so that a single failed cell burns its own link open instead of drawing current from the rest of the parallel group. A no-fuse pattern carries more current but offers no such protection. Zig-zag and honeycomb variants of both are produced.",
-      },
-      {
-        question: "Can you punch nickel strip to our own cell spacing?",
-        answer:
-          "Yes. The strips are punched to a centre distance, and we hold tooling across a range from 18.5 mm to 34.5 mm. Send the cell format, the centre distance and the parallel count and we will confirm whether it runs on existing tooling or needs a new die.",
-      },
-    ],
-  } satisfies GradeSpec,
-
   "copper-busbar": {
     character:
       "High-conductivity copper bar for pack-level current paths, where the conductor carries the combined output of many parallel groups rather than the current of a single cell.",
@@ -886,143 +853,18 @@ Object.assign(GRADE_SPECS, {
 });
 
 /**
- * Battery strip fitment, by cell format.
- *
- * SOURCE: `NICKEL CUSTOM SIZE AND DATA.xlsx` on the company share — 41 rows of
- * real produced sizes, aggregated by cell format.
- *
- * WHY THIS SHAPE, AND WHY IT DIFFERS FROM nickelbusbar.com
- *
- * nickelbusbar.com organises the same products by material type — pure nickel,
- * nickel-plated, custom. That answers "which material do I need?".
- *
- * This table organises by CELL FORMAT instead, because that is the question a
- * pack designer actually arrives with: "I am building on 21700 cells in 3P, what
- * strip fits?" Same products, a different index, a different search intent, and
- * therefore not a duplicate of the sister site — the two rank for different
- * queries rather than competing for one. See ARCHITECTURE.md §0.
- *
- * `cellDiameterMm` is the centre distance the strip is punched to, which is what
- * has to match the pack layout — not the cell's own diameter.
+ * Nickel strip pages carry a summary only: the detail is on nickelbusbar.com.
+ * See strip-data.ts.
  */
-export type CellFitment = {
-  format: string;
-  /** Centre-distance range the strips are punched to. */
-  cellDiameterMm: string;
-  widthMm: string;
-  thicknessMm: string;
-  configurations: string[];
-  patterns: string[];
-  forms: string[];
-  variants: number;
-};
-
-export const BATTERY_STRIP_FITMENT: CellFitment[] = [
-  {
-    format: "18650",
-    cellDiameterMm: "18.5 – 20.2",
-    widthMm: "25.5 – 64",
-    thicknessMm: "0.15, 0.20",
-    configurations: ["2P", "3P", "4P"],
-    patterns: ["H-type", "H-type plated", "Zig-zag honeycomb fuse", "Zig-zag double fuse", "Zig-zag no-fuse", "S-type honeycomb fuse", "Slant H-type 3P"],
-    forms: ["Strip", "Coil"],
-    variants: 15,
-  },
-  {
-    format: "21700",
-    cellDiameterMm: "21.7 – 23.0",
-    widthMm: "31 – 76.5",
-    thicknessMm: "0.15, 0.20",
-    configurations: ["2P", "3P", "4P"],
-    patterns: ["H-type", "H-type boxed", "H-type double fuse", "H-type fuse custom"],
-    forms: ["Strip", "Coil"],
-    variants: 10,
-  },
-  {
-    format: "26650",
-    cellDiameterMm: "27.5",
-    widthMm: "38",
-    thicknessMm: "0.20",
-    configurations: ["2P"],
-    patterns: ["H-type boxed 18 × 18 mm"],
-    forms: ["Coil"],
-    variants: 1,
-  },
-  {
-    format: "32650",
-    cellDiameterMm: "32.5 – 34.5",
-    widthMm: "45 – 187.5",
-    thicknessMm: "0.15, 0.20",
-    configurations: ["2P", "4P"],
-    patterns: ["H-type", "H-type boxed", "H-type plated"],
-    forms: ["Strip"],
-    variants: 7,
-  },
-  {
-    format: "32700",
-    cellDiameterMm: "33.2 – 33.3",
-    widthMm: "40 – 72.8",
-    thicknessMm: "0.15, 0.20",
-    configurations: ["2P"],
-    patterns: ["Zig-zag honeycomb", "Slant H-type offset honeycomb"],
-    forms: ["Strip"],
-    variants: 3,
-  },
-];
-
-/**
- * Per-cell-format nickel strip pages, generated from the fitment data above.
- *
- * Generated rather than hand-written so a page can never claim a size the source
- * spreadsheet does not contain. Each page covers one cell format, which is the
- * axis this site indexes on.
- */
-for (const fit of BATTERY_STRIP_FITMENT) {
-  GRADE_SPECS[`nickel-strip-${fit.format}`] = {
-    // Name already contains "Strip"; appending the form gives "Strip Strip".
+for (const slug of STRIP_SLUGS) {
+  GRADE_SPECS[slug] = {
     seoForm: null,
-    character: STRIP_COPY[`nickel-strip-${fit.format}`]?.character ?? `Pure nickel interconnect strip punched for ${fit.format} cylindrical cells at ${fit.cellDiameterMm} mm centre distance. We have produced ${fit.variants} size${fit.variants === 1 ? "" : "s"} in this format across ${fit.configurations.join(", ")} configurations.`,
+    character: stripSummary(slug),
     standards: ["ASTM B162"],
-    sizes: fit.forms.map((form) => ({
-      form,
-      thicknessMm: fit.thicknessMm,
-      widthMm: fit.widthMm,
-      lengthMm: form === "Coil" ? "Continuous" : "Cut to pack length",
-    })),
-    applications: [
-      { sector: "EV battery packs", detail: `Cell-to-cell interconnection in ${fit.format} packs, ${fit.configurations.join(", ")} parallel groups.` },
-      { sector: "Energy storage", detail: "Stationary storage modules built on cylindrical cells." },
-      { sector: "Power tools & e-mobility", detail: "Compact packs where the strip pattern has to carry current in a tight footprint." },
-    ],
-    faqs: [
-      ...(STRIP_COPY[`nickel-strip-${fit.format}`]?.faqs ?? []),
-      {
-        question: `Which strip patterns are available for ${fit.format} cells?`,
-        answer: `We have produced ${fit.patterns.join(", ")} for this format. Fuse patterns narrow the link at each cell tab so a failed cell burns its own connection open instead of drawing from the rest of the parallel group; no-fuse patterns carry more current without that protection.`,
-      },
-      {
-        question: `What centre distance do your ${fit.format} strips use?`,
-        answer: `${fit.cellDiameterMm} mm. Centre distance, not cell diameter, is the dimension that has to match your pack layout. It is set by the holder and the spacing you design to. Send us the centre distance and parallel count and we will confirm whether it runs on existing tooling.`,
-      },
-    ],
+    sizes: [],
+    applications: [],
   };
 }
-
-GRADE_SPECS["plain-nickel-strip"] = {
-  seoForm: null,
-  character: STRIP_COPY["plain-nickel-strip"].character,
-  standards: ["ASTM B162"],
-  sizes: [
-    { form: "Coil", thicknessMm: "0.10 – 1.0", widthMm: "2 – 50", lengthMm: "Continuous" },
-    { form: "Cut lengths", thicknessMm: "0.10 – 1.0", widthMm: "2 – 50", lengthMm: "Cut to order" },
-  ],
-  applications: [
-    { sector: "Battery packs", detail: "Series links, tabs and balance leads where a punched pattern does not fit." },
-    { sector: "Prototypes and repair", detail: "Short runs and one-off layouts cut by hand from coil." },
-    { sector: "Electrical parts", detail: "Contacts and terminals that need a weldable, corrosion-resistant conductor." },
-  ],
-  faqs: STRIP_COPY["plain-nickel-strip"].faqs,
-};
 
 /**
  * Metal powder for additive manufacturing.
