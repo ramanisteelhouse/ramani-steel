@@ -399,7 +399,10 @@ export default async function ProductPage({ params }: Params) {
             value:
               forms.length > 0
                 ? forms.join(" · ")
-                : (standardForms.join(" · ") || PRODUCT_FORMS.join(" · ")),
+                : standardForms.join(" · ") ||
+                  // A busbar is a made part, not a mill form: without this the row
+                  // listed sheets, pipes and wire on a busbar page.
+                  (product.categorySlug === "busbars" ? "Busbar · made to your drawing" : PRODUCT_FORMS.join(" · ")),
           },
           { label: "Processing", value: PROCESSING.join(" · ") },
           { label: "Traceability", value: "Mill test certificate with every order · AS9120:2018 certified" },
