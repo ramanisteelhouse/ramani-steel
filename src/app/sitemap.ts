@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import {
   getCategories, getIndustries, getProducts, productPath,
 } from "@/lib/data";
-import { categoryPhotos, productPhotos, titaniumFormPhotos } from "@/lib/images";
+import { categoryPhotos, designPhotos, productPhotos, titaniumFormPhotos } from "@/lib/images";
 import { TITANIUM_FORM_SLUGS, titaniumFormPath } from "@/lib/titanium-forms";
 import { absoluteUrl } from "@/lib/seo";
 import { updatedOn } from "@/lib/site";
@@ -73,7 +73,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: dateOf(p.updatedAt),
         changeFrequency: "monthly" as const,
         priority: 0.7,
-        ...(photos ? { images: photos.images.map((img) => absoluteUrl(img.src)) } : {}),
+        ...(photos
+          ? {
+              images: [...photos.images, ...designPhotos(p.slug).map((d) => d.image)].map((img) => absoluteUrl(img.src)),
+            }
+          : {}),
       };
     }),
     // Fixed pages, so no database timestamp — they take the content date.

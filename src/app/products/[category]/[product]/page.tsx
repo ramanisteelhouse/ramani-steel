@@ -22,7 +22,7 @@ import {
 import {
   formsFromStandards, searchNames, withAsmeEquivalents,
 } from "@/lib/designations";
-import { boxProps, photoCaption, productPhotos } from "@/lib/images";
+import { boxProps, designPhotos, photoCaption, productPhotos } from "@/lib/images";
 import { industriesForGrade } from "@/lib/industries";
 import { barWeights, materialStandard, plateWeights, tensileKsi, yieldKsi } from "@/lib/material-standards";
 import {
@@ -34,7 +34,7 @@ import { PowderSections } from "@/components/powder-sections";
 import { PowderShowcase } from "@/components/powder-showcase";
 import { PowderOrderNote } from "@/components/powder-order-note";
 import {
-  stripAbout, stripCaption, stripCatalogueUrl, STRIP_DESPATCH, STRIP_MOQ, STRIP_PURITY, STRIP_SLUGS,
+  stripAbout, stripCaption, stripCatalogueUrl, stripDesignsTitle, STRIP_DESPATCH, STRIP_MOQ, STRIP_PURITY, STRIP_SLUGS,
 } from "@/lib/strip-data";
 import { POWDER_MOQ } from "@/lib/powder-buyers";
 import { astmText, powderDesignation, unsBadge, unsText } from "@/lib/powder-designations";
@@ -286,6 +286,7 @@ export default async function ProductPage({ params }: Params) {
   const std = materialStandard(product.slug);
   // Nickel strip and nickel busbar are made here: see strip-data.ts.
   const isStrip = STRIP_SLUGS.has(product.slug);
+  const designs = designPhotos(product.slug);
   const isPowder = product.categorySlug === "metal-powder";
   // The company's own datasheet for a powder grade, where there is one. Powder is
   // sold by particle size and checked by a Certificate of Analysis, so it takes the
@@ -429,6 +430,7 @@ export default async function ProductPage({ params }: Params) {
    * to show "jump to" links under a result.
    */
   const toc = [
+    { id: "designs", label: "Designs", show: designs.length > 0 },
     { id: "supply", label: "Supply information", show: true },
     { id: "sizes", label: isPowder ? "Particle size cuts" : "Sizes", show: Boolean(spec?.sizes.length) && !sheet },
     { id: "designations", label: "Designations", show: Boolean(sheet) },
@@ -561,6 +563,30 @@ export default async function ProductPage({ params }: Params) {
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
+            )}
+
+            {designs.length > 0 && (
+              <PageSection id="designs" title={stripDesignsTitle(product.slug)}>
+                <ul className="grid gap-4 sm:grid-cols-2">
+                  {designs.map((d) => (
+                    <li key={d.photo} className="overflow-hidden rounded-lg border border-line bg-surface">
+                      <div className="relative aspect-4/3">
+                        <Image
+                          src={d.image.thumb}
+                          alt={d.image.alt}
+                          {...boxProps(`/images/strip/${d.photo}-sm.webp`)}
+                          sizes="(max-width: 640px) 100vw, 30vw"
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="border-t border-line px-4 py-3">
+                        <h3 className="font-semibold text-steel-900">{d.name}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{d.note}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </PageSection>
             )}
 
             {toc.length >= 4 && (

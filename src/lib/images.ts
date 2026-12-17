@@ -16,6 +16,7 @@
 
 import { assetPath } from "@/lib/build-mode";
 import imageSizes from "@/lib/image-sizes.json";
+import { stripDesigns } from "@/lib/strip-data";
 
 export type ProductImage = {
   /** 1200px wide. */
@@ -351,6 +352,14 @@ export const rangeImage = (slug: string) => {
  */
 function based(image: ProductImage): ProductImage {
   return { ...sized(image), src: assetPath(image.src), thumb: assetPath(image.thumb) };
+}
+
+/** The designs gallery of a nickel strip or busbar page, with its photographs. */
+export function designPhotos(slug: string) {
+  return stripDesigns(slug).map((d) => ({
+    ...d,
+    image: based(strip(d.photo, `${d.name} nickel strip from Ramani Steel House. ${d.note}`)),
+  }));
 }
 
 export function categoryImages(slug: string): ProductImage[] {
