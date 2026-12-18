@@ -204,7 +204,12 @@ function titleFor(name: string, slug: string, forms: string[], categorySlug: str
     ]);
   }
 
-  // Strip searches belong to nickelbusbar.com (strip-data.ts).
+  // The nickel busbar is the one strip-data page that is searched as a made-to-
+  // drawing part with "manufacturer in Mumbai", the same wording as the copper and
+  // nickel plated copper busbar pages. Strip searches belong to nickelbusbar.com.
+  if (slug === "nickel-busbar") {
+    return fitTitle(["Nickel Busbar Manufacturer in Mumbai, India", "Nickel Busbar Manufacturer"]);
+  }
   if (STRIP_SLUGS.has(slug)) {
     return fitTitle([`${name}: Supply Enquiries`, name]);
   }
@@ -244,7 +249,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return buildMetadata({
     title: titleFor(product.name, product.slug, forms, product.categorySlug),
-    description: describe(product.name, product.uns, forms, spec?.standards ?? [], product.categorySlug),
+    description:
+      product.slug === "nickel-busbar"
+        ? `Nickel Busbar to ASTM B162 from ${SITE.name}, manufacturer and supplier in Mumbai since ${SITE.foundedYear}. Made to your drawing. Request an offer.`
+        : describe(product.name, product.uns, forms, spec?.standards ?? [], product.categorySlug),
     path: productPath(product),
     ogImage: photos?.scope === "representative" ? null : (photos?.images[0]?.src ?? null),
   });

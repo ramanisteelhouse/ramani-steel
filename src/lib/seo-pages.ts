@@ -34,7 +34,7 @@ export const HOME_SEO: PageSeo = {
     "Nickel, Titanium & Stainless Steel Stockist, Mumbai",
   ],
   description:
-    "Stockist and supplier of Inconel, Hastelloy, titanium, duplex and stainless steel since 1974, and manufacturer of nickel strip and busbars. Mumbai. Request an offer.",
+    "Stockist and supplier of Inconel, Hastelloy, titanium, duplex and stainless steel since 1974, and manufacturer of nickel strip and busbars in Mumbai.",
 };
 
 /** Category pages, by category slug. */
