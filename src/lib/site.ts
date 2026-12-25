@@ -76,7 +76,7 @@ export const SITE = {
 
   /** Brochure positioning line, reworded to "supplier and stockist" at the owner's direction. */
   tagline:
-    "India's leading supplier and stockist of Nickel & Nickel-based Alloys, Stainless Steel, Titanium & Titanium Alloys, Duplex, Super Duplex and High-Performance Stainless Steel materials, and manufacturer of nickel strips and busbars.",
+    "Supplier and stockist of Nickel & Nickel-based Alloys, Stainless Steel, Titanium & Titanium Alloys, Duplex, Super Duplex and High-Performance Stainless Steel materials, and manufacturer of nickel strips and busbars.",
 
   address: {
     line: "65/73, C.P. Tank Road",
