@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/json-ld";
 import { QuoteForm } from "@/components/quote-form";
 import { HeroSlider, HeroSlides, HeroSlideTabs } from "@/components/hero-slider";
 import { WhyRamani } from "@/components/why-ramani";
-import { CountUp } from "@/components/count-up";
 import { ButtonLink, Card, Designation, Section, SectionHeading } from "@/components/ui";
 import { getIndustries, getProducts, productPath } from "@/lib/data";
 import {
@@ -246,7 +245,7 @@ export default async function HomePage() {
         {/* Stats sit on the hero itself rather than in their own band. */}
         <div className="container-page relative border-t border-white/10">
           <dl className="grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4">
-            <Stat value={years} label="Years in metals" still />
+            <Stat value={years} label="Years in metals" />
             <Stat value={products.length} suffix="+" label="Grades catalogued" />
             <Stat value={industries.length} label="Industries served" />
             <Stat value={SOURCING_COUNTRIES.length} label="Countries sourced" />
@@ -516,30 +515,21 @@ function Stat({
   value,
   suffix,
   label,
-  still = false,
 }: {
   value: number;
   suffix?: string;
   label: string;
-  /** No count-up: a search engine can catch the number half way there. */
-  still?: boolean;
 }) {
   return (
     <div>
       <dt className="sr-only">{label}</dt>
       <dd>
-        {still ? (
-          <span className="block text-4xl font-bold tracking-tight text-white md:text-5xl">
-            {value}
-            {suffix}
-          </span>
-        ) : (
-          <CountUp
-            value={value}
-            suffix={suffix}
-            className="block text-4xl font-bold tracking-tight text-white md:text-5xl"
-          />
-        )}
+        {/* Fixed text, not a count-up: a search engine can catch a moving number
+            half way and quote it. */}
+        <span className="block text-4xl font-bold tracking-tight text-white md:text-5xl">
+          {value}
+          {suffix}
+        </span>
         <span className="mt-2 block text-sm text-steel-300">{label}</span>
       </dd>
     </div>
