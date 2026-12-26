@@ -90,6 +90,7 @@ export async function SiteFooter() {
             <FooterLink href="/about">About us</FooterLink>
             <FooterLink href="/quality">Quality &amp; certifications</FooterLink>
             <FooterLink href="/glossary">Glossary</FooterLink>
+            <FooterLink href="/weight-calculator">Weight calculator</FooterLink>
             <FooterLink href="/infrastructure">Capability</FooterLink>
             <FooterLink href="/contact">Contact</FooterLink>
             <FooterLink href="/request-quote">Request an Offer</FooterLink>

@@ -539,7 +539,7 @@ export default async function CategoryPage({ params }: Params) {
                           {product.name}
                         </Link>
                       </th>
-                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.uns}</td>
+                      <td className="designation border-b border-line px-4 py-3 text-ink">{std.uns ?? "None"}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.werkstoff ?? "None"}</td>
                       <td className="border-b border-line px-4 py-3 text-muted">{std.type}</td>
                       <td className="designation border-b border-line px-4 py-3 text-ink">{std.mechanical?.tensileMpa ?? "n/a"}</td>

@@ -461,6 +461,31 @@ const named = (file: string, alt: string): ProductImage => ({
   alt,
 });
 
+/**
+ * Pure nickel strip photographs for two grade pages. No grade is marked on the
+ * material, so they are captioned as the family (scripts/import-nickel-photos.mjs).
+ */
+const nickelStrip = (file: string, alt: string): ProductImage => ({
+  src: `/images/products/${file}.webp`,
+  thumb: `/images/products/${file}-sm.webp`,
+  alt,
+});
+
+const NICKEL_STRIP_SHOTS: Record<string, ProductImage[]> = {
+  "nickel-n6": [
+    nickelStrip("pure-nickel-strip-wide-coil-unrolled", "Wide coil of pure nickel strip with its end unrolled"),
+    nickelStrip("pure-nickel-strip-coils-three-widths", "Three coils of pure nickel strip in different widths"),
+    nickelStrip("pure-nickel-strip-coil-with-loose-end", "Pure nickel strip coil standing on edge with a loose end"),
+    nickelStrip("pure-nickel-strip-coil-laid-flat", "Coil of pure nickel strip laid flat, showing the wound edges"),
+  ],
+  "nickel-200": [
+    nickelStrip("pure-nickel-strip-wide-coil-angled", "Wide pure nickel strip coil seen at an angle"),
+    nickelStrip("pure-nickel-strip-wide-coil-upright", "Upright coil of wide pure nickel strip"),
+    nickelStrip("pure-nickel-strip-narrow-coil", "Narrow pure nickel strip wound into a large ring"),
+    nickelStrip("pure-nickel-strip-wide-ring", "Ring coil of wide pure nickel strip on a blue surface"),
+  ],
+};
+
 const GRADE_IMAGES: Record<string, ProductImage[]> = {
   "nickel-strip-18650": [strip("fused-3p-nickel-strip-18650", "Flat 3P fused nickel strip for 18650 cells with ringed weld points, on a black surface")],
   "nickel-strip-21700": [strip("fused-nickel-strip-coil-21700", "Coil of fused nickel strip for 21700 cells with two rows of ringed weld points")],
@@ -717,6 +742,9 @@ export function productPhotos(slug: string, categorySlug: string): PhotoSet | nu
     return { images, scope: "representative", of: stand.name, drawn: RENDERED_POWDERS.has(stand.from) };
   }
   if (categorySlug === "metal-powder") return null;
+
+  const strips = NICKEL_STRIP_SHOTS[slug];
+  if (strips) return { images: strips.map(based), scope: "family" };
 
   const family = CATEGORY_IMAGES[categorySlug];
   if (family?.length) return { images: family.slice(0, 2).map(based), scope: "family" };

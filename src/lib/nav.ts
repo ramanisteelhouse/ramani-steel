@@ -116,6 +116,7 @@ export async function buildMenu(): Promise<SiteMenu> {
       { label: "Busbars and nickel strip", href: "/products/busbars", note: "Made in-house to your cell layout" },
       { label: "Metal Powders for Additive Manufacturing", href: "/products/metal-powder", note: "Datasheets for every grade" },
       { label: "Request an Offer", href: "/request-quote", note: "Grade, form and quantity" },
+      { label: "Weight calculator", href: "/weight-calculator", note: "Sheet, plate, bar, pipe and wire in kg" },
       { label: "Download the brochure", href: "/brochure" },
     ],
     company: [

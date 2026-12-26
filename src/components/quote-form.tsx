@@ -82,6 +82,11 @@ function QuoteFormFields({
     setValue("renderedAt", String(Date.now()));
 
     const params = new URLSearchParams(window.location.search);
+    // The weight calculator passes the size it worked out; the buyer can edit it.
+    for (const [param, field] of [["spec", "specification"], ["qty", "quantity"]]) {
+      const value = params.get(param);
+      if (value) setValue(field, value.slice(0, 200));
+    }
     for (const key of UTM_KEYS) {
       const value = params.get(key);
       if (value) setValue(key, value);

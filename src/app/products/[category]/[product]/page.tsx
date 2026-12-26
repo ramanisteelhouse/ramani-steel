@@ -30,6 +30,7 @@ import {
   speakableSchema,
 } from "@/lib/seo";
 import { fitTitle, supplierTitles } from "@/lib/seo-title";
+import { PRODUCT_SEO } from "@/lib/seo-pages";
 import { PowderSections } from "@/components/powder-sections";
 import { PowderShowcase } from "@/components/powder-showcase";
 import { PowderOrderNote } from "@/components/powder-order-note";
@@ -247,10 +248,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const spec = gradeSpec(product.slug);
   const photos = productPhotos(product.slug, product.categorySlug);
 
+  const seo = PRODUCT_SEO[product.slug];
+
   return buildMetadata({
-    title: titleFor(product.name, product.slug, forms, product.categorySlug),
-    description:
-      product.slug === "nickel-busbar"
+    title: seo ? fitTitle(seo.titles) : titleFor(product.name, product.slug, forms, product.categorySlug),
+    description: seo
+      ? seo.description
+      : product.slug === "nickel-busbar"
         ? `Nickel Busbar to ASTM B162 from ${SITE.name}, manufacturer and supplier in Mumbai since ${SITE.foundedYear}. Made to your drawing. Request an offer.`
         : describe(product.name, product.uns, forms, spec?.standards ?? [], product.categorySlug),
     path: productPath(product),
@@ -741,7 +745,7 @@ export default async function ProductPage({ params }: Params) {
                   <SpecTable
                     rows={[
                       { label: "Grade", value: product.grade ?? product.name },
-                      { label: "UNS", value: <Designation>{std.uns}</Designation> },
+                      ...(std.uns ? [{ label: "UNS", value: <Designation>{std.uns}</Designation> }] : []),
                       ...(std.werkstoff
                         ? [{ label: "Werkstoff Nr. (DIN)", value: <Designation>{std.werkstoff}</Designation> }]
                         : []),
@@ -790,7 +794,14 @@ export default async function ProductPage({ params }: Params) {
                   <p className="-mt-2 mb-4 text-sm text-muted">
                     Theoretical weight from the nominal density of {std.densityGcm3}{" "}
                     g/cm³. Useful for freight and costing estimates; it is not a stock
-                    list, and actual weight varies within dimensional tolerance.
+                    list, and actual weight varies within dimensional tolerance.{" "}
+                    <Link
+                      href={`/weight-calculator?grade=${product.slug}`}
+                      rel="nofollow"
+                      className="font-semibold text-brand-700 underline"
+                    >
+                      Calculate the weight of your size
+                    </Link>
                   </p>
                   <div className="grid gap-6 xl:grid-cols-2">
                     <DataTable

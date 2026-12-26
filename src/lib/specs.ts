@@ -270,6 +270,46 @@ export const GRADE_SPECS: Record<string, GradeSpec> = {
         answer:
           "Carbon. Nickel 200 allows up to 0.15%, Nickel 201 only 0.02%. Above about 315 °C (600 °F), carbon in Nickel 200 comes out of solution as graphite at the grain boundaries and embrittles the metal. Nickel 200 is the choice for ambient and moderate-temperature service; Nickel 201 is specified where the material runs hotter, such as caustic evaporators.",
       },
+      {
+        question: "Is Nickel 200 the same as Nickel N6?",
+        answer:
+          "Not exactly. N6 is the Chinese grade to GB/T 5235 and is often compared with Nickel 200. N6 asks for at least 99.5% nickel and 0.10% iron at most, while Nickel 200 (UNS N02200) asks for at least 99.0% nickel and allows 0.40% iron. Order to the standard your drawing names.",
+      },
+      {
+        question: "What is the density of Nickel 200?",
+        answer:
+          "8.89 g/cm³. A square metre of sheet 1 mm thick weighs about 8.89 kg.",
+      },
+    ],
+  },
+
+  "nickel-n6": {
+    alsoKnownAs: "Ni 99.5",
+    character:
+      "The Chinese grade of commercially pure wrought nickel, with at least 99.5% nickel including cobalt. It is used where good electrical conductivity and resistance to caustic alkalis are wanted, and it is often named on drawings for battery connecting strip.",
+    standards: ["GB/T 5235"],
+    sizes: [],
+    applications: [
+      { sector: "Battery & electrical", detail: "Connecting strip for lithium-ion cells, leads and contacts." },
+      { sector: "Chemical processing", detail: "Equipment handling caustic alkalis at moderate temperature." },
+      { sector: "Electroplating", detail: "Fixtures and components where commercially pure nickel is specified." },
+    ],
+    faqs: [
+      {
+        question: "Is Nickel N6 equivalent to Nickel 200?",
+        answer:
+          "They are often compared, but they are separate grades. N6 to GB/T 5235 asks for at least 99.5% nickel; Nickel 200 (UNS N02200) to ASTM B162 asks for at least 99.0%. N6 also holds iron and copper to 0.10% each, against 0.40% and 0.25% for Nickel 200. If your drawing names one of them, say so in the enquiry.",
+      },
+      {
+        question: "What is the chemical composition of Nickel N6?",
+        answer:
+          "At least 99.5% nickel including cobalt, with maximums of 0.10% copper, 0.10% iron, 0.05% manganese, 0.10% carbon, 0.10% silicon, 0.10% magnesium and 0.005% sulphur, per GB/T 5235.",
+      },
+      {
+        question: "Can Nickel N6 be used for lithium-ion battery strip?",
+        answer:
+          "Yes, pure nickel battery strip is often specified as N6 or Nickel 200. Tell us which your drawing calls for, with the thickness, width and pattern.",
+      },
     ],
   },
 

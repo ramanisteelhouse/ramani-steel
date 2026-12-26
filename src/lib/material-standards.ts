@@ -19,7 +19,7 @@
  * notes agree on the 304/316, duplex, 321H/347H and 17-4PH/15-5PH chemistry.
  *
  * DELIBERATELY ABSENT, because their values were not confirmed to the same
- * standard: titanium Grade 6, Nickel N6 and 270, Monel 400 and R-405, Inconel
+ * standard: titanium Grade 6, Nickel 270, Monel 400 and R-405, Inconel
  * 602CA, 617, 626, 725 and 751, Incoloy 330, 909 and 925, Hastelloy C4, C2000, B3
  * and G, the Nimonic family, and stainless 310 (S31000, which ASTM A240 does not
  * cover). Their pages render without these tables rather than with numbers that
@@ -55,7 +55,8 @@ export type MechanicalMinimums = {
 };
 
 export type MaterialStandard = {
-  uns: string;
+  /** Null for a grade with no UNS number of its own, such as the Chinese grade N6. */
+  uns: string | null;
   /** Null where no single DIN equivalent is confirmed. */
   werkstoff: string | null;
   type: string;
@@ -190,6 +191,21 @@ export const MATERIAL_STANDARDS: Record<string, MaterialStandard> = {
       el("Manganese (Mn)", "0.35"), el("Carbon (C)", "0.15"), el("Silicon (Si)", "0.35"), el("Sulphur (S)", "0.01"),
     ],
     mechanical: mech(55, 15, 40, "Annealed"),
+  },
+  // GB/T 5235 limits, matched across several published copies of the table.
+  // Mechanical minimums differ by product form and temper, so none are quoted.
+  // Phosphorus and the trace elements are left to the note: the copies disagree.
+  "nickel-n6": {
+    uns: null, werkstoff: null, type: "Commercially pure nickel", densityGcm3: 8.89,
+    specBasis: "GB/T 5235",
+    chemistry: [
+      el("Nickel (incl. cobalt)", "99.5 min"), el("Copper (Cu)", "0.10"), el("Iron (Fe)", "0.10"),
+      el("Manganese (Mn)", "0.05"), el("Carbon (C)", "0.10"), el("Silicon (Si)", "0.10"),
+      el("Magnesium (Mg)", "0.10"), el("Sulphur (S)", "0.005"),
+    ],
+    chemistryNote: "GB/T 5235 also limits phosphorus and trace elements.",
+    mechanical: null,
+    noMechanicalReason: "Depends on form and temper",
   },
   "nickel-201": {
     uns: "N02201", werkstoff: "2.4068", type: "Commercially pure nickel, low carbon", densityGcm3: 8.89,

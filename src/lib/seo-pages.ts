@@ -37,6 +37,23 @@ export const HOME_SEO: PageSeo = {
     "Stockist and supplier of Inconel, Hastelloy, titanium, duplex and stainless steel since 1974, and manufacturer of nickel strip and busbars in Mumbai.",
 };
 
+/**
+ * Grade pages whose wording follows what buyers were found to type (Google's
+ * search suggestions, December 2026) instead of the generated title.
+ */
+export const PRODUCT_SEO: Record<string, PageSeo> = {
+  "nickel-200": {
+    titles: ["Nickel 200 Sheet, Strip & Round Bar Supplier in Mumbai", "Nickel 200 Supplier in Mumbai, India"],
+    description:
+      "Nickel 200 (UNS N02200, ASTM B162) sheet, plate, strip and round bar from Ramani Steel House, Mumbai. Composition and Nickel 201 comparison. Request an offer.",
+  },
+  "nickel-n6": {
+    titles: ["Nickel N6 Strip & Sheet Supplier in Mumbai | Ni 99.5", "Nickel N6 Supplier in Mumbai, India"],
+    description:
+      "Nickel N6 (GB/T 5235, 99.5% nickel min) pure nickel strip, sheet and bar from Ramani Steel House, Mumbai. Composition and Nickel 200 comparison.",
+  },
+};
+
 /** Category pages, by category slug. */
 export const CATEGORY_SEO: Record<string, PageSeo> = {
   titanium: {

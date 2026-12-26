@@ -30,7 +30,7 @@ export async function GET() {
       `## ${product.name}`,
       "",
       `- Page: ${absoluteUrl(productPath(product))}`,
-      `- UNS: ${std.uns}${std.werkstoff ? `; Werkstoff Nr. ${std.werkstoff}` : ""}`,
+      `- UNS: ${std.uns ?? "none"}${std.werkstoff ? `; Werkstoff Nr. ${std.werkstoff}` : ""}`,
       `- Type: ${std.type}`,
       `- Density: ${std.densityGcm3} g/cm³`,
       `- Standard basis: ${std.specBasis}`,

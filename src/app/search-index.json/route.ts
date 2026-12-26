@@ -65,6 +65,7 @@ export async function GET() {
     { t: "Page", n: "Capability and processing", h: "/infrastructure", s: "Cutting, stamping, equipment", k: "laser waterjet slitting shearing stamping infrastructure" },
     { t: "Page", n: "Download the brochure", h: "/brochure", k: "pdf catalogue" },
     { t: "Page", n: "Glossary of grades and terms", h: "/glossary" },
+    { t: "Page", n: "Metal weight calculator", h: "/weight-calculator", s: "Sheet, plate, bar, pipe and wire in kg", k: "weight formula plate sheet coil round bar pipe tube wire busbar kg density" },
     { t: "Page", n: "All industries", h: "/industries" },
     { t: "Page", n: "All products", h: "/products" },
   ];

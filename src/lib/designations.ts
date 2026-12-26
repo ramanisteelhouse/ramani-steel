@@ -36,7 +36,8 @@ export function withAsmeEquivalents(standards: readonly string[]): string[] {
   for (const raw of standards) {
     // "ASTM B265 / B348" holds two specs in one string; the second inherits the
     // first's prefix, which is how the standards themselves are written.
-    const parts = raw.split("/").map((p) => p.trim()).filter(Boolean);
+    // The slash in a Chinese "GB/T" number is part of the name, not a list.
+    const parts = raw.split(/(?<!\bGB)\//).map((p) => p.trim()).filter(Boolean);
     let prefix = "";
     for (const part of parts) {
       const full = /^ASTM/i.test(part) ? part : `${prefix} ${part}`.trim();
